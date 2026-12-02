@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="wrap reveal">
+    <h2>Which of these sounds like you?</h2>
+    <ul class="cards cards--2">
+{{#each pains}}      <li class="card">
+        <p class="label">{{label}}</p>
+        <h3>{{pain}}</h3>
+        <p>{{fix}}</p>
+      </li>
+{{/each}}    </ul>
+{{> kit-cta}}
+  </div>
+</section>

@@ -103,7 +103,40 @@
       "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you do by hand every week, now done by AI inside the apps you already use. No coding needed.",
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
-      "loop": true
+      "loop": true,
+      "pains": [
+        {
+          "label": "The accidental content creator",
+          "pain": "You started a business to sell, and now you write captions at 9 PM.",
+          "fix": "A month of posts planned, drafted and queued in one sitting."
+        },
+        {
+          "label": "Saturday belongs to CapCut",
+          "pain": "One video edit eats your whole weekend, or you pay an editor for every clip.",
+          "fix": "Raw clips turned into clean vertical videos with captions and fixed sound, in minutes."
+        },
+        {
+          "label": "Sold out, still confused at month-end",
+          "pain": "Alerts buzz all week, then rent is due and you cannot tell where the profit went.",
+          "fix": "Your income summary arrives on its own, so you know your numbers before month-end."
+        },
+        {
+          "label": "Prisoner to Instagram/Facebook",
+          "pain": "You type the same reply to the tenth DM and check your phone through dinner.",
+          "fix": "Replies get drafted and a daily recap comes to you."
+        },
+        {
+          "label": "Fifty saved tutorials, zero setups",
+          "pain": "You save AI videos, open three tabs and close all three.",
+          "fix": "One template, one job, one evening. I tell you which one to open first."
+        }
+      ],
+      "skip": [
+        "Skip it if you cannot give one setup 30 minutes this week. Most take 10 to 30.",
+        "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
+        "Skip it if you want an accountant or tax filing.",
+        "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
+      ]
     },
     "solution": {
       "callout": "Tired of using AI, only to still copy and paste everything into your work apps by hand?",
@@ -112,7 +145,83 @@
       "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you do by hand every week, now done by AI inside the apps you already use. No coding needed.",
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
-      "loop": false
+      "loop": false,
+      "pains": [
+        {
+          "label": "Copy, paste, repeat",
+          "pain": "ChatGPT writes the caption, then you paste it into Canva, then Notion, then Instagram.",
+          "fix": "AI works inside the apps you already use, so the copying stops."
+        },
+        {
+          "label": "Explaining your business every time",
+          "pain": "You start from a blank chat box and type your prompts again.",
+          "fix": "Every template comes with the prompt written. You add your details and run it."
+        },
+        {
+          "label": "It worked once, then broke",
+          "pain": "You followed a tutorial, it stopped working, and nobody explained why.",
+          "fix": "Every template has a test checklist, and the weekend Fix-It class is there when something breaks."
+        },
+        {
+          "label": "Paying for tools, still tracking money by hand",
+          "pain": "Three AI subscriptions, and your bank alerts still go into a sheet line by line.",
+          "fix": "One AI tool, and the alerts sort themselves into one sheet."
+        }
+      ],
+      "skip": [
+        "Skip it if you already have a developer building custom automations for you. This kit is for doing it yourself, with help.",
+        "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
+        "Skip it if you want an accountant or tax filing.",
+        "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
+      ]
+    },
+    "team": {
+      "callout": "Paying a VA or staff every month and still chasing them on WhatsApp for updates?",
+      "eyebrow": "",
+      "title": "You hired help so you could rest. So why are you still fixing everything at 10 PM? Let AI take four stressful jobs off your plate, inside the apps you already use.",
+      "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you keep checking on every week, now done by AI inside the apps you already use. No coding needed.",
+      "cta": "Get Instant Access Now",
+      "hero_cta": "Show me how it works",
+      "loop": true,
+      "faqs": [
+        {
+          "question": "Can my VA or assistant use these setups?",
+          "answer": "Yes. You set each one up inside your own Google Drive, Gmail and Notion, so the sheets, trackers and prompts belong to your business. Your assistant works from what you built, and it all stays with you if they leave. Your kit access link is for one person, so you keep the setup steps and share the working files."
+        }
+      ],
+      "pains": [
+        {
+          "label": "The human alarm clock",
+          "pain": "You remind grown adults about deadlines every morning.",
+          "fix": "Client replies get drafted and a daily recap comes to you, so fewer things depend on someone remembering."
+        },
+        {
+          "label": "Salary for copy and paste",
+          "pain": "You pay someone every month to type bank alerts into a spreadsheet.",
+          "fix": "Bank alerts and expenses sort themselves into one sheet. Their hours go to work that needs a person."
+        },
+        {
+          "label": "Sold out, still confused at month-end",
+          "pain": "Alerts buzz all week, then rent is due and you cannot tell where the profit went.",
+          "fix": "Your income summary arrives on its own, so you know your numbers before month-end."
+        },
+        {
+          "label": "Begging for money you already earned",
+          "pain": "You keep putting off the awkward \"please pay\" message.",
+          "fix": "Overdue invoices get flagged for you, so nothing slips while you are busy with customers."
+        },
+        {
+          "label": "One sick day away from zero",
+          "pain": "If you are down with malaria for a week, posts stop and money freezes.",
+          "fix": "A month of posts is already queued, and your money tracking keeps running while you rest."
+        }
+      ],
+      "skip": [
+        "Skip it if your staff problem is attitude or trust. AI takes over the copying and the reminding. It will not fix who you hired.",
+        "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
+        "Skip it if you want an accountant or tax filing.",
+        "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
+      ]
     }
   },
   "apps": [

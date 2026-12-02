@@ -48,6 +48,46 @@ You already have Notion for your plans, Gmail for your clients, a spreadsheet fo
 
 I built the connections. I wrote the prompts. I added a test checklist, so you know it works before you trust it. All you do is open a template and follow along.
 
+## Which of these sounds like you?
+
+-   Copy, paste, repeat
+
+    ### ChatGPT writes the caption, then you paste it into Canva, then Notion, then Instagram.
+
+    AI works inside the apps you already use, so the copying stops.
+
+-   Explaining your business every time
+
+    ### You start from a blank chat box and type your prompts again.
+
+    Every template comes with the prompt written. You add your details and run it.
+
+-   It worked once, then broke
+
+    ### You followed a tutorial, it stopped working, and nobody explained why.
+
+    Every template has a test checklist, and the weekend Fix-It class is there when something breaks.
+
+-   Paying for tools, still tracking money by hand
+
+    ### Three AI subscriptions, and your bank alerts still go into a sheet line by line.
+
+    One AI tool, and the alerts sort themselves into one sheet.
+
+[Get Instant Access Now](https://selar.com/6111279119)
+
+Backed by the 30-Day Connect-It Guarantee
+
+## Who should skip this
+
+Skip it if you already have a developer building custom automations for you. This kit is for doing it yourself, with help.
+
+Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.
+
+Skip it if you want an accountant or tax filing.
+
+And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck.
+
 ## Four jobs you can hand off this week
 
 Most people who land here want one of these four off their plate. Pick yours. The rest come with it.

@@ -392,7 +392,7 @@ export function buildPages({ out, site, posts, drafts }) {
   const kitPage = (v) => {
     const c = kit.pages[v];
     return {
-      hero_eyebrow: c.eyebrow || "", hero_callout: c.callout || "", hero_title: c.title, hero_clips: kit.hero_clips, hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: c.sub, cta_label: c.cta, 
+      hero_eyebrow: c.eyebrow || "", hero_callout: c.callout || "", hero_title: c.title, hero_clips: kit.hero_clips, hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: c.sub, cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
       groups_title: kit.groups_title, groups_intro: kit.groups_intro, groups: kit.groups.map((g) => ({ ...g, media_html: [[g.video, g.poster], [g.video2, g.poster2]].filter((m) => m[0]).map((m) => `<video class="pillar-video" controls playsinline preload="none" poster="${m[1]}"><source src="${m[0]}" type="video/mp4"></video>`).join("") })), price_title: kit.price_title,
       pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", page_variant: v, value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\\u003c"),
     };
@@ -436,6 +436,18 @@ export function buildPages({ out, site, posts, drafts }) {
       canonicalPath: "/starter-kit/",
       jsonld: jsonLdScripts(kitFaqSchema),
       extra: { ...kitExtra, ...kitPage("problem") },
+    },
+    // For owners who already pay a VA or staff and still chase and redo the work. Hidden from search, reached from ads.
+    {
+      path: "/team-starter-kit/",
+      template: "pages/starter-kit-team.html",
+      layout: "base-sales.html",
+      title: `Stop fixing everything at 10 PM | ${site.publisher_name}`,
+      description: "You hired help so you could rest. Let AI take four weekly jobs off your plate inside the apps you already use: content, video, money tracking and client replies.",
+      noindex: true,
+      canonicalPath: "/starter-kit/",
+      jsonld: jsonLdScripts(kitFaqSchema),
+      extra: { ...kitExtra, ...kitPage("team"), faqs: [...(kit.pages.team.faqs || []), ...kit.faqs].map((f, i) => ({ ...f, open: i === 0 ? " open" : "" })) },
     },
     ...setups.map((s) => ({
       path: `/setups/${s.slug}/`,
