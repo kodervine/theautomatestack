@@ -595,7 +595,12 @@ body:has(.site-header--sales) .btn--big:focus-visible { box-shadow: 0 0 44px 8px
 .pillar p { margin: 0 0 var(--space-3); }
 .pillar p span { display: inline-block; min-width: 4.2rem; margin-right: .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); }
 .pillar-new { font-weight: 700; }
-.pillar-new span { color: #8a5a2b; }
+.pillar p.pillar-old span, .pillar p.pillar-new span { font-size: .9rem; min-width: 6rem; vertical-align: -.1rem; }
+.pillar p.pillar-old span { color: #b3261e; }
+.pillar p.pillar-new span { color: #1f7a45; }
+.pillar-old span::before, .pillar-new span::before { display: inline-block; width: 1.5rem; margin-right: .35rem; font-size: 1.35rem; line-height: 1; vertical-align: -.15rem; font-weight: 800; }
+.pillar-old span::before { content: "\2715"; }
+.pillar-new span::before { content: "\2713"; }
 .steps { padding-left: 1.4rem; display: grid; gap: var(--space-3); }
 .objections { list-style: none; padding: 0; display: grid; gap: var(--space-4); }
 .objections li { padding-left: var(--space-4); border-left: 4px solid var(--bronze); }
@@ -744,3 +749,5 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 
 /* The value maths under the first price */
 .value-line { font-size: 1.125rem; border-left: 3px solid var(--bronze); padding-left: var(--space-4); }
+.apply-pains { text-align: left; max-width: 40rem; margin: var(--space-3) auto var(--space-4); }
+.h1-mark { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: .12em; text-underline-offset: .18em; text-decoration-skip-ink: none; }

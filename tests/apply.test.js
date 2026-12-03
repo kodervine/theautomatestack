@@ -26,6 +26,11 @@ test("missing answers come back as field errors", () => {
   assert.deepEqual(Object.keys(errors).sort(), ["budget", "email", "today", "tools"]);
 });
 
+test("ads, payments and analytics tools are accepted", () => {
+  const { value } = validateApplication({ ...good, tools: ["Meta Ads", "Stripe", "Metricool or Buffer"] });
+  assert.deepEqual(value.tools, ["Meta Ads", "Stripe", "Metricool or Buffer"]);
+});
+
 test("unknown tools are dropped", () => {
   const { value } = validateApplication({ ...good, tools: ["Gmail", "<script>"] });
   assert.deepEqual(value.tools, ["Gmail"]);
@@ -105,4 +110,17 @@ test("the value maths is worked out from the price and the example hour", () => 
   assert.match(html, /data-ngn="one hour" data-usd="half an hour"/);
   assert.match(html, /data-ngn="₦5,200,000" data-usd="\$10,400"/);
   assert.doesNotMatch(html, /—|!/);
+});
+
+test("WhatsApp numbers from any country pass", () => {
+  for (const whatsapp of ["+234 801 234 5678", "08012345678", "+44 7700 900123", "+1 (713) 555-0142", "+971 50 123 4567"]) {
+    assert.equal(validateApplication({ ...good, whatsapp }).ok, true, whatsapp);
+  }
+  assert.match(validateApplication({ ...good, whatsapp: "call me" }).errors.whatsapp, /country code/);
+});
+
+test("ads is one of the tasks and shows in the Notion note", () => {
+  const { value } = validateApplication({ ...good, tasks: ["ads"] });
+  assert.deepEqual(value.tasks, ["ads"]);
+  assert.match(applicationNotes(value, { tag: "Ready" }), /Running ads and tracking the results/);
 });

@@ -302,8 +302,9 @@ function applyEntries({ site, drafts }) {
       kit_path: cfg.kit_path,
       ...CALC_TEAM,
       calc_class: " section--tint",
-      calc_note: "Use your own numbers below. Nothing is saved unless you submit your application.",
+      calc_note: "Use your own numbers below.",
       calc_close: "",
+      apply_locked_note: Number(cfg.unlock_seconds) > 0 ? `The form shows here after ${Number(cfg.unlock_seconds) === 60 ? "the first minute" : `${Number(cfg.unlock_seconds)} seconds`} of the video above.` : "The form shows here once you finish the video above.",
       apply_note: Number(cfg.unlock_seconds) > 0 ? `The application form opens after ${Number(cfg.unlock_seconds) === 60 ? "the first minute" : `${Number(cfg.unlock_seconds)} seconds`} of the video. Skipping ahead will not open it sooner.` : "The application form unlocks once you finish watching. Skipping ahead will not open it sooner.",
       calc_compare: false,
       pixel_json: JSON.stringify({ content_name: "Done-for-you application", content_type: "service" }),
@@ -513,16 +514,16 @@ export function buildPages({ out, site, posts, drafts }) {
   const faqItems = (list) => list.map((f, i) => ({ ...f, answer_html: f.answer_html || esc(f.answer), open: i === 0 ? " open" : "" }));
   const kitExtra = { faqs: faqItems(kitFaqs), founding_active: foundingActive, founding_inactive: !foundingActive,
     value_line_html: valueLineHtml(kit), price_now_html: dual(kit.price_now), price_was_html: dual(kit.price_was), guarantee_bonus_html: dual(kit.guarantee_bonus), community_yearly_html: dual((kit.stack.bonuses.find((b) => b.community) || {}).value || 0),
-    community_line_html: foundingActive ? `Everything above, one time. The community alone becomes ${dual((kit.stack.bonuses.find((b) => b.community) || {}).value || 0)} a year later, and it is free for life for founding members.` : "Everything above, one time. The community is included.",
-    community_line: foundingActive ? `Everything above, one time. The community alone becomes ${communityYearly} a year later, and it is free for life for founding members.` : "Everything above, one time. The community is included.",
-    nocode_answer: "No coding needed. If you can copy, paste and follow a 5-minute video, you can run this. (The one advanced setup is optional.)",
+    community_line_html: foundingActive ? `Everything above, one time. The community alone becomes ${dual((kit.stack.bonuses.find((b) => b.community) || {}).value || 0)} a year later, and it is free for life for founding members.` : "You pay once and get every setup on this page, plus the community. The community is included for a limited time only. Buy now and it comes with your kit. Buy later and you get the kit on its own.",
+    community_line: foundingActive ? `Everything above, one time. The community alone becomes ${communityYearly} a year later, and it is free for life for founding members.` : "You pay once and get every setup on this page, plus the community. The community is included for a limited time only. Buy now and it comes with your kit. Buy later and you get the kit on its own.",
+    nocode_answer: "No coding needed. If you can follow a 5-minute video, you can set this up.",
     apply_hero_html: "", apply_skip_html: "", apply_built_html: "", calc_slot: "", calc_top: "", header_note: "The AutoStack Starter Kit", guarantee_bonus: kit.guarantee_bonus, guarantee_days: kit.guarantee_days, price_was: kit.price_was, price_now: kit.price_now, scarcity_line: scarcityLine, community_yearly: naira((kit.stack.bonuses.find((b) => b.community) || {}).value || 0), partner_per: naira(partnerPer), partner_n: partnerN, partner_back: naira(partnerPer * partnerN), onboarding_line: onboardingLine, stack_html: stackHtml(kit, spotsLeft, foundingTaken, foundingCap, foundingActive), recap_html: recapHtml(kit, spotsLeft, foundingCap), trust: [], buy_href: site.starter_kit_url, pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\u003c"), reviews_title: reviewsCfg.title, reviews_intro: reviewsCfg.intro, reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_top), reviews_more_title: reviewsCfg.more_title, reviews_buy_title: reviewsCfg.buy_title, reviews_buy_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_buy), reviews_more_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_more), reviews_community_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_community) };
   // Links to /apply/ and the cost calculator: the team page only, and the links only where /apply/ exists.
   const applyCfg = readApplyConfig();
   const applyLinks = applyIsBuilt(drafts);
   const teamExtras = () => ({
     nocode_answer: kit.pages.team.nocode || "",
-    calc_top: renderPartial("cost-calc", { ...CALC_TEAM, calc_class: "", calc_note: "Use your own numbers below. Nothing is saved or sent anywhere.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
+    calc_top: renderPartial("cost-calc", { ...CALC_TEAM, calc_class: "", calc_note: "Use your own numbers below.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
     calc_link: "Work out what this costs your business in naira or dollars",
     ...(applyLinks ? {
       apply_hero_html: `<p class="apply-bridge">Want me to build this for your business and train your staff directly? I take ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Apply here</a>.</p>`,
@@ -532,7 +533,7 @@ export function buildPages({ out, site, posts, drafts }) {
   });
   // The solo pages get the calculator too, without the payroll questions.
   const soloCalc = () => ({
-    calc_top: renderPartial("cost-calc", { ...CALC_SOLO, calc_class: "", calc_note: "Use your own numbers below. Nothing is saved or sent anywhere.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
+    calc_top: renderPartial("cost-calc", { ...CALC_SOLO, calc_class: "", calc_note: "Use your own numbers below.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
     calc_link: "Work out what this costs you in naira or dollars",
   });
   const kitPage = (v) => {
@@ -540,8 +541,8 @@ export function buildPages({ out, site, posts, drafts }) {
     return {
       ...(v === "team" ? teamExtras() : soloCalc()),
       pains_intro: moneyHtml(c.pains_intro || ""),
-      hero_eyebrow: c.eyebrow || "", hero_callout: moneyHtml(c.callout || ""), hero_title: c.title, hero_clips: kit.hero_clips, hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: moneyHtml(c.sub), cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
-      groups_title: kit.groups_title, groups_intro: kit.groups_intro, groups: kit.groups.map((g) => ({ ...g, media_html: [[g.video, g.poster], [g.video2, g.poster2]].filter((m) => m[0]).map((m) => `<video class="pillar-video" controls playsinline preload="none" poster="${m[1]}"><source src="${m[0]}" type="video/mp4"></video>`).join("") })), price_title: kit.price_title,
+      hero_eyebrow: c.eyebrow || "", hero_callout: moneyHtml(c.callout || ""), hero_title: c.title, hero_clips: (c.hero_clips || kit.hero_clips || []).length ? (c.hero_clips || kit.hero_clips) : "", hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: moneyHtml(c.sub), cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
+      groups_title: kit.groups_title, groups_intro: kit.groups_intro, groups: kit.groups.map((g) => ({ ...g, media_html: (c.group_videos === false ? [] : [[g.video, g.poster], [g.video2, g.poster2]]).filter((m) => m[0]).map((m) => `<video class="pillar-video" controls playsinline preload="none" poster="${m[1]}"><source src="${m[0]}" type="video/mp4"></video>`).join("") })), price_title: kit.price_title,
       pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", page_variant: v, value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\\u003c"),
     };
   };
@@ -570,7 +571,7 @@ export function buildPages({ out, site, posts, drafts }) {
       template: "pages/starter-kit.html",
       layout: "base-sales.html",
       title: `The AutoStack Starter Kit | ${site.publisher_name}`,
-      description: "Ready-made templates that connect AI to the tools you already use: Notion, Gmail, your spreadsheets, Canva and Trello. Prompts written, a test checklist on each one.",
+      description: "Ready-made templates that connect AI to the tools you already use: Notion, Gmail, your spreadsheets, Canva and Trello. Claude skills built in, a test checklist on each one.",
       jsonld: jsonLdScripts(kitFaqSchema),
       extra: { ...kitExtra, ...kitPage("solution") },
     },
@@ -591,7 +592,7 @@ export function buildPages({ out, site, posts, drafts }) {
       path: "/team-starter-kit/",
       template: "pages/starter-kit-team.html",
       layout: "base-sales.html",
-      title: `Stop paying for manual copy-and-paste work | ${site.publisher_name}`,
+      title: `Stop chasing the team you already pay | ${site.publisher_name}`,
       description: "Give your VA, admin or social media manager ready-made AI setups inside the Google Drive, Gmail and Notion you already use. Your team runs the system.",
       noindex: true,
       canonicalPath: "/starter-kit/",

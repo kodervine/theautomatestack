@@ -26,10 +26,10 @@ For business owners, creators and operators
 
 36 ready-made setups. One page each. Pick one and finish it tonight.
 
--   **Content and social**A month of posts planned, drafted and queued in one sitting, without opening Instagram.
+-   **Content and ads**A month of posts planned, drafted and queued in one sitting, plus one simple dashboard that shows which posts, angles and ads bring sales, without opening Ads Manager or waiting on a report.
 -   **Video editing**Raw clips turned into clean vertical videos with captions, cutaways and fixed sound, in minutes.
--   **Admin and money**Bank alerts and expenses sorted into one sheet, with your income summary arriving on its own.
--   **Clients and communication**Replies drafted, overdue invoices flagged and a daily recap sent to you.
+-   **Admin and money**Bank alerts and expenses sort themselves into one sheet, personal and business spending are separated automatically, and a profit dashboard shows what you made this month.
+-   **Clients and communication**Cold leads get an automatic follow-up, replies are drafted for you, overdue invoices are flagged, and a daily recap shows every update from your team and clients in one place.
 
 It comes as a Private workspace, with a 5-minute onboarding video and a private community.
 

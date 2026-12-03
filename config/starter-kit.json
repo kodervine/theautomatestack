@@ -2,7 +2,7 @@
   "faqs": [
     {
       "question": "I am not technical. Can I still do this?",
-      "answer": "Yes. I wrote every step so you can follow along even if you have never built a workflow before. All but one of the setups need zero code, and that one advanced setup is optional, so you can leave it for later."
+      "answer": "Yes. I wrote every step so you can follow along even if you have never built a workflow before. No coding needed for any of them."
     },
     {
       "question": "I have tried AI tools before and got overwhelmed. Will this be different?",
@@ -14,7 +14,7 @@
     },
     {
       "question": "Do I need to pay for any monthly AI tools?",
-      "answer": "Most setups run on the free tiers of tools you already use. If a specific workflow needs a paid plan, the setup page tells you upfront and gives you the free option first wherever it exists."
+      "answer": "Most setups use free AI tools like Claude and ChatGPT, plus the free tiers of apps you already use. Each setup tells you up front which to use, and if one needs a paid plan, it says so before you start."
     },
     {
       "question": "Is my Gmail, Drive, and bank alert data private?",
@@ -96,7 +96,7 @@
       }
     ]
   },
-  "core": "Ready-made setups that connect AI to the tools you already use. Every prompt is already written. Every setup has a test checklist, so you know it works before you trust it. You open one, follow along, and be done tonight. And I keep adding new setups.",
+  "core": "Ready-made setups that connect AI to the tools you already use. Nothing to copy and paste: each setup trains Claude with skills that know your business and then runs on its own. Every setup has a test checklist, so you know it works before you trust it. You open one, follow along, and you are done tonight. And I keep adding new setups.",
   "partner_pct": 30,
   "pages": {
     "problem": {
@@ -159,7 +159,7 @@
         {
           "label": "Explaining your business every time",
           "pain": "You start from a blank chat box and type your prompts again.",
-          "fix": "Every template comes with the prompt written. You add your details and run it."
+          "fix": "Each setup trains Claude with a skill that already knows the job. You add your details once and reuse it every time."
         },
         {
           "label": "It worked once, then broke",
@@ -183,15 +183,18 @@
     "team": {
       "callout": "Paying a VA or staff every month and still chasing them on WhatsApp for updates?",
       "eyebrow": "",
-      "title": "You pay salaries every month. How much of it pays for copy and paste?",
-      "sub": "Say you pay your team [₦1,000,000|$3,000] a month and half of their week goes to copying bank alerts, chasing updates and redoing work. That is [₦6,000,000|$18,000] a year spent on work AI can do inside the Google Drive, Gmail and Notion you already use. Work out your own number below.",
+      "title": "You pay your team every month. Why are you still the one making sure the work gets done?",
+      "sub": "Say you pay your team [₦1,000,000|$3,000] a month and half of what they hand in, you still have to check, chase or redo. That is [₦6,000,000|$18,000] a year paying for work you end up doing yourself. A system inside the Gmail, Google Sheets, Google Drive and Notion you already use shows your team what to do and shows you what is done, without asking. Work out your own number below.",
+      "_hero_clips_help": "Team page only. Empty until the talking-head video is ready. Add one entry like the shared hero_clips: src, poster, label, alt.",
+      "hero_clips": [],
+      "group_videos": false,
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
       "loop": true,
       "faqs": [
         {
           "question": "Can my VA or assistant use these setups?",
-          "answer": "Yes. You set each one up inside your own Google Drive, Gmail and Notion, so the sheets, trackers and prompts belong to your business. Your assistant works from what you built, and it all stays with you if they leave. Your kit access link is for one person, so you keep the setup steps and share the working files."
+          "answer": "Yes. You set each one up inside your own Google Drive, Gmail and Notion, so the sheets, trackers and Claude skills belong to your business. Your assistant works from what you built, and it all stays with you if they leave. Your kit access link is for one person, so you keep the setup steps and share the working files."
         }
       ],
       "pains": [
@@ -201,9 +204,9 @@
           "fix": "Every hour you spend chasing is an hour of your own pay gone. Replies get drafted and a daily recap comes to you."
         },
         {
-          "label": "Salary for copy and paste",
-          "pain": "You pay someone every month to type bank alerts into a spreadsheet.",
-          "fix": "That part of their salary buys work a sheet can do on its own. Bank alerts and expenses sort themselves into one sheet."
+          "label": "Boosting posts and hoping",
+          "pain": "You pay for ads every week and cannot say which one brought the sales.",
+          "fix": "Every ad that does not sell is money gone. Your ad results land in the same dashboard, so you see which ads to keep and which to switch off."
         },
         {
           "label": "Sold out, still confused at month-end",
@@ -214,6 +217,16 @@
           "label": "Begging for money you already earned",
           "pain": "You keep putting off the awkward \"please pay\" message.",
           "fix": "Every week you delay, money you earned sits in someone else's account. Overdue invoices get flagged for you."
+        },
+        {
+          "label": "Posting into the void",
+          "pain": "Your social media manager posts every day, and nobody can tell you which posts bring customers.",
+          "fix": "Content that does not sell is salary spent on likes. A dashboard pulls in your post numbers, so you see which posts and angles perform and plan more of them."
+        },
+        {
+          "label": "Salary for copy and paste",
+          "pain": "You pay someone every month to type bank alerts into a spreadsheet.",
+          "fix": "That part of their salary buys work a sheet can do on its own. Bank alerts and expenses sort themselves into one sheet."
         },
         {
           "label": "One sick day away from zero",
@@ -227,7 +240,7 @@
         "Skip it if you want an accountant or tax filing.",
         "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
       ],
-      "nocode": "Zero coding required. If your staff can copy, paste, and follow a 5-minute video, they can run this. (The one advanced setup is optional.)",
+      "nocode": "Zero coding required. If your staff can follow a 5-minute video, they can set this up and run it.",
       "pains_intro": "Each of these is paid for twice: once in salary, and again in your own hours. If your hour is worth [₦50,000|$100], five hours a week of chasing is [₦13,000,000|$26,000] a year."
     }
   },
@@ -301,9 +314,9 @@
   "groups_intro": "Most people who land here want one of these four off their plate. Pick yours. The rest come with it.",
   "groups": [
     {
-      "name": "Content and social",
-      "old": "Planning posts at 9 PM and writing every caption from scratch.",
-      "new": "A month of posts planned, drafted and queued in one sitting, without opening Instagram.",
+      "name": "Content and ads",
+      "old": "Planning posts at 9 PM, then digging through Meta Ads Manager or chasing whoever runs your ads for a report.",
+      "new": "A month of posts planned, drafted and queued in one sitting, plus one simple dashboard that shows which posts, angles and ads bring sales, without opening Ads Manager or waiting on a report.",
       "video": "/assets/video/hero-scheduling.mp4",
       "poster": "/assets/img/hero-scheduling-poster.jpg"
     },
@@ -316,15 +329,15 @@
     },
     {
       "name": "Admin and money",
-      "old": "Copying bank alerts, receipts and lead details into spreadsheets line by line.",
-      "new": "Bank alerts and expenses sorted into one sheet, with your income summary arriving on its own.",
+      "old": "Copying bank alerts, receipts and lead details into spreadsheets line by line, and still not knowing what you actually made.",
+      "new": "Bank alerts and expenses sort themselves into one sheet, personal and business spending are separated automatically, and a profit dashboard shows what you made this month.",
       "video": "/assets/video/income-tracker-teaser.mp4",
       "poster": "/assets/img/hero-income-loop.jpg"
     },
     {
       "name": "Clients and communication",
-      "old": "Typing the same reply for the tenth time and chasing overdue invoices.",
-      "new": "Replies drafted, overdue invoices flagged and a daily recap sent to you.",
+      "old": "Typing the same reply for the tenth time, leads going cold after one message, and chasing teammates and clients for updates.",
+      "new": "Cold leads get an automatic follow-up, replies are drafted for you, overdue invoices are flagged, and a daily recap shows every update from your team and clients in one place.",
       "video": "/assets/video/inbox-followup.mp4",
       "poster": "/assets/img/inbox-followup-poster.jpg"
     }
@@ -339,5 +352,6 @@
     "hours_back_per_week": 2
   },
   "guarantee_double": true,
-  "_guarantee_help": "guarantee_double: true means the refund is double: the price back plus the same amount again. The extra amount is worked out from price_now, so it is never typed twice."
+  "_guarantee_help": "guarantee_double: true means the refund is double: the price back plus the same amount again. The extra amount is worked out from price_now, so it is never typed twice.",
+  "_todo_analytics": "The analytics and ads dashboard setup is promised on the kit pages (team pain cards, Content and ads group). Add it to the kit."
 }

@@ -80,8 +80,15 @@ fbq('track', 'PageView');
   <main id="main">
 <section class="hero sales-hero">
   <div class="wrap hero-stack">
-    <h1 class="h1-long">You hired help to buy back your time. Now you pay salaries and still chase every task.</h1>
-    <p class="lead">If you pay a VA, a social media manager, or an admin and still spend your evenings checking updates, repeating instructions, and fixing half-done work, watch this short video. I build the systems inside the apps you already use and train your staff to run them.</p>
+    <h1 class="h1-long">You hired help to buy back your time. Now <span class="h1-mark">you pay salaries and still chase every task.</span></h1>
+    <p class="lead">You pay a VA, a social media manager or an admin. And still:</p>
+    <ul class="cross-list apply-pains">
+      <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
+      <li>You pay for ads every week and cannot say which one brought the sales.</li>
+      <li>Your team posts every day and nobody can tell you which posts bring customers.</li>
+      <li>Payments land in the bank and nobody updates the records until month-end.</li>
+    </ul>
+    <p class="lead">Watch this short video. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them.</p>
   </div>
 </section>
 
@@ -95,7 +102,7 @@ fbq('track', 'PageView');
 <section class="section section--tint" id="cost">
   <div class="wrap read-wide reveal">
     <h2>Calculate what the chasing costs you every year</h2>
-    <p>Use your own numbers below. Nothing is saved unless you submit your application.</p>
+    <p>Use your own numbers below.</p>
     <div class="calc" data-calc>
       <p class="currency-switch" role="group" aria-label="Currency">Show in
         <button type="button" class="currency-btn" data-currency="NGN" aria-pressed="true">&#8358; (NGN)</button> |
@@ -112,7 +119,7 @@ fbq('track', 'PageView');
           <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll"></span>
         </label>
         <fieldset>
-          <legend>How much of their week goes to copying, typing, and moving data between apps?</legend>
+          <legend>How much of their work do you still have to check, chase or redo?</legend>
           <label class="pill"><input type="radio" name="calc_share" value="0.1"> A little (10%)</label>
           <label class="pill"><input type="radio" name="calc_share" value="0.25"> A quarter (25%)</label>
           <label class="pill"><input type="radio" name="calc_share" value="0.5"> Half (50%)</label>
@@ -121,7 +128,7 @@ fbq('track', 'PageView');
       </div>
       <div class="calc-result" aria-live="polite">
         <p>Your time spent chasing: <strong data-out="chasing">&mdash;</strong> per month</p>
-        <p>Payroll spent on manual copy-and-paste: <strong data-out="payroll">&mdash;</strong> per month</p>
+        <p>Payroll spent on work you check, chase or redo: <strong data-out="payroll">&mdash;</strong> per month</p>
         <p class="calc-total">Total annual cost to your business: <strong data-out="yearly">&mdash;</strong> per year</p>
         
         
@@ -134,12 +141,26 @@ fbq('track', 'PageView');
 
 <section class="section">
   <div class="wrap read-wide prose reveal">
+    <h2>What changes after the setup</h2>
+    <ul class="tick-list">
+      <li><strong>You stop chasing.</strong> A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.</li>
+      <li><strong>You know which ads to keep.</strong> Your ad results land in one dashboard, so you see which ads brought sales and switch off the rest.</li>
+      <li><strong>You know which posts sell.</strong> Your post numbers sit in the same dashboard, so your team makes more of what brings customers.</li>
+      <li><strong>You know your real profit any day.</strong> Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.</li>
+      <li><strong>Your setup stays when staff leave.</strong> Instructions, prompts and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.</li>
+      <li><strong>Your team runs it, not you.</strong> I train your staff to use every part of it, so the work moves while you step back.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide prose reveal">
     <h2>How it works</h2>
     <ol class="steps">
       <li>Watch the short video above.</li>
       <li>Complete the 6-question application below. It takes two minutes.</li>
       <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
-      <li>If we're a fit, I walk you through the exact scope and investment on the call. If the self-serve Starter Kit is enough, I will tell you plainly.</li>
+      <li>If we're a fit, I walk you through the exact scope on the call and how we can work together.</li>
     </ol>
   </div>
 </section>
@@ -167,7 +188,7 @@ fbq('track', 'PageView');
 <section class="section section--tint" id="application">
   <div class="wrap read-wide">
     <h2>Your application</h2>
-    <p class="apply-locked" id="apply-locked">The form shows here once you finish the video above.</p>
+    <p class="apply-locked" id="apply-locked">The form shows here after the first minute of the video above.</p>
 
     <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate hidden>
       <div class="field-row">
@@ -179,8 +200,8 @@ fbq('track', 'PageView');
           <input type="email" name="email" required maxlength="200" autocomplete="email">
           <span class="field-error" data-error="email" hidden></span>
         </label>
-        <label>WhatsApp Number
-          <input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="+234">
+        <label>WhatsApp Number (with country code)
+          <input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="Start with + and your country code">
           <span class="field-error" data-error="whatsapp" hidden></span>
         </label>
       </div>
@@ -204,6 +225,7 @@ fbq('track', 'PageView');
         <label class="pill"><input type="checkbox" name="tasks" value="invoices"> Chasing unpaid invoices</label>
         <label class="pill"><input type="checkbox" name="tasks" value="content"> Content and posting</label>
         <label class="pill"><input type="checkbox" name="tasks" value="video"> Video editing</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="ads"> Running ads and tracking the results</label>
         <label class="pill"><input type="checkbox" name="tasks" value="other"> Something else</label>
         <label class="tasks-other" hidden>What else is slowing you down?
           <input type="text" name="tasks_other" maxlength="200">
@@ -246,6 +268,9 @@ fbq('track', 'PageView');
         <label class="pill"><input type="checkbox" name="tools" value="Google Sheets"> Google Sheets</label>
         <label class="pill"><input type="checkbox" name="tools" value="Notion"> Notion</label>
         <label class="pill"><input type="checkbox" name="tools" value="WhatsApp"> WhatsApp</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Meta Ads"> Meta Ads</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Stripe"> Stripe</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Metricool or Buffer"> Metricool or Buffer (social media analytics)</label>
         <label class="pill"><input type="checkbox" name="tools" value="Other"> Other</label>
         <label class="tools-other" hidden>Which other tools?
           <input type="text" name="tools_other" maxlength="200">

@@ -3,9 +3,9 @@
 import applyCfg from "../config/apply.json" with { type: "json" };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Other"];
+export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Meta Ads", "Stripe", "Metricool or Buffer", "Other"];
 export const STAFF = { none: "None, works alone", "1": "1", "2": "2", "3-4": "3 to 4", "5+": "5 or more" };
-export const TASKS = { money: "Tracking money and bank alerts", reports: "Getting updates and reports from staff", instructions: "Repeating the same instructions", replies: "Client replies and follow-ups", invoices: "Chasing unpaid invoices", content: "Content and posting", video: "Video editing", other: "Something else" };
+export const TASKS = { money: "Tracking money and bank alerts", reports: "Getting updates and reports from staff", instructions: "Repeating the same instructions", replies: "Client replies and follow-ups", invoices: "Chasing unpaid invoices", content: "Content and posting", video: "Video editing", ads: "Running ads and tracking the results", other: "Something else" };
 export const TIMELINES = { now: "Immediately", soon: "Within 30 to 60 days", research: "Just researching for later" };
 export const BUDGETS = { ready: "Budget set aside, ready to start", later: "Budget set aside, starting a bit later", no: "Not right now, wants the Starter Kit" };
 
@@ -35,7 +35,7 @@ export function validateApplication(body = {}) {
 
   if (!name) errors.name = "Please add your first name.";
   if (!EMAIL_RE.test(email)) errors.email = "Please check your email address.";
-  if (!/^\+?[0-9 ()-]{7,30}$/.test(whatsapp)) errors.whatsapp = "Please check your WhatsApp number.";
+  if (!/^\+?[0-9 ()-]{7,30}$/.test(whatsapp)) errors.whatsapp = "Please add your WhatsApp number, starting with + and your country code.";
   if (!Object.hasOwn(STAFF, staff)) errors.staff = "Please pick how many staff you have.";
   if (!tasks.length) errors.tasks = "Please pick at least one task.";
   if (![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";

@@ -18,7 +18,7 @@
           <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll"></span>
         </label>
         <fieldset>
-          <legend>How much of their week goes to copying, typing, and moving data between apps?</legend>
+          <legend>How much of their work do you still have to check, chase or redo?</legend>
           <label class="pill"><input type="radio" name="calc_share" value="0.1"> A little (10%)</label>
           <label class="pill"><input type="radio" name="calc_share" value="0.25"> A quarter (25%)</label>
           <label class="pill"><input type="radio" name="calc_share" value="0.5"> Half (50%)</label>
@@ -27,7 +27,7 @@
 {{/if}}      </div>
       <div class="calc-result" aria-live="polite">
         <p>{{calc_hours_out}} <strong data-out="chasing">&mdash;</strong> per month</p>
-{{#if calc_team}}        <p>Payroll spent on manual copy-and-paste: <strong data-out="payroll">&mdash;</strong> per month</p>
+{{#if calc_team}}        <p>Payroll spent on work you check, chase or redo: <strong data-out="payroll">&mdash;</strong> per month</p>
 {{/if}}        <p class="calc-total">Total annual cost to your business: <strong data-out="yearly">&mdash;</strong> per year</p>
         {{#if calc_close}}<p>{{calc_close}}</p>{{/if}}
         {{#if calc_compare}}<p class="calc-compare" data-compare-ngn="{{price_now}}" data-compare-usd="{{price_usd}}">Compare that with <strong data-out="kitprice">{{price_now}}</strong>, one time, for the kit.<span data-out="times"></span></p>{{/if}}
