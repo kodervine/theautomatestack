@@ -693,3 +693,54 @@ body:has(.site-header--sales) .btn--big:focus-visible { box-shadow: 0 0 44px 8px
 .buy-reviews-title { margin: 0; font-weight: 700; }
 .buy-reviews .proof-list { margin-top: var(--space-4); }
 .section--dark .buy-reviews .proof-item figcaption span { color: inherit; opacity: .75; }
+
+/* ---------- Cost calculator (shared: /apply and the team kit page) ---------- */
+.calc { background: var(--white); border: 1px solid rgba(116,108,97,.15); border-radius: var(--radius-lg); padding: var(--space-6); margin-top: var(--space-6); }
+.currency-switch { margin: 0 0 var(--space-6); color: var(--stone); font-size: .9rem; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.currency-btn { font: inherit; font-weight: 700; padding: .3rem .7rem; border: 1px solid rgba(116,108,97,.4); border-radius: 999px; background: transparent; color: var(--onyx); cursor: pointer; }
+.currency-btn[aria-pressed="true"] { background: var(--bronze); border-color: var(--bronze); }
+.currency-btn:focus-visible { outline: 3px solid var(--bronze); outline-offset: 2px; }
+.calc-fields { display: grid; gap: var(--space-4); }
+.calc label, .apply-form label { display: grid; gap: var(--space-1); font-weight: 700; font-size: .95rem; }
+.calc .hint { font-weight: 400; color: var(--stone); }
+.calc input[type="number"], .apply-form input[type="tel"], .apply-form textarea, .apply-form input[type="text"], .apply-form input[type="email"] { font: inherit; font-weight: 400; padding: .75rem 1rem; border: 1px solid rgba(116,108,97,.5); border-radius: var(--radius); background: var(--white); color: var(--onyx); width: 100%; }
+.money-input { display: flex; align-items: stretch; }
+.money-input .cur-sym { display: grid; place-items: center; padding: 0 .8rem; border: 1px solid rgba(116,108,97,.5); border-right: 0; border-radius: var(--radius) 0 0 var(--radius); background: rgba(200,153,108,.12); font-weight: 700; }
+.money-input input { border-radius: 0 var(--radius) var(--radius) 0 !important; }
+.calc fieldset, .apply-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.calc legend, .apply-form legend { font-weight: 700; font-size: .95rem; margin-bottom: var(--space-2); padding: 0; width: 100%; }
+label.pill { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; padding: .5rem .9rem; border: 1px solid rgba(116,108,97,.35); border-radius: 999px; background: var(--white); cursor: pointer; }
+label.pill input, label.level input { accent-color: var(--bronze); }
+.calc-result { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(116,108,97,.2); }
+.calc-result p { margin: 0 0 var(--space-2); }
+.calc-total { font-size: 1.15rem; }
+.calc-total strong { color: var(--bronze); }
+
+/* ---------- /apply ---------- */
+.apply-watch .qc-player-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--onyx); border-radius: var(--radius-lg); overflow: hidden; }
+.apply-watch .qc-player, .apply-watch .qc-player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.apply-watch .qc-note { margin: var(--space-6) 0 0; color: var(--stone); }
+.apply-locked { color: var(--stone); }
+.apply-form { display: grid; gap: var(--space-8); margin-top: var(--space-6); }
+.apply-form .btn { cursor: pointer; font-family: var(--font-body); justify-self: start; }
+.apply-form input:focus-visible, .apply-form textarea:focus-visible, .calc input:focus-visible { outline: 3px solid var(--bronze); outline-offset: 1px; }
+.field-row { display: grid; gap: var(--space-4); }
+@media (min-width: 48rem) { .field-row { grid-template-columns: repeat(3, 1fr); } }
+.apply-form .levels { flex-direction: column; flex-wrap: nowrap; }
+label.level { display: flex; align-items: flex-start; gap: .7rem; font-weight: 400; padding: .75rem 1rem; border: 1px solid rgba(116,108,97,.3); border-radius: var(--radius); background: var(--white); cursor: pointer; }
+label.level input { margin-top: .3rem; flex: none; }
+label.level:has(input:checked), label.pill:has(input:checked) { border-color: var(--bronze); background: rgba(200,153,108,.12); }
+.tools-other, .tasks-other { width: 100%; }
+.tools-other[hidden], .tasks-other[hidden] { display: none; }
+.field-error { color: #a3341f; font-weight: 400; font-size: .85rem; width: 100%; }
+.form-status { margin: 0; color: var(--stone); }
+.apply-done { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-6); border: 1px solid rgba(200,153,108,.4); }
+.apply-done:focus { outline: none; }
+.apply-bridge { margin: var(--space-4) 0 0; font-size: .9rem; opacity: .85; }
+.apply-bridge a { color: inherit; text-decoration-color: var(--bronze); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+
+/* Money line above the "Which of these sounds like you?" cards */
+.pains-intro { max-width: 62ch; margin: 0 0 var(--space-8); font-size: 1.125rem; }
+
+/* The value maths under the first price */
+.value-line { font-size: 1.125rem; border-left: 3px solid var(--bronze); padding-left: var(--space-4); }

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply for a done-for-you setup | The Automate Stack</title>
+  <meta name="description" content="For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.">
+  <link rel="canonical" href="https://www.theautomatestack.com/apply/">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="The Automate Stack Blog" href="https://www.theautomatestack.com/blog/rss.xml">
+
+  <meta property="og:site_name" content="The Automate Stack">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apply for a done-for-you setup | The Automate Stack">
+  <meta property="og:description" content="For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.">
+  <meta property="og:url" content="https://www.theautomatestack.com/apply/">
+  <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Apply for a done-for-you setup | The Automate Stack">
+  <meta name="twitter:description" content="For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.">
+  <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Lato:wght@400;700&amp;family=Poppins:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/brand.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+  <script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1067023309651592');
+fbq('track', 'PageView');
+(function () {
+  var data = {"content_name":"Done-for-you application","content_type":"service"};
+  // A setup page: tell Meta which product is being viewed.
+  if (data.content_ids) fbq('track', 'ViewContent', data);
+  // Someone presses a buy button, on their way to Selar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn--big');
+    if (a && data.content_ids) fbq('track', 'InitiateCheckout', data);
+  }, { passive: true });
+  // The free-resource form: someone leaves their details to be contacted. Meta calls that a Lead.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('lead-form') || form.__leadSent) return;
+    form.__leadSent = true;
+    e.preventDefault();
+    fbq('track', 'Lead', { content_name: form.elements.freebie ? form.elements.freebie.value : '', content_category: 'free resource' });
+    setTimeout(function () { form.submit(); }, 250); // a moment for the browser to send the event before the page moves on
+  });
+  // The page Selar sends buyers back to after paying. Counted once per visit, and only when a setup is named in the link.
+  var m = /^\/before-you-go\/?$/.test(location.pathname) && new URLSearchParams(location.search).get('setup');
+  if (m) {
+    try { if (sessionStorage.getItem('px-purchase-' + m)) return; sessionStorage.setItem('px-purchase-' + m, '1'); } catch (x) {}
+    fbq('track', 'Purchase', { content_ids: [m], currency: 'NGN', value: 5000 });
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1067023309651592&amp;ev=PageView&amp;noscript=1"></noscript>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <header class="site-header site-header--sales">
+  <div class="wrap">
+    <span class="brand">
+      <img src="/assets/img/logo.png" alt="The Automate Stack logo" width="36" height="36">
+      <span>theautomatestack</span>
+    </span>
+    <p class="header-price">Done-for-you setup, Limited Spots available</p>
+  </div>
+  <div class="price-band">Done-for-you setup, Limited Spots available</div>
+</header>
+
+  <main id="main">
+<section class="hero sales-hero">
+  <div class="wrap hero-stack">
+    <h1 class="h1-long">You hired help to buy back your time. Now you pay salaries and still chase every task.</h1>
+    <p class="lead">If you pay a VA, a social media manager, or an admin and still spend your evenings checking updates, repeating instructions, and fixing half-done work, watch this short video. I build the systems inside the apps you already use and train your staff to run them.</p>
+  </div>
+</section>
+
+<section class="section apply-watch">
+  <div class="wrap read-wide">
+    <div class="qc-player-frame"><div id="apply-player" class="qc-player"></div></div>
+    <p class="qc-note" id="apply-note">The application form opens after the first minute of the video. Skipping ahead will not open it sooner.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="cost">
+  <div class="wrap read-wide reveal">
+    <h2>Calculate what the chasing costs you every year</h2>
+    <p>Use your own numbers below. Nothing is saved unless you submit your application.</p>
+    <div class="calc" data-calc>
+      <p class="currency-switch" role="group" aria-label="Currency">Show in
+        <button type="button" class="currency-btn" data-currency="NGN" aria-pressed="true">&#8358; (NGN)</button> |
+        <button type="button" class="currency-btn" data-currency="USD" aria-pressed="false">$ (USD)</button>
+      </p>
+      <div class="calc-fields">
+        <label>How many hours a week do you spend checking, chasing, or redoing your staff&#39;s work?
+          <input type="number" inputmode="decimal" min="0" max="100" step="0.5" name="calc_hours">
+        </label>
+        <label>What is one hour of your time worth? <span class="hint">(Unsure? Divide your monthly income by 160.)</span>
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_rate"></span>
+        </label>
+        <label>What is your total monthly payroll for your team?
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll"></span>
+        </label>
+        <fieldset>
+          <legend>How much of their week goes to copying, typing, and moving data between apps?</legend>
+          <label class="pill"><input type="radio" name="calc_share" value="0.1"> A little (10%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.25"> A quarter (25%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.5"> Half (50%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.75"> Most of it (75%)</label>
+        </fieldset>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <p>Your time spent chasing: <strong data-out="chasing">&mdash;</strong> per month</p>
+        <p>Payroll spent on manual copy-and-paste: <strong data-out="payroll">&mdash;</strong> per month</p>
+        <p class="calc-total">Total annual cost to your business: <strong data-out="yearly">&mdash;</strong> per year</p>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/assets/js/cost-calc.js"></script>
+
+
+<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Watch the short video above.</li>
+      <li>Complete the 6-question application below. It takes two minutes.</li>
+      <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
+      <li>If we're a fit, I walk you through the exact scope and investment on the call. If the self-serve Starter Kit is enough, I will tell you plainly.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap read-wide prose prose--dark reveal">
+    <h2>Only 3 spots open in December</h2>
+    <p>I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.</p>
+    <p>Spots go to qualified applicants in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.</p>
+    <p>Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.</p>
+    <p class="actions"><a class="btn btn--big" href="#application">Start my application</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <h2>Who should skip this</h2>
+    <p>Skip this if you work completely alone. The <a href="/starter-kit/">Starter Kit</a> is built for solo operators.</p>
+    <p>Skip this if you want an agency to hire or supervise your staff.</p>
+    <p>Skip this if you need accounting or tax filing.</p>
+    <p>Skip this if your core staff issue is honesty or attitude. Systems remove forgotten tasks and manual errors, while character stays a hiring decision.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="application">
+  <div class="wrap read-wide">
+    <h2>Your application</h2>
+    <p class="apply-locked" id="apply-locked">The form shows here once you finish the video above.</p>
+
+    <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate hidden>
+      <div class="field-row">
+        <label>First Name
+          <input type="text" name="name" required maxlength="100" autocomplete="given-name">
+          <span class="field-error" data-error="name" hidden></span>
+        </label>
+        <label>Email Address
+          <input type="email" name="email" required maxlength="200" autocomplete="email">
+          <span class="field-error" data-error="email" hidden></span>
+        </label>
+        <label>WhatsApp Number
+          <input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="+234">
+          <span class="field-error" data-error="whatsapp" hidden></span>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>1. How many staff or VAs work in your business?</legend>
+        <label class="pill"><input type="radio" name="staff" value="none" required> None, I work alone</label>
+        <label class="pill"><input type="radio" name="staff" value="1"> 1</label>
+        <label class="pill"><input type="radio" name="staff" value="2"> 2</label>
+        <label class="pill"><input type="radio" name="staff" value="3-4"> 3 to 4</label>
+        <label class="pill"><input type="radio" name="staff" value="5+"> 5 or more</label>
+        <span class="field-error" data-error="staff" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which weekly tasks are slowing you down most? Pick all that apply.</legend>
+        <label class="pill"><input type="checkbox" name="tasks" value="money"> Tracking money and bank alerts</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="reports"> Getting updates and reports from staff</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="instructions"> Repeating the same instructions</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="replies"> Client replies and follow-ups</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="invoices"> Chasing unpaid invoices</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="content"> Content and posting</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="video"> Video editing</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="other"> Something else</label>
+        <label class="tasks-other" hidden>What else is slowing you down?
+          <input type="text" name="tasks_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tasks" hidden></span>
+      </fieldset>
+
+      <fieldset class="levels">
+        <legend>2. Where is your business today? Pick 1 to 5 on the scale.</legend>
+        <label class="level"><input type="radio" name="today" value="1" required> <span><strong>1.</strong> Everything is in my head and in chats. Staff wait for me. I chase updates.</span></label>
+        <label class="level"><input type="radio" name="today" value="2" required> <span><strong>2.</strong> We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.</span></label>
+        <label class="level"><input type="radio" name="today" value="3" required> <span><strong>3.</strong> Staff use AI on their own. Everyone does it differently and nothing is shared.</span></label>
+        <label class="level"><input type="radio" name="today" value="4" required> <span><strong>4.</strong> One shared AI workspace holds my business context and SOPs. Staff run tasks from it. I review.</span></label>
+        <label class="level"><input type="radio" name="today" value="5" required> <span><strong>5.</strong> Apps are connected. Reports and follow-ups arrive without chasing. A new staff member can take over without retraining.</span></label>
+        <span class="field-error" data-error="today" hidden></span>
+      </fieldset>
+
+      <fieldset class="levels">
+        <legend>3. Where do you want your business to be in the next 3 months? Pick 1 to 5.</legend>
+        <label class="level"><input type="radio" name="goal" value="1" required> <span><strong>1.</strong> Everything is in my head and in chats. Staff wait for me. I chase updates.</span></label>
+        <label class="level"><input type="radio" name="goal" value="2" required> <span><strong>2.</strong> We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.</span></label>
+        <label class="level"><input type="radio" name="goal" value="3" required> <span><strong>3.</strong> Staff use AI on their own. Everyone does it differently and nothing is shared.</span></label>
+        <label class="level"><input type="radio" name="goal" value="4" required> <span><strong>4.</strong> One shared AI workspace holds my business context and SOPs. Staff run tasks from it. I review.</span></label>
+        <label class="level"><input type="radio" name="goal" value="5" required> <span><strong>5.</strong> Apps are connected. Reports and follow-ups arrive without chasing. A new staff member can take over without retraining.</span></label>
+        <span class="field-error" data-error="goal" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. When do you want this set up?</legend>
+        <label class="pill"><input type="radio" name="timeline" value="now" required> Immediately (I want one of the 3 December spots)</label>
+        <label class="pill"><input type="radio" name="timeline" value="soon"> Within 30 to 60 days</label>
+        <label class="pill"><input type="radio" name="timeline" value="research"> Just researching for later</label>
+        <span class="field-error" data-error="timeline" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Which tools does your team use daily?</legend>
+        <label class="pill"><input type="checkbox" name="tools" value="Gmail"> Gmail</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Google Drive"> Google Drive</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Google Sheets"> Google Sheets</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Notion"> Notion</label>
+        <label class="pill"><input type="checkbox" name="tools" value="WhatsApp"> WhatsApp</label>
+        <label class="pill"><input type="checkbox" name="tools" value="Other"> Other</label>
+        <label class="tools-other" hidden>Which other tools?
+          <input type="text" name="tools_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tools" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Do you have an investment budget set aside for a done-for-you setup and staff training, and are you ready to start?</legend>
+        <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I have a budget set aside and I am ready to start</label>
+        <label class="pill"><input type="radio" name="budget" value="later"> I have a budget, though I am looking to start a bit later</label>
+        <label class="pill"><input type="radio" name="budget" value="no"> Not right now, send me the Starter Kit details instead</label>
+        <span class="field-error" data-error="budget" hidden></span>
+      </fieldset>
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button class="btn btn--big" type="submit">Send my application</button>
+      <p class="form-status" id="apply-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="apply-call" hidden tabindex="-1">
+      <p>Thank you, <span data-name></span>. Pick a time for your 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
+      <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7" target="_blank" rel="noopener">Book Your 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+    <div class="apply-done" id="apply-waitlist" hidden tabindex="-1">
+      <p>All 3 December spots are filled. You are on the January waitlist, and I will email you first when a slot opens. While you wait, your team can start with our ready-made setups inside the Starter Kit.</p>
+      <p class="actions"><a class="btn btn--big" href="/team-starter-kit/">See the Team Starter Kit</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide reveal">
+    <h2>Questions you may be asking</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Do I have to learn AI tools myself?</summary>
+        <p>No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job.</p>
+      </details>
+      <details>
+        <summary>Who owns the setup if a staff member resigns?</summary>
+        <p>You do. Everything lives inside your own Google Drive, Gmail, and Notion. When someone leaves, the system stays in your business and the next hire works from the same files.</p>
+      </details>
+      <details>
+        <summary>How long does the setup take?</summary>
+        <p>That depends on how many apps and steps your team uses. We map out the exact scope and timeline on our call before you pay anything.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="apply-data">{"videoId":"s2Kj1UUNdfs","unlockSeconds":60,"kitPath":"/team-starter-kit/","draft":false}</script>
+<script type="module" src="/assets/js/apply.js"></script>
+
+  </main>
+  <footer class="sales-footer">
+  <p>Questions? <a href="mailto:support@theautomatestack.com">support@theautomatestack.com</a></p>
+  <p>&copy; 2026 The Automate Stack. All rights reserved. <a href="/privacy/">Privacy note</a></p>
+  <p>Registered with the Corporate Affairs Commission of Nigeria. Business Name No. 9841634.</p>
+  <div class="sales-disclaimer">
+    <p>Any examples of time or money on this page are only illustrations, not promises or estimates of what you will earn or save. Individual results will always vary and depend on your own situation, effort and skills.</p>
+    <p>Product names and logos belong to their owners. This page is not affiliated with or endorsed by them.</p>
+    <p>This site is not a part of the Facebook website or Meta Platforms, Inc. This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>
+    <p>This page uses the Meta Pixel to measure my ads. It saves cookies on your device. See the <a href="/privacy/">privacy note</a> for what it records and how to opt out.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>

@@ -4,6 +4,44 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, PUBLIC, writeFile, esc } from "./util.js";
 import { renderPage, renderPartial } from "./template.js";
+
+/** Escapes copy and turns each "[₦50,000|$100]" into a figure that shows in naira or dollars by the visitor's country. */
+export function moneyHtml(text = "") {
+  return esc(text).replace(/\[([^|\]]+)\|([^\]]+)\]/g, (_, ngn, usd) => `<span class="money" data-ngn="${ngn}" data-usd="${usd}">${ngn}</span>`);
+}
+
+const digits = (s) => Number(String(s ?? "").replace(/[^0-9.]/g, "")) || 0;
+
+/** Naira per dollar, taken from the kit's own two prices (₦50,000 and $50 gives 1,000). 0 while there is no dollar price. */
+export function kitRate(kit) {
+  const usd = digits(kit.price_usd);
+  return usd ? digits(kit.price_now) / usd : 0;
+}
+
+/** A naira amount that shows in dollars outside Nigeria, at the kit's own rate. Plain naira when there is no rate. */
+/**
+ * The "what the kit costs in your own hours" maths, from the example hour in config/starter-kit.json (value_maths).
+ * Every figure is worked out from the price, so it stays true when the price changes.
+ */
+export function valueLineHtml(kit) {
+  const v = kit.value_maths || {};
+  const hourNgn = digits(v.hour_ngn), hourUsd = digits(v.hour_usd), back = digits(v.hours_back_per_week);
+  const priceNgn = digits(kit.price_now), priceUsd = digits(kit.price_usd);
+  if (!hourNgn || !priceNgn || !back) return "";
+  const hours = (h) => (h <= 0.5 ? "half an hour" : h === 1 ? "one hour" : `${+h.toFixed(1)} hours`);
+  const pair = (ngn, usd) => (usd ? `<span class="money" data-ngn="${esc(ngn)}" data-usd="${esc(usd)}">${esc(ngn)}</span>` : esc(ngn));
+  const n = (x) => x.toLocaleString("en-US");
+  return `<p class="value-line">Here is the maths. Say one hour of your time is worth ${pair("₦" + n(hourNgn), hourUsd && "$" + n(hourUsd))}. ` +
+    `The whole kit costs ${pair("₦" + n(priceNgn), priceUsd && "$" + n(priceUsd))}, one time. That is ${pair(hours(priceNgn / hourNgn), hourUsd && priceUsd ? hours(priceUsd / hourUsd) : "")} of your time. ` +
+    `Now say these setups give you back just ${back === 2 ? "two" : back} hours a week. That is ${pair("₦" + n(back * hourNgn * 52), hourUsd && "$" + n(back * hourUsd * 52))} a year, from one payment.</p>`;
+}
+
+export function dualMoney(naira, rate) {
+  const ngn = "₦" + Math.round(digits(naira)).toLocaleString("en-US");
+  if (!rate) return ngn;
+  const usd = "$" + Math.round(digits(naira) / rate).toLocaleString("en-US");
+  return `<span class="money" data-ngn="${ngn}" data-usd="${usd}">${ngn}</span>`;
+}
 import { ctaItems, navMarkup, setSetupNav, socialLinks, jsonLdScripts } from "./render.js";
 
 export function readFreebies() {
@@ -25,7 +63,15 @@ export function readStarterKit() {
     partner_per: naira(Math.round((num(kit.price_now) * (Number(kit.partner_pct) || 0)) / 100)),
   };
   const fill = (s) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in tokens ? tokens[k] : m));
-  kit.faqs = (kit.faqs || []).map((f) => ({ question: fill(f.question), answer: fill(f.answer) }));
+  // The same answers as HTML, with every amount shown in naira or dollars by country.
+  const rate = kitRate(kit);
+  const moneyTokens = new Set(["price_now", "price_was", "guarantee_bonus", "community_yearly", "partner_per"]);
+  const fillHtml = (s) => String(s).split(/(\{\w+\})/).map((part) => {
+    const k = (part.match(/^\{(\w+)\}$/) || [])[1];
+    if (!k || !(k in tokens)) return esc(part);
+    return moneyTokens.has(k) ? dualMoney(tokens[k], rate) : esc(tokens[k]);
+  }).join("");
+  kit.faqs = (kit.faqs || []).map((f) => ({ question: fill(f.question), answer: fill(f.answer), answer_html: fillHtml(f.answer) }));
   return kit;
 }
 
@@ -96,32 +142,37 @@ function reviewsHtml(cfg, ids) {
 }
 
 /** The offer: what the kit is, then each bonus in its own block with its worth. Numbers and text come from config/starter-kit.json. */
-function stackHtml(kit, spotsLeft, taken, cap) {
-  const money = (n) => "\u20a6" + Number(n).toLocaleString("en-US");
+function stackHtml(kit, spotsLeft, taken, cap, founding = true) {
+  const money = (n) => dualMoney(n, kitRate(kit));
   const bonuses = (kit.stack.bonuses || []).filter((b) => !b.only_while_spots || spotsLeft > 0);
   const total = bonuses.reduce((sum, b) => sum + (typeof b.value === "number" ? b.value : 0), 0);
-  const blocks = bonuses.map((b, i) => {
-    const scarcity = b.only_while_spots ? " Only for the first " + cap + " founding members. " + taken + " of " + cap + " spots are gone. " + spotsLeft + " left. When they are gone, they are gone." : "";
+  const blocks = bonuses.map((b0, i) => {
+    // After the founding offer ends, a bonus can show its open_* wording instead.
+    const b = !founding && b0.open_title ? { ...b0, title: b0.open_title, text: b0.open_text || b0.text, short: b0.open_short || b0.short } : b0;
+    const scarcity = b.only_while_spots ? " Only for founding members. " + spotsLeft + " founding member spots left." : "";
     const value = typeof b.value === "number" ? money(b.value) : esc(b.value);
     const per = Math.round((Number(String(kit.price_now).replace(/[^0-9]/g, "")) * (Number(kit.partner_pct) || 0)) / 100);
     const n = per ? Math.ceil(Number(String(kit.price_now).replace(/[^0-9]/g, "")) / per) : 0;
+    // Built from our own numbers and money() spans, so it is not escaped again.
     const partner = b.partner_math && per ? " At today's price, each person you introduce earns you " + money(per) + ". Say you introduce " + n + " business owners. That is " + money(per * n) + " back, more than you paid for the kit." : "";
-    return `<div class="bonus-card"><p class="bonus-label">Bonus ${i + 1}</p><h3>${esc(b.title)}</h3><p>${esc(b.text)}${esc(partner)}${esc(scarcity)}</p><p class="bonus-value">Worth ${value}${b.value_note ? " " + esc(b.value_note) : ""}. Yours free.</p></div>`;
+    return `<div class="bonus-card"><p class="bonus-label">Bonus ${i + 1}</p><h3>${esc(b.title)}</h3><p>${esc(b.text)}${partner}${esc(scarcity)}</p><p class="bonus-value">${typeof b.value === "number" ? "Worth " : ""}${value}${b.value_note ? " " + esc(b.value_note) : ""}. Yours free.</p></div>`;
   }).join("");
-  return `<p class="core-line"><strong>The AutoStack Starter Kit.</strong> ${esc(kit.core)}</p><h3 class="bonus-heading">You are getting in early, so you get these on top. Free.</h3>${blocks}<div class="bonus-total"><p>Add it up. The bonuses alone are worth <strong>${money(total)}</strong>.</p><p>You are not paying ${money(total)}. You are not even paying the regular ${esc(kit.price_was)} for the kit.</p><p>Today, as a founding member, you pay just <strong>${esc(kit.price_now)}</strong>. The kit and every bonus.</p></div>`;
+  return `<p class="core-line"><strong>The AutoStack Starter Kit.</strong> ${esc(kit.core)}</p><h3 class="bonus-heading">${founding ? "You are getting in early, so you get these on top. Free." : "You also get these on top. Free."}</h3>${blocks}<div class="bonus-total"><p>Add it up. The bonuses alone are worth <strong>${money(total)}</strong>.</p>${founding ? `<p>You are not paying ${money(total)}. You are not even paying the regular ${money(kit.price_was)} for the kit.</p><p>Today, as a founding member, you pay just <strong>${money(kit.price_now)}</strong>. The kit and every bonus.</p>` : `<p>You pay <strong>${money(kit.price_now)}</strong>, one time. The kit and every bonus.</p>`}</div>`;
 }
 
 /** The closing recap: the kit and every bonus again, with its worth, right before the buy button. */
-function recapHtml(kit, spotsLeft) {
-  const money = (n) => "\u20a6" + Number(n).toLocaleString("en-US");
+function recapHtml(kit, spotsLeft, cap) {
+  const founding = kit.founding_price_active !== false;
+  const money = (n) => dualMoney(n, kitRate(kit));
   const bonuses = (kit.stack.bonuses || []).filter((b) => !b.only_while_spots || spotsLeft > 0);
   const total = bonuses.reduce((sum, b) => sum + (typeof b.value === "number" ? b.value : 0), 0);
-  const li = bonuses.map((b, i) => {
+  const li = bonuses.map((b0, i) => {
+    const b = !founding && b0.open_title ? { ...b0, title: b0.open_title, short: b0.open_short || b0.short } : b0;
     const worth = typeof b.value === "number" ? money(b.value) : esc(b.value);
-    const only = b.only_while_spots ? ", first 20 founding members only" : "";
-    return `<li><strong>Bonus ${i + 1}:</strong> ${esc(b.short || b.title)} <span>(worth ${worth}${b.value_note ? " " + esc(b.value_note) : ""}${only})</span></li>`;
+    const only = b.only_while_spots ? `, first ${cap} founding members only` : "";
+    return `<li><strong>Bonus ${i + 1}:</strong> ${esc(b.short || b.title)} <span>(${typeof b.value === "number" ? "worth " + worth : worth.toLowerCase()}${b.value_note ? " " + esc(b.value_note) : ""}${only})</span></li>`;
   }).join("");
-  return `<div class="recap"><p class="recap-title">Here is what you get today:</p><ul class="tick-list"><li><strong>The AutoStack Starter Kit</strong> with all 36 setups</li>${li}</ul><p class="recap-total">${money(total)} in bonuses. Yours free.</p></div>`;
+  return `<div class="recap"><p class="recap-title">Here is what you get today:</p><ul class="tick-list"><li><strong>The AutoStack Starter Kit</strong> with every ready-made setup</li>${li}</ul><p class="recap-total">${money(total)} in bonuses. Yours free.</p></div>`;
 }
 
 function videoHtml(s) {
@@ -195,6 +246,67 @@ function replayEntries({ site, drafts }) {
       extra: { ...withPage("thanks"), replay_html },
     },
   ];
+}
+
+/** The done-for-you application page (config/apply.json). */
+function readApplyConfig() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "apply.json"), "utf8"));
+}
+
+/** Links to /apply/ only show where the page exists: live when ready, and in the draft preview. */
+function applyIsBuilt(drafts) {
+  return readApplyConfig().status === "ready" || Boolean(drafts);
+}
+
+/**
+ * /apply/: video, then the application form. No price on this page.
+ * ready = live (needs video_id and call_url). draft = built only in the draft preview.
+ */
+// Wording for the cost calculator: one set for owners with staff, one for people who work alone.
+const CALC_TEAM = { calc_team: true, calc_title: "Calculate what the chasing costs you every year", calc_hours_q: "How many hours a week do you spend checking, chasing, or redoing your staff's work?", calc_hours_out: "Your time spent chasing:" };
+const CALC_SOLO = { calc_team: false, calc_title: "Calculate what these jobs cost you every year", calc_hours_q: "How many hours a week do you spend on captions, video edits, DMs and typing in bank alerts?", calc_hours_out: "Your hours on these jobs:" };
+
+function applyEntries({ site, drafts }) {
+  const cfg = readApplyConfig();
+  if (cfg.status !== "ready" && !drafts) return [];
+  if (cfg.status === "ready") {
+    const missing = [["video_id", cfg.video_id], ["call_url", cfg.call_url]].filter(([, v]) => !v).map(([k]) => k);
+    if (missing.length) throw new Error(`/apply is marked ready but config/apply.json has no ${missing.join(", ")}, so it will not build.`);
+  }
+  const levels = cfg.levels.map((text, i) => ({ n: i + 1, text }));
+  const video_html = cfg.video_id
+    ? `<div class="qc-player-frame"><div id="apply-player" class="qc-player"></div></div>`
+    : `<div class="video-placeholder">Video goes here. Add video_id in config/apply.json.</div>`;
+  const apply_json = JSON.stringify({ videoId: cfg.video_id, unlockSeconds: Number(cfg.unlock_seconds) || 0, kitPath: cfg.kit_path, draft: cfg.status !== "ready" }).replace(/</g, "\\u003c");
+  return [{
+    path: "/apply/",
+    template: "pages/apply.html",
+    layout: "base-sales.html",
+    title: `Apply for a done-for-you setup | ${site.publisher_name}`,
+    description: "For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.",
+    noindex: true,
+    extra: {
+      header_note: "Done-for-you setup, Limited Spots available",
+      video_html,
+      apply_json,
+      levels_today: levels,
+      levels_goal: levels,
+      month: cfg.month,
+      next_month: cfg.next_month,
+      spots_per_month: cfg.spots_per_month,
+      spots_open: cfg.spots_open,
+      month_full: !cfg.spots_open,
+      call_url: cfg.call_url || "#",
+      kit_path: cfg.kit_path,
+      ...CALC_TEAM,
+      calc_class: " section--tint",
+      calc_note: "Use your own numbers below. Nothing is saved unless you submit your application.",
+      calc_close: "",
+      apply_note: Number(cfg.unlock_seconds) > 0 ? `The application form opens after ${Number(cfg.unlock_seconds) === 60 ? "the first minute" : `${Number(cfg.unlock_seconds)} seconds`} of the video. Skipping ahead will not open it sooner.` : "The application form unlocks once you finish watching. Skipping ahead will not open it sooner.",
+      calc_compare: false,
+      pixel_json: JSON.stringify({ content_name: "Done-for-you application", content_type: "service" }),
+    },
+  }];
 }
 
 /**
@@ -366,15 +478,17 @@ export function buildPages({ out, site, posts, drafts }) {
   // Founding member spots. Update founding_taken in config/starter-kit.json whenever someone joins.
   const foundingCap = Number(kit.founding_cap) || 0;
   const foundingTaken = Number(kit.founding_taken) || 0;
-  const spotsLeft = Math.max(0, foundingCap - foundingTaken);
+  // founding_price_active: false ends the founding offer (no strike-through price, no founding-only bonuses).
+  const foundingActive = kit.founding_price_active !== false;
+  const spotsLeft = foundingActive ? Math.max(0, foundingCap - foundingTaken) : 0;
   // Partner share maths, worked out from the price so it stays true when the price changes.
   const priceNum = Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0;
   const partnerPer = Math.round((priceNum * (Number(kit.partner_pct) || 0)) / 100);
   const partnerN = partnerPer ? Math.ceil(priceNum / partnerPer) : 0;
   const naira = (n) => "\u20a6" + Number(n).toLocaleString("en-US");
-  const scarcityLine = foundingCap && spotsLeft > 0 ? `Only ${spotsLeft} of ${foundingCap} founding spots left` : "";
-  const onboardingLine = !foundingCap ? "" : spotsLeft > 0
-    ? `The first ${foundingCap} founding members also get a one-on-one onboarding call with me, so I understand your use case. ${foundingTaken} are in. ${spotsLeft} spots left.`
+  const scarcityLine = foundingCap && spotsLeft > 0 ? `${spotsLeft} founding member spots left` : "";
+  const onboardingLine = !foundingCap || !foundingActive ? "" : spotsLeft > 0
+    ? `The first ${foundingCap} founding members also get a one-on-one onboarding call with me, so I understand your use case. ${spotsLeft} founding member spots left.`
     : `The first ${foundingCap} founding members got a one-on-one onboarding call with me. Those spots are full.`;
   const kitFaqSchema = {
     "@context": "https://schema.org",
@@ -388,11 +502,43 @@ export function buildPages({ out, site, posts, drafts }) {
   // "<" is escaped so the JSON can sit safely inside a script tag.
   const setupNamesJson = JSON.stringify(Object.fromEntries(setups.map((s) => [s.slug, s.name]))).replace(/</g, "\\u003c");
   const setupNotionJson = JSON.stringify(Object.fromEntries(setups.filter((s) => /^https:\/\//.test(s.notion_url || "")).map((s) => [s.slug, s.notion_url]))).replace(/</g, "\\u003c");
-  const kitExtra = { faqs: kit.faqs.map((f, i) => ({ ...f, open: i === 0 ? " open" : "" })), header_note: "The AutoStack Starter Kit", guarantee_bonus: kit.guarantee_bonus, guarantee_days: kit.guarantee_days, price_was: kit.price_was, price_now: kit.price_now, scarcity_line: scarcityLine, community_yearly: naira((kit.stack.bonuses.find((b) => b.community) || {}).value || 0), partner_per: naira(partnerPer), partner_n: partnerN, partner_back: naira(partnerPer * partnerN), onboarding_line: onboardingLine, stack_html: stackHtml(kit, spotsLeft, foundingTaken, foundingCap), recap_html: recapHtml(kit, spotsLeft), trust: [], buy_href: site.starter_kit_url, pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\u003c"), reviews_title: reviewsCfg.title, reviews_intro: reviewsCfg.intro, reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_top), reviews_more_title: reviewsCfg.more_title, reviews_buy_title: reviewsCfg.buy_title, reviews_buy_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_buy), reviews_more_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_more), reviews_community_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_community) };
+  // The founding-member FAQ only makes sense while the founding price runs.
+  const kitFaqs = kit.faqs.filter((f) => foundingActive || !/^What does founding member mean/.test(f.question));
+  const communityYearly = naira((kit.stack.bonuses.find((b) => b.community) || {}).value || 0);
+  // Every amount on the kit pages shows in naira in Nigeria and in dollars elsewhere.
+  const rate = kitRate(kit);
+  const dual = (n) => dualMoney(n, rate);
+  const faqItems = (list) => list.map((f, i) => ({ ...f, answer_html: f.answer_html || esc(f.answer), open: i === 0 ? " open" : "" }));
+  const kitExtra = { faqs: faqItems(kitFaqs), founding_active: foundingActive, founding_inactive: !foundingActive,
+    value_line_html: valueLineHtml(kit), price_now_html: dual(kit.price_now), price_was_html: dual(kit.price_was), guarantee_bonus_html: dual(kit.guarantee_bonus), community_yearly_html: dual((kit.stack.bonuses.find((b) => b.community) || {}).value || 0),
+    community_line_html: foundingActive ? `Everything above, one time. The community alone becomes ${dual((kit.stack.bonuses.find((b) => b.community) || {}).value || 0)} a year later, and it is free for life for founding members.` : "Everything above, one time. The community is included.",
+    community_line: foundingActive ? `Everything above, one time. The community alone becomes ${communityYearly} a year later, and it is free for life for founding members.` : "Everything above, one time. The community is included.",
+    nocode_answer: "No coding needed. If you can copy, paste and follow a 5-minute video, you can run this. (The one advanced setup is optional.)",
+    apply_hero_html: "", apply_skip_html: "", apply_built_html: "", calc_slot: "", calc_top: "", header_note: "The AutoStack Starter Kit", guarantee_bonus: kit.guarantee_bonus, guarantee_days: kit.guarantee_days, price_was: kit.price_was, price_now: kit.price_now, scarcity_line: scarcityLine, community_yearly: naira((kit.stack.bonuses.find((b) => b.community) || {}).value || 0), partner_per: naira(partnerPer), partner_n: partnerN, partner_back: naira(partnerPer * partnerN), onboarding_line: onboardingLine, stack_html: stackHtml(kit, spotsLeft, foundingTaken, foundingCap, foundingActive), recap_html: recapHtml(kit, spotsLeft, foundingCap), trust: [], buy_href: site.starter_kit_url, pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\u003c"), reviews_title: reviewsCfg.title, reviews_intro: reviewsCfg.intro, reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_top), reviews_more_title: reviewsCfg.more_title, reviews_buy_title: reviewsCfg.buy_title, reviews_buy_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_buy), reviews_more_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_more), reviews_community_html: reviewsHtml(reviewsCfg, reviewsCfg.starter_kit_community) };
+  // Links to /apply/ and the cost calculator: the team page only, and the links only where /apply/ exists.
+  const applyCfg = readApplyConfig();
+  const applyLinks = applyIsBuilt(drafts);
+  const teamExtras = () => ({
+    nocode_answer: kit.pages.team.nocode || "",
+    calc_top: renderPartial("cost-calc", { ...CALC_TEAM, calc_class: "", calc_note: "Use your own numbers below. Nothing is saved or sent anywhere.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
+    calc_link: "Work out what this costs your business in naira or dollars",
+    ...(applyLinks ? {
+      apply_hero_html: `<p class="apply-bridge">Want me to build this for your business and train your staff directly? I take ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Apply here</a>.</p>`,
+      apply_skip_html: `<p>Skip the DIY kit if you want me to set everything up and train your team for you. I take ${applyCfg.spots_per_month} done-for-you clients a month. <a href="/apply/">Apply here</a>.</p>`,
+      apply_built_html: `<p>For businesses with staff, I also build these systems myself and train the team, ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Apply here</a>.</p>`,
+    } : {}),
+  });
+  // The solo pages get the calculator too, without the payroll questions.
+  const soloCalc = () => ({
+    calc_top: renderPartial("cost-calc", { ...CALC_SOLO, calc_class: "", calc_note: "Use your own numbers below. Nothing is saved or sent anywhere.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
+    calc_link: "Work out what this costs you in naira or dollars",
+  });
   const kitPage = (v) => {
     const c = kit.pages[v];
     return {
-      hero_eyebrow: c.eyebrow || "", hero_callout: c.callout || "", hero_title: c.title, hero_clips: kit.hero_clips, hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: c.sub, cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
+      ...(v === "team" ? teamExtras() : soloCalc()),
+      pains_intro: moneyHtml(c.pains_intro || ""),
+      hero_eyebrow: c.eyebrow || "", hero_callout: moneyHtml(c.callout || ""), hero_title: c.title, hero_clips: kit.hero_clips, hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: moneyHtml(c.sub), cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
       groups_title: kit.groups_title, groups_intro: kit.groups_intro, groups: kit.groups.map((g) => ({ ...g, media_html: [[g.video, g.poster], [g.video2, g.poster2]].filter((m) => m[0]).map((m) => `<video class="pillar-video" controls playsinline preload="none" poster="${m[1]}"><source src="${m[0]}" type="video/mp4"></video>`).join("") })), price_title: kit.price_title,
       pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", page_variant: v, value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\\u003c"),
     };
@@ -400,6 +546,7 @@ export function buildPages({ out, site, posts, drafts }) {
   const replayPages = replayEntries({ site, drafts });
   const pages = [
     ...replayPages,
+    ...applyEntries({ site, drafts }),
     ...quickClassEntries({ site, drafts }),
     {
       path: "/",
@@ -421,7 +568,7 @@ export function buildPages({ out, site, posts, drafts }) {
       template: "pages/starter-kit.html",
       layout: "base-sales.html",
       title: `The AutoStack Starter Kit | ${site.publisher_name}`,
-      description: "36 ready-made templates that connect AI to the tools you already use: Notion, Gmail, your spreadsheets, Canva and Trello. Prompts written, a test checklist on each one.",
+      description: "Ready-made templates that connect AI to the tools you already use: Notion, Gmail, your spreadsheets, Canva and Trello. Prompts written, a test checklist on each one.",
       jsonld: jsonLdScripts(kitFaqSchema),
       extra: { ...kitExtra, ...kitPage("solution") },
     },
@@ -430,8 +577,8 @@ export function buildPages({ out, site, posts, drafts }) {
       path: "/reclaim-your-time/",
       template: "pages/starter-kit-problem.html",
       layout: "base-sales.html",
-      title: `Get 10 hours of your week back | ${site.publisher_name}`,
-      description: "Connect 36 simple templates to the apps you already use so your reports, money tracking and posts get done in one sitting. No coding needed.",
+      title: `Let AI plan your content, edit your videos and track your money | ${site.publisher_name}`,
+      description: "Connect simple templates to the apps you already use so your reports, money tracking and posts get done in one sitting. No coding needed.",
       noindex: true,
       canonicalPath: "/starter-kit/",
       jsonld: jsonLdScripts(kitFaqSchema),
@@ -442,12 +589,12 @@ export function buildPages({ out, site, posts, drafts }) {
       path: "/team-starter-kit/",
       template: "pages/starter-kit-team.html",
       layout: "base-sales.html",
-      title: `Stop fixing everything at 10 PM | ${site.publisher_name}`,
-      description: "You hired help so you could rest. Let AI take four weekly jobs off your plate inside the apps you already use: content, video, money tracking and client replies.",
+      title: `Stop paying for manual copy-and-paste work | ${site.publisher_name}`,
+      description: "Give your VA, admin or social media manager ready-made AI setups inside the Google Drive, Gmail and Notion you already use. Your team runs the system.",
       noindex: true,
       canonicalPath: "/starter-kit/",
       jsonld: jsonLdScripts(kitFaqSchema),
-      extra: { ...kitExtra, ...kitPage("team"), faqs: [...(kit.pages.team.faqs || []), ...kit.faqs].map((f, i) => ({ ...f, open: i === 0 ? " open" : "" })) },
+      extra: { ...kitExtra, ...kitPage("team"), faqs: faqItems([...(kit.pages.team.faqs || []), ...kitFaqs]) },
     },
     ...setups.map((s) => ({
       path: `/setups/${s.slug}/`,

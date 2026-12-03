@@ -1,0 +1,38 @@
+<section class="section{{calc_class}}" id="cost">
+  <div class="wrap read-wide reveal">
+    <h2>{{calc_title}}</h2>
+    <p>{{calc_note}}</p>
+    <div class="calc" data-calc>
+      <p class="currency-switch" role="group" aria-label="Currency">Show in
+        <button type="button" class="currency-btn" data-currency="NGN" aria-pressed="true">&#8358; (NGN)</button> |
+        <button type="button" class="currency-btn" data-currency="USD" aria-pressed="false">$ (USD)</button>
+      </p>
+      <div class="calc-fields">
+        <label>{{calc_hours_q}}
+          <input type="number" inputmode="decimal" min="0" max="100" step="0.5" name="calc_hours">
+        </label>
+        <label>What is one hour of your time worth? <span class="hint">(Unsure? Divide your monthly income by 160.)</span>
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_rate"></span>
+        </label>
+{{#if calc_team}}        <label>What is your total monthly payroll for your team?
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll"></span>
+        </label>
+        <fieldset>
+          <legend>How much of their week goes to copying, typing, and moving data between apps?</legend>
+          <label class="pill"><input type="radio" name="calc_share" value="0.1"> A little (10%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.25"> A quarter (25%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.5"> Half (50%)</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.75"> Most of it (75%)</label>
+        </fieldset>
+{{/if}}      </div>
+      <div class="calc-result" aria-live="polite">
+        <p>{{calc_hours_out}} <strong data-out="chasing">&mdash;</strong> per month</p>
+{{#if calc_team}}        <p>Payroll spent on manual copy-and-paste: <strong data-out="payroll">&mdash;</strong> per month</p>
+{{/if}}        <p class="calc-total">Total annual cost to your business: <strong data-out="yearly">&mdash;</strong> per year</p>
+        {{#if calc_close}}<p>{{calc_close}}</p>{{/if}}
+        {{#if calc_compare}}<p class="calc-compare" data-compare-ngn="{{price_now}}" data-compare-usd="{{price_usd}}">Compare that with <strong data-out="kitprice">{{price_now}}</strong>, one time, for the kit.<span data-out="times"></span></p>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/assets/js/cost-calc.js"></script>

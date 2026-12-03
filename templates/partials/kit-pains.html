@@ -1,13 +1,15 @@
 <section class="section">
   <div class="wrap reveal">
     <h2>Which of these sounds like you?</h2>
-    <ul class="cards cards--2">
+{{#if pains_intro}}    <p class="pains-intro">{{{pains_intro}}}</p>
+{{/if}}    <ul class="cards cards--2">
 {{#each pains}}      <li class="card">
         <p class="label">{{label}}</p>
         <h3>{{pain}}</h3>
         <p>{{fix}}</p>
       </li>
 {{/each}}    </ul>
-{{> kit-cta}}
+{{#if calc_top}}    <p class="more"><a href="#cost">{{calc_link}}</a></p>
+{{/if}}{{> kit-cta}}
   </div>
 </section>

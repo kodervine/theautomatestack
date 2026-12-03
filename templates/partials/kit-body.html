@@ -13,12 +13,18 @@
   </div>
 </section>
 
+{{{calc_slot}}}
 <section class="section section--dark">
   <div class="wrap read-wide prose prose--dark reveal">
     <h2>{{price_title}}</h2>
-    <p>Everything above, one time. The community alone becomes {{community_yearly}} a year later, and it is free for life for founding members.</p>
+    <p>{{{community_line_html}}}</p>
+    {{{value_line_html}}}
 {{> kit-buy}}
-  </div>
+{{#if reviews_buy_html}}      <div class="buy-reviews">
+        <p class="buy-reviews-title">{{reviews_buy_title}}</p>
+{{{reviews_buy_html}}}
+      </div>
+{{/if}}  </div>
 </section>
 
 <section class="section section--tint">
@@ -37,7 +43,7 @@
   <div class="wrap read-wide prose reveal">
     <h2>Three questions you are about to ask</h2>
     <ul class="objections">
-      <li><strong>Do I need to code?</strong> No. Layers 1 to 3 need no code at all. If you can copy, paste and follow a 5-minute video, you are qualified.</li>
+      <li><strong>Do I need to code?</strong> {{nocode_answer}}</li>
       <li><strong>Do I need paid tools?</strong> Some setups do. Each one tells you up front, and the free options come first.</li>
       <li><strong>What if I get stuck?</strong> You bring your screen to a weekend live class, or you ask in the community. And if it still will not connect, the guarantee below pays you.</li>
     </ul>
@@ -54,10 +60,10 @@
     <p><strong>Connected in {{guarantee_days}} days, or I pay you.</strong></p>
     <p>Here is my promise, and I mean every word.</p>
     <p>Set it up today. Most templates take 10 to 30 minutes. Busy? Take up to {{guarantee_days}} days. The guarantee covers every one of them.</p>
-    <p>Follow the steps. If your tools still will not connect, email <a href="mailto:{{contact_email}}">{{contact_email}}</a> with a short screen recording of what you did. I will try to fix it with you first. If I cannot, you get every naira back, no questions asked.</p>
+    <p>Follow the steps. If your tools still will not connect, email <a href="mailto:{{contact_email}}">{{contact_email}}</a> with a short screen recording of what you did. I will try to fix it with you first. If I cannot, you get your money back in full, no questions asked.</p>
     <p><strong>And you keep the kit.</strong> Every template, every prompt, every checklist. One tool misbehaving does not make the others useless.</p>
-    <p>Heck, I will send you {{guarantee_bonus}} extra for wasting your time.</p>
-    <p>That is how sure I am. I would rather pay you {{guarantee_bonus}} than watch you sit with a half-finished setup.</p>
+    <p>Heck, I will send you {{{guarantee_bonus_html}}} extra for wasting your time.</p>
+    <p>That is how sure I am. I would rather pay you {{{guarantee_bonus_html}}} than watch you sit with a half-finished setup.</p>
 {{> kit-buy}}
   </div>
 </section>
@@ -67,8 +73,9 @@
     <h2>You will not be left on your own</h2>
     <p>Here is how most people quit. They hit step three. Nobody is there to ask. The thing sits half finished, and they decide AI is not for them.</p>
     <p>So I put the community inside the kit, and I am in it. You hit a wall, you ask me. We also fix setups together in the weekend live classes.</p>
-    <p><strong>{{onboarding_line}}</strong></p>
-    <p>The price goes up to {{price_was}}, and the community will become a paid membership later at {{community_yearly}} a year. As a founding member, you never pay for it. Free for life.</p>
+{{#if onboarding_line}}    <p><strong>{{onboarding_line}}</strong></p>
+{{/if}}{{#if founding_active}}    <p>The price goes up to {{{price_was_html}}}, and the community will become a paid membership later at {{{community_yearly_html}}} a year. As a founding member, you never pay for it. Free for life.</p>
+{{/if}}
     {{{reviews_community_html}}}
     <h3>{{reviews_more_title}}</h3>
     {{{reviews_more_html}}}
@@ -88,6 +95,7 @@
         <p>Where I'm getting at is this...</p>
         <p>I am the technical one, so you do not have to be. I do the technical part and show you only what you need to use it.</p>
         <p>I am sharing this because it is what helps me work my day job, manage my clients and still show up online. You can start tonight.</p>
+        {{{apply_built_html}}}
       </div>
     </div>
 {{> kit-cta}}
@@ -100,7 +108,7 @@
     <div class="faq-list">
 {{#each faqs}}      <details{{{open}}}>
         <summary>{{question}}</summary>
-        <p>{{answer}}</p>
+        <p>{{{answer_html}}}</p>
       </details>
 {{/each}}    </div>
   </div>
@@ -111,9 +119,10 @@
     <h2>Here is what you do next</h2>
     <p>Pick the one job that annoys you most. Open that template. Be done tonight.</p>
     {{{recap_html}}}
-    <p>The founding member price goes up, and today is the cheapest day to start.</p>
+{{#if founding_active}}    <p>The founding member price goes up, and today is the cheapest day to start.</p>
+{{/if}}
 {{> kit-buy}}
-    <p class="fine">P.P.P.S. Not sure where to start? Pick the thing that annoys you most this week and open that template first. Most take 10 to 30 minutes. That is all it takes to see if this is for you.</p>
+    <p class="fine">P.S. Not sure where to start? Pick the thing that annoys you most this week and open that template first. Most take 10 to 30 minutes. That is all it takes to see if this is for you.</p>
   </div>
 </section>
 

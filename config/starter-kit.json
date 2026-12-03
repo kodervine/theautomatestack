@@ -2,11 +2,11 @@
   "faqs": [
     {
       "question": "I am not technical. Can I still do this?",
-      "answer": "Yes. I wrote every step so you can follow along even if you have never built a workflow before. 35 of the 36 setups need zero code. The single advanced setup is optional, so you can leave it for later."
+      "answer": "Yes. I wrote every step so you can follow along even if you have never built a workflow before. All but one of the setups need zero code, and that one advanced setup is optional, so you can leave it for later."
     },
     {
       "question": "I have tried AI tools before and got overwhelmed. Will this be different?",
-      "answer": "That is exactly who I made this for. I tell you what to do first: one pain, one setup, one week. You are not meant to open all 36 at once."
+      "answer": "That is exactly who I made this for. I tell you what to do first: one pain, one setup, one week. You are not meant to open them all at once."
     },
     {
       "question": "I do not have time. How long does each setup take?",
@@ -42,7 +42,7 @@
     },
     {
       "question": "How do I receive the kit after paying?",
-      "answer": "Right after payment, you get an automated email with your direct link to the 36-setup dashboard and your private community invite. You can open it immediately on your laptop or phone."
+      "answer": "Right after payment, you get an automated email with your direct link to the setups dashboard and your private community invite. You can open it immediately on your laptop or phone."
     },
     {
       "question": "Can I share the kit with a colleague or friend?",
@@ -52,7 +52,7 @@
   "guarantee_bonus": "₦5,000",
   "guarantee_days": "30",
   "price_was": "₦50,000",
-  "price_now": "₦20,000",
+  "price_now": "₦50,000",
   "founding_cap": 20,
   "founding_taken": 15,
   "stack": {
@@ -76,7 +76,11 @@
         "value": 100000,
         "short": "The Founding Member Community, free for life",
         "value_note": "a year",
-        "community": true
+        "community": true,
+        "open_title": "The Community, included with the kit for now",
+        "open_short": "The Community, included with the kit for now",
+        "open_text": "People who get stuck alone quit. In here you are not alone. Ask me when you hit a wall, and see what other business owners are building. The community is included with the kit for now. It becomes a paid membership later.",
+        "_open_help": "open_* is shown instead of the founding wording when founding_price_active is false."
       },
       {
         "title": "The 5-Minute Start Here Video",
@@ -93,13 +97,13 @@
       }
     ]
   },
-  "core": "36 setups that connect AI to the tools you already use. Every prompt is already written. Every setup has a test checklist, so you know it works before you trust it. You open one, follow along, and be done tonight. And I keep adding new setups.",
+  "core": "Ready-made setups that connect AI to the tools you already use. Every prompt is already written. Every setup has a test checklist, so you know it works before you trust it. You open one, follow along, and be done tonight. And I keep adding new setups.",
   "partner_pct": 30,
   "pages": {
     "problem": {
-      "callout": "Are you tired of working 24/7 and losing your weekends to late reports, piling receipts and next week's posts?",
+      "callout": "Every evening you spend on captions, video edits and bank alerts is time you are not paid for. What is that costing you?",
       "eyebrow": "",
-      "title": "Get 10 hours of your week back. Let AI plan your content, edit your videos and track your money, even if you are not technical.",
+      "title": "Let AI plan your content, edit your videos and track your money, even if you are not technical.",
       "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you do by hand every week, now done by AI inside the apps you already use. No coding needed.",
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
@@ -108,27 +112,27 @@
         {
           "label": "The accidental content creator",
           "pain": "You started a business to sell, and now you write captions at 9 PM.",
-          "fix": "A month of posts planned, drafted and queued in one sitting."
+          "fix": "Those evenings are hours you could spend selling. A month of posts planned, drafted and queued in one sitting."
         },
         {
           "label": "Saturday belongs to CapCut",
           "pain": "One video edit eats your whole weekend, or you pay an editor for every clip.",
-          "fix": "Raw clips turned into clean vertical videos with captions and fixed sound, in minutes."
+          "fix": "Raw clips turned into clean vertical videos with captions and fixed sound, in minutes, without paying per clip."
         },
         {
           "label": "Sold out, still confused at month-end",
           "pain": "Alerts buzz all week, then rent is due and you cannot tell where the profit went.",
-          "fix": "Your income summary arrives on its own, so you know your numbers before month-end."
+          "fix": "Money you cannot see is money you cannot keep. Your income summary arrives on its own, before month-end."
         },
         {
           "label": "Prisoner to Instagram/Facebook",
           "pain": "You type the same reply to the tenth DM and check your phone through dinner.",
-          "fix": "Replies get drafted and a daily recap comes to you."
+          "fix": "Every hour on DMs is an hour you are not paid for. Replies get drafted and a daily recap comes to you."
         },
         {
           "label": "Fifty saved tutorials, zero setups",
           "pain": "You save AI videos, open three tabs and close all three.",
-          "fix": "One template, one job, one evening. I tell you which one to open first."
+          "fix": "Every week without a setup, you keep paying for the work in your own hours. One template, one job, one evening. I tell you which one to open first."
         }
       ],
       "skip": [
@@ -136,12 +140,13 @@
         "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
         "Skip it if you want an accountant or tax filing.",
         "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
-      ]
+      ],
+      "pains_intro": "Each of these costs you money, not only time. Say one hour of your time is worth [₦50,000|$100]. Ten hours a week on these jobs is [₦500,000|$1,000] every week, about [₦26,000,000|$52,000] a year. Put in your own numbers below."
     },
     "solution": {
-      "callout": "Tired of using AI, only to still copy and paste everything into your work apps by hand?",
+      "callout": "Paying for AI tools, then paying again in hours of copy and paste into your work apps?",
       "eyebrow": "",
-      "title": "Get 10 hours of your week back, and join the business owners who let AI do the work of a whole team.",
+      "title": "Join the business owners who let AI do the work of a whole team.",
       "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you do by hand every week, now done by AI inside the apps you already use. No coding needed.",
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
@@ -165,7 +170,7 @@
         {
           "label": "Paying for tools, still tracking money by hand",
           "pain": "Three AI subscriptions, and your bank alerts still go into a sheet line by line.",
-          "fix": "One AI tool, and the alerts sort themselves into one sheet."
+          "fix": "You pay for the tools and still pay in hours. One AI tool, and the alerts sort themselves into one sheet."
         }
       ],
       "skip": [
@@ -173,13 +178,14 @@
         "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
         "Skip it if you want an accountant or tax filing.",
         "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
-      ]
+      ],
+      "pains_intro": "Each of these costs you money, not only time. Say one hour of your time is worth [₦50,000|$100]. Ten hours a week lost to copying and retyping is [₦500,000|$1,000] every week, about [₦26,000,000|$52,000] a year. Put in your own numbers below."
     },
     "team": {
       "callout": "Paying a VA or staff every month and still chasing them on WhatsApp for updates?",
       "eyebrow": "",
-      "title": "You hired help so you could rest. So why are you still fixing everything at 10 PM? Let AI take four stressful jobs off your plate, inside the apps you already use.",
-      "sub": "Content, video editing, your income and expenses, and client replies. Four jobs you keep checking on every week, now done by AI inside the apps you already use. No coding needed.",
+      "title": "You pay salaries every month. How much of it pays for copy and paste?",
+      "sub": "Say you pay your team [₦1,000,000|$3,000] a month and half of their week goes to copying bank alerts, chasing updates and redoing work. That is [₦6,000,000|$18,000] a year spent on work AI can do inside the Google Drive, Gmail and Notion you already use. Work out your own number below.",
       "cta": "Get Instant Access Now",
       "hero_cta": "Show me how it works",
       "loop": true,
@@ -193,27 +199,27 @@
         {
           "label": "The human alarm clock",
           "pain": "You remind grown adults about deadlines every morning.",
-          "fix": "Client replies get drafted and a daily recap comes to you, so fewer things depend on someone remembering."
+          "fix": "Every hour you spend chasing is an hour of your own pay gone. Replies get drafted and a daily recap comes to you."
         },
         {
           "label": "Salary for copy and paste",
           "pain": "You pay someone every month to type bank alerts into a spreadsheet.",
-          "fix": "Bank alerts and expenses sort themselves into one sheet. Their hours go to work that needs a person."
+          "fix": "That part of their salary buys work a sheet can do on its own. Bank alerts and expenses sort themselves into one sheet."
         },
         {
           "label": "Sold out, still confused at month-end",
           "pain": "Alerts buzz all week, then rent is due and you cannot tell where the profit went.",
-          "fix": "Your income summary arrives on its own, so you know your numbers before month-end."
+          "fix": "You find out where the money went when it is too late to fix it. Your income summary arrives on its own, every week."
         },
         {
           "label": "Begging for money you already earned",
           "pain": "You keep putting off the awkward \"please pay\" message.",
-          "fix": "Overdue invoices get flagged for you, so nothing slips while you are busy with customers."
+          "fix": "Every week you delay, money you earned sits in someone else's account. Overdue invoices get flagged for you."
         },
         {
           "label": "One sick day away from zero",
           "pain": "If you are down with malaria for a week, posts stop and money freezes.",
-          "fix": "A month of posts is already queued, and your money tracking keeps running while you rest."
+          "fix": "A week in bed should not cost you a week of sales. Posts are already queued and your money tracking keeps running."
         }
       ],
       "skip": [
@@ -221,7 +227,9 @@
         "Skip it if your bank does not send email alerts and you will not turn them on. The money tracking reads those alerts.",
         "Skip it if you want an accountant or tax filing.",
         "And skip it if you want one button and zero setup. There is a step by step for every template, and I am around when you get stuck."
-      ]
+      ],
+      "nocode": "Zero coding required. If your staff can copy, paste, and follow a 5-minute video, they can run this. (The one advanced setup is optional.)",
+      "pains_intro": "Each of these is paid for twice: once in salary, and again in your own hours. If your hour is worth [₦50,000|$100], five hours a week of chasing is [₦13,000,000|$26,000] a year."
     }
   },
   "apps": [
@@ -322,5 +330,13 @@
       "poster": "/assets/img/inbox-followup-poster.jpg"
     }
   ],
-  "price_title": "What it costs"
+  "price_title": "What it costs",
+  "founding_price_active": false,
+  "price_usd": "$50",
+  "value_maths": {
+    "_note": "An example hour, not a promise. The price section works out what the kit costs in these hours, and what two hours a week back is worth in a year.",
+    "hour_ngn": 50000,
+    "hour_usd": 100,
+    "hours_back_per_week": 2
+  }
 }

@@ -1,9 +1,9 @@
 <section class="hero sales-hero hero--stack">
   <div class="wrap hero-stack">
     {{#if hero_eyebrow}}<p class="eyebrow">{{hero_eyebrow}}</p>{{/if}}
-    {{#if hero_callout}}<p class="callout">{{hero_callout}}</p>{{/if}}
+    {{#if hero_callout}}<p class="callout">{{{hero_callout}}}</p>{{/if}}
     <h1 class="{{h1_class}}">{{hero_title}}</h1>
-    <p class="lead">{{hero_sub}}</p>
+    <p class="lead">{{{hero_sub}}}</p>
     <div class="hero-clips">
 {{#each hero_clips}}      <figure class="hero-clip">
         <video autoplay muted loop playsinline preload="metadata" poster="{{poster}}" aria-label="{{alt}}">
@@ -17,6 +17,7 @@
     <div class="actions">
       <a class="btn btn--big" href="#inside">{{hero_cta}}</a>
     </div>
+    {{{apply_hero_html}}}
   </div>
 </section>
 

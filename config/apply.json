@@ -1,0 +1,21 @@
+{
+  "_help": "The done-for-you application page at /apply/. status: draft builds it only in the draft preview. ready needs video_id and call_url. Update spots_open by hand when the month fills. No prices live here on purpose: /apply shows no price.",
+  "status": "ready",
+  "video_id": "s2Kj1UUNdfs",
+  "unlock_seconds": 60,
+  "_unlock_help": "0 means the form unlocks 5 seconds before the video ends. Set a number of seconds to unlock earlier.",
+  "month": "December",
+  "next_month": "January",
+  "spots_per_month": 3,
+  "spots_open": true,
+  "call_url": "https://calendar.app.google/VTmUQAoJ5g2kgMSQ7",
+  "kit_path": "/team-starter-kit/",
+  "levels": [
+    "Everything is in my head and in chats. Staff wait for me. I chase updates.",
+    "We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.",
+    "Staff use AI on their own. Everyone does it differently and nothing is shared.",
+    "One shared AI workspace holds my business context and SOPs. Staff run tasks from it. I review.",
+    "Apps are connected. Reports and follow-ups arrive without chasing. A new staff member can take over without retraining."
+  ],
+  "_video_note": "For now: the income tracker Quick Class video, unlocking after 60 seconds. Swap in the /apply video when it is ready and set unlock_seconds back to 0."
+}
