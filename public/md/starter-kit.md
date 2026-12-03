@@ -146,7 +146,7 @@ Here is the maths. Say one hour of your time is worth ₦50,000. The whole kit c
 
 -   Supports Instant Automated Bank Transfer, Card & USSD at checkout
 -   Kit link + community invite sent automatically to your email the second payment clears
--   Backed by the 30-Day Connect-It Guarantee (100% refund + ₦5,000)
+-   Backed by the 30-Day Connect-It Guarantee (double your money back)
 
 From my community
 
@@ -232,9 +232,9 @@ Follow the steps. If your tools still will not connect, email [support@theautoma
 
 **And you keep the kit.** Every template, every prompt, every checklist. One tool misbehaving does not make the others useless.
 
-Heck, I will send you ₦5,000 extra for wasting your time.
+Heck, I will refund you double. You get your ₦50,000 back, plus another ₦50,000 for wasting your time.
 
-That is how sure I am. I would rather pay you ₦5,000 than watch you sit with a half-finished setup.
+That is how sure I am. I would rather pay you double than watch you sit with a half-finished setup.
 
 **₦50,000** (One-Time Payment)
 
@@ -242,7 +242,7 @@ That is how sure I am. I would rather pay you ₦5,000 than watch you sit with a
 
 -   Supports Instant Automated Bank Transfer, Card & USSD at checkout
 -   Kit link + community invite sent automatically to your email the second payment clears
--   Backed by the 30-Day Connect-It Guarantee (100% refund + ₦5,000)
+-   Backed by the 30-Day Connect-It Guarantee (double your money back)
 
 ## You will not be left on your own
 
@@ -364,7 +364,7 @@ You are not on your own. Bring your screen to our weekend Fix-It live class and 
 
 How does the Connect-It Guarantee work?
 
-You have a full 30 days to test the kit. If a workflow will not connect, email me a short screen recording of the steps you took. I will help you fix it first. If we still cannot get it working, I will refund 100% of your ₦50,000, send you ₦5,000 extra for your time, and let you keep the kit.
+You have a full 30 days to test the kit. If a workflow will not connect, email me a short screen recording of the steps you took. I will help you fix it first. If we still cannot get it working, I will refund you double: your ₦50,000 back, plus another ₦50,000 for your time. And you keep the kit.
 
 What happens if an app changes its buttons or menus?
 
@@ -398,7 +398,7 @@ Here is what you get today:
 
 -   Supports Instant Automated Bank Transfer, Card & USSD at checkout
 -   Kit link + community invite sent automatically to your email the second payment clears
--   Backed by the 30-Day Connect-It Guarantee (100% refund + ₦5,000)
+-   Backed by the 30-Day Connect-It Guarantee (double your money back)
 
 P.S. Not sure where to start? Pick the thing that annoys you most this week and open that template first. Most take 10 to 30 minutes. That is all it takes to see if this is for you.
 

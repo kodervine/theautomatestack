@@ -50,6 +50,8 @@ export function readFreebies() {
 
 export function readStarterKit() {
   const kit = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "starter-kit.json"), "utf8"));
+  // Double your money back: the extra is the price itself, so it changes with the price.
+  if (kit.guarantee_double) kit.guarantee_bonus = kit.price_now;
   // FAQ answers can use {price_now}, {price_was}, {guarantee_bonus}, {guarantee_days}, {partner_per} and {founding_cap}.
   const num = (s) => Number(String(s).replace(/[^0-9]/g, "")) || 0;
   const naira = (n) => "\u20a6" + Number(n).toLocaleString("en-US");

@@ -34,7 +34,7 @@
     },
     {
       "question": "How does the Connect-It Guarantee work?",
-      "answer": "You have a full {guarantee_days} days to test the kit. If a workflow will not connect, email me a short screen recording of the steps you took. I will help you fix it first. If we still cannot get it working, I will refund 100% of your {price_now}, send you {guarantee_bonus} extra for your time, and let you keep the kit."
+      "answer": "You have a full {guarantee_days} days to test the kit. If a workflow will not connect, email me a short screen recording of the steps you took. I will help you fix it first. If we still cannot get it working, I will refund you double: your {price_now} back, plus another {guarantee_bonus} for your time. And you keep the kit."
     },
     {
       "question": "What happens if an app changes its buttons or menus?",
@@ -49,7 +49,6 @@
       "answer": "Your access link is for one person. However, you get your own partner link. Ask for it in the community after you join. Every friend or colleague who joins through your link earns you a 30% partner share ({partner_per} per sale at today's price)."
     }
   ],
-  "guarantee_bonus": "₦5,000",
   "guarantee_days": "30",
   "price_was": "₦50,000",
   "price_now": "₦50,000",
@@ -338,5 +337,7 @@
     "hour_ngn": 50000,
     "hour_usd": 100,
     "hours_back_per_week": 2
-  }
+  },
+  "guarantee_double": true,
+  "_guarantee_help": "guarantee_double: true means the refund is double: the price back plus the same amount again. The extra amount is worked out from price_now, so it is never typed twice."
 }
