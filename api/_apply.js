@@ -1,6 +1,8 @@
 // Shared logic for the /apply form. Files starting with _ are not routes.
 // Pure functions, so tests can check validation and routing without Notion.
 import applyCfg from "../config/apply.json" with { type: "json" };
+import site from "../config/site.json" with { type: "json" };
+import kit from "../config/starter-kit.json" with { type: "json" };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Meta Ads", "Stripe", "Metricool or Buffer", "Other"];
@@ -77,6 +79,29 @@ export function applicationNotes(v, { tag }) {
     v.cost && v.cost.yearly ? `Their calculator: ${money(v.cost.monthly, v.cost.currency)} a month, ${money(v.cost.yearly, v.cost.currency)} a year` : "Calculator: not used",
     `Video watched: ${v.watched} seconds`,
   ].join("\n");
+}
+
+/**
+ * The payload for the Resend event "apply.submitted". The three Resend automations branch on `tag`.
+ * Every link comes from config, never from the browser. costLine is a whole sentence, or empty when the
+ * calculator was not used, so the email reads fine either way.
+ */
+export function applyEventPayload(v, { tag, month, nextMonth }) {
+  const money = (n, c) => (c === "USD" ? "$" : "₦") + n.toLocaleString("en-US");
+  const costLine = v.cost && v.cost.yearly
+    ? `You worked it out on the page: the manual work is costing you about ${money(v.cost.monthly, v.cost.currency)} a month. That is ${money(v.cost.yearly, v.cost.currency)} a year.`
+    : "";
+  return {
+    firstName: v.name.split(" ")[0],
+    tag,
+    costLine,
+    callUrl: applyCfg.call_url || "",
+    kitUrl: site.site_url + applyCfg.kit_path,
+    whatsappUrl: site.whatsapp_url || "",
+    guaranteeDays: String(kit.guarantee_days || ""),
+    month,
+    nextMonth,
+  };
 }
 
 export { applyCfg };

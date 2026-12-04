@@ -1,7 +1,8 @@
 // /apply: validation, routing and the cost calculator maths.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateApplication, routeApplication, applicationNotes } from "../api/_apply.js";
+import { validateApplication, routeApplication, applicationNotes, applyEventPayload } from "../api/_apply.js";
+import { sendResendEvent } from "../api/_resend.js";
 import { costOf, WEEKS_PER_MONTH } from "../public/assets/js/cost-math.js";
 import geo from "../api/geo.js";
 import { moneyHtml, kitRate, dualMoney, valueLineHtml } from "../scripts/lib/pages.js";
@@ -123,4 +124,28 @@ test("ads is one of the tasks and shows in the Notion note", () => {
   const { value } = validateApplication({ ...good, tasks: ["ads"] });
   assert.deepEqual(value.tasks, ["ads"]);
   assert.match(applicationNotes(value, { tag: "Ready" }), /Running ads and tracking the results/);
+});
+
+test("email event: links come from config and the cost line repeats their number", () => {
+  const { value } = validateApplication({ ...good, name: "Ada Obi", cost: { currency: "NGN", monthly: 250000, yearly: 3000000 } });
+  const p = applyEventPayload(value, { tag: "Ready", month: "December", nextMonth: "January" });
+  assert.equal(p.firstName, "Ada");
+  assert.equal(p.tag, "Ready");
+  assert.match(p.costLine, /₦250,000 a month/);
+  assert.match(p.costLine, /₦3,000,000 a year/);
+  assert.match(p.callUrl, /^https:\/\//);
+  assert.match(p.kitUrl, /^https:\/\/.+\/team-starter-kit\/$/);
+  assert.ok(Object.values(p).every((x) => typeof x === "string"), "Resend payload is all strings");
+});
+
+test("email event: no calculator means an empty cost line", () => {
+  const { value } = validateApplication(good);
+  assert.equal(applyEventPayload(value, { tag: "Starter Kit", month: "December", nextMonth: "January" }).costLine, "");
+});
+
+test("email event: without RESEND_API_KEY nothing is sent", async () => {
+  const saved = process.env.RESEND_API_KEY;
+  delete process.env.RESEND_API_KEY;
+  assert.deepEqual(await sendResendEvent("apply.submitted", "a@b.co", {}), { sent: false, reason: "no RESEND_API_KEY" });
+  if (saved) process.env.RESEND_API_KEY = saved;
 });

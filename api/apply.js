@@ -3,7 +3,8 @@
 // The Notion token comes from environment variables, see api/_notion.js. No price is stored or shown.
 import { saveLead } from "./_notion.js";
 import { rateLimited, sendJson, readBody } from "./_quickclass.js";
-import { validateApplication, routeApplication, applicationNotes, applyCfg } from "./_apply.js";
+import { validateApplication, routeApplication, applicationNotes, applyEventPayload, applyCfg } from "./_apply.js";
+import { sendResendEvent } from "./_resend.js";
 
 // The current and next month in Lagos, e.g. "December" and "January".
 function lagosMonth(offset, now = new Date()) {
@@ -39,6 +40,15 @@ export default async function handler(req, res) {
     console.error("apply save failed:", err.message);
   }
 
+  const month = lagosMonth(0);
+  const nextMonth = lagosMonth(1);
+  // Starts the follow-up emails in Resend. A failure here never blocks the visitor.
+  try {
+    await sendResendEvent("apply.submitted", value.email, applyEventPayload(value, { tag, month, nextMonth }));
+  } catch (err) {
+    console.error("apply email event failed:", err.message);
+  }
+
   const next = route === "call" ? applyCfg.call_url || "" : route === "kit" ? applyCfg.kit_path : "";
-  return sendJson(res, 200, { ok: true, route, next, month: lagosMonth(0), nextMonth: lagosMonth(1) });
+  return sendJson(res, 200, { ok: true, route, next, month, nextMonth });
 }
