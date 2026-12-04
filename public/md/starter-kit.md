@@ -10,7 +10,7 @@ Content, video editing, your income and expenses, and client replies. Four jobs 
 
 Plan your month in one sitting
 
-Edit the video in minutes
+Videos edited while you do other work
 
 Tap a video to hear it
 
@@ -114,13 +114,13 @@ Content and ads
 
 Before Planning posts at 9 PM, then digging through Meta Ads Manager or chasing whoever runs your ads for a report.
 
-After A month of posts planned, drafted and queued in one sitting, plus one simple dashboard that shows which posts, angles and ads bring sales, without opening Ads Manager or waiting on a report.
+After A month of posts planned, drafted and queued in one sitting, plus a visual dashboard for your content and your ads. Your results are pulled in every week on their own, so you see which posts bring engagement and which ads bring sales, without checking Ads Manager yourself or waiting on a report.
 
 Video editing
 
-Before One video edit eating your whole Saturday, or paying an editor for every clip.
+Before One video edit eating your whole Saturday, paying an editor for every clip, or AI edits that look generic.
 
-After Raw clips turned into clean vertical videos with captions, cutaways and fixed sound, in minutes.
+After Raw clips for vlogs, product showcases and talking videos turned into clean, finished videos in your own style, with captions, cutaways and fixed sound, while you get on with your day. You do not have to sit and watch it work. One click sets it up, with nothing complicated to download or install. The skill learns your brand look and personal style once, so every video looks like your business, in any format, without prompting it each time.
 
 Admin and money
 

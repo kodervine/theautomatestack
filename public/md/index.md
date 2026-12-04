@@ -26,8 +26,8 @@ For business owners, creators and operators
 
 36 ready-made setups. One page each. Pick one and finish it tonight.
 
--   **Content and ads**A month of posts planned, drafted and queued in one sitting, plus one simple dashboard that shows which posts, angles and ads bring sales, without opening Ads Manager or waiting on a report.
--   **Video editing**Raw clips turned into clean vertical videos with captions, cutaways and fixed sound, in minutes.
+-   **Content and ads**A month of posts planned, drafted and queued in one sitting, plus a visual dashboard for your content and your ads. Your results are pulled in every week on their own, so you see which posts bring engagement and which ads bring sales, without checking Ads Manager yourself or waiting on a report.
+-   **Video editing**Raw clips for vlogs, product showcases and talking videos turned into clean, finished videos in your own style, with captions, cutaways and fixed sound, while you get on with your day. You do not have to sit and watch it work. One click sets it up, with nothing complicated to download or install. The skill learns your brand look and personal style once, so every video looks like your business, in any format, without prompting it each time.
 -   **Admin and money**Bank alerts and expenses sort themselves into one sheet, personal and business spending are separated automatically, and a profit dashboard shows what you made this month.
 -   **Clients and communication**Cold leads get an automatic follow-up, replies are drafted for you, overdue invoices are flagged, and a daily recap shows every update from your team and clients in one place.
 

@@ -116,7 +116,7 @@
         {
           "label": "Saturday belongs to CapCut",
           "pain": "One video edit eats your whole weekend, or you pay an editor for every clip.",
-          "fix": "Raw clips turned into clean vertical videos with captions and fixed sound, in minutes, without paying per clip."
+          "fix": "Raw clips turned into finished videos in your own style, with captions and fixed sound, while you get on with your day, without paying per clip."
         },
         {
           "label": "Sold out, still confused at month-end",
@@ -205,8 +205,8 @@
         },
         {
           "label": "Boosting posts and hoping",
-          "pain": "You pay for ads every week and cannot say which one brought the sales.",
-          "fix": "Every ad that does not sell is money gone. Your ad results land in the same dashboard, so you see which ads to keep and which to switch off."
+          "pain": "You pay for ads every week, then someone has to dig through Ads Manager to tell you which one is selling.",
+          "fix": "Every ad that does not sell is money gone. Your ad results are pulled into a visual dashboard every week on their own, so you see at a glance which ads to keep and which to switch off, without checking anything yourself."
         },
         {
           "label": "Sold out, still confused at month-end",
@@ -221,7 +221,7 @@
         {
           "label": "Posting into the void",
           "pain": "Your social media manager posts every day, and nobody can tell you which posts bring customers.",
-          "fix": "Content that does not sell is salary spent on likes. A dashboard pulls in your post numbers, so you see which posts and angles perform and plan more of them."
+          "fix": "Content that does not sell is salary spent on likes. The same visual dashboard pulls in your post numbers on its own, so you see which posts and angles bring engagement and sales, and plan more of them."
         },
         {
           "label": "Salary for copy and paste",
@@ -305,7 +305,7 @@
     {
       "src": "/assets/video/hero-editing.mp4",
       "poster": "/assets/img/hero-editing-poster.jpg",
-      "label": "Edit the video in minutes",
+      "label": "Videos edited while you do other work",
       "alt": "A short demo. AI edits a batch of raw videos with captions, so no editor is needed."
     }
   ],
@@ -316,14 +316,14 @@
     {
       "name": "Content and ads",
       "old": "Planning posts at 9 PM, then digging through Meta Ads Manager or chasing whoever runs your ads for a report.",
-      "new": "A month of posts planned, drafted and queued in one sitting, plus one simple dashboard that shows which posts, angles and ads bring sales, without opening Ads Manager or waiting on a report.",
+      "new": "A month of posts planned, drafted and queued in one sitting, plus a visual dashboard for your content and your ads. Your results are pulled in every week on their own, so you see which posts bring engagement and which ads bring sales, without checking Ads Manager yourself or waiting on a report.",
       "video": "/assets/video/hero-scheduling.mp4",
       "poster": "/assets/img/hero-scheduling-poster.jpg"
     },
     {
       "name": "Video editing",
-      "old": "One video edit eating your whole Saturday, or paying an editor for every clip.",
-      "new": "Raw clips turned into clean vertical videos with captions, cutaways and fixed sound, in minutes.",
+      "old": "One video edit eating your whole Saturday, paying an editor for every clip, or AI edits that look generic.",
+      "new": "Raw clips for vlogs, product showcases and talking videos turned into clean, finished videos in your own style, with captions, cutaways and fixed sound, while you get on with your day. You do not have to sit and watch it work. One click sets it up, with nothing complicated to download or install. The skill learns your brand look and personal style once, so every video looks like your business, in any format, without prompting it each time.",
       "video": "/assets/video/raw-to-clean.mp4",
       "poster": "/assets/img/raw-to-clean-poster.jpg"
     },
