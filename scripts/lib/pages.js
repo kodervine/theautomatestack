@@ -129,7 +129,7 @@ function reviewsHtml(cfg, ids) {
       ? `<video controls playsinline preload="none" poster="${esc(r.poster)}" width="${r.width}" height="${r.height}" aria-label="${esc(r.label)}"><source src="${esc(r.src)}" type="video/mp4"></video>`
       : `<img src="${esc(r.src)}" width="${r.width}" height="${r.height}" alt="${esc(r.alt)}" loading="lazy">`;
     const quote = r.quote ? `<q>${esc(r.quote)}</q>` : "";
-    return `<figure class="proof-item${r.layout === "card" ? " proof-item--card" : ""}">${media}<figcaption>${quote}${r.note ? `<p class="proof-note">${esc(r.note)}</p>` : ""}<span>${esc(r.who)}</span></figcaption></figure>`;
+    return `<figure class="proof-item${r.layout === "card" ? " proof-item--card" : ""}">${media}<figcaption>${quote}${r.note ? `<p class="proof-note">${esc(r.note)}</p>` : ""}${r.who ? `<span>${esc(r.who)}</span>` : ""}</figcaption></figure>`;
   });
   if (!figs.length) return "";
   // A run of cards sits two across. If the run is odd, the last card is centred on its own.
@@ -289,6 +289,8 @@ function applyEntries({ site, drafts }) {
     noindex: true,
     extra: {
       header_note: "Done-for-you setup, Limited Spots available",
+      proof_title: readReviews().apply_title || "",
+      proof_html: (() => { const rc = readReviews(); const labels = rc.apply_labels || {}; const items = Object.fromEntries(Object.entries(rc.items).map(([k, v]) => [k, k in labels ? { ...v, who: labels[k] } : v])); return reviewsHtml({ ...rc, items }, rc.apply || []); })(),
       video_html,
       apply_json,
       levels_today: levels,

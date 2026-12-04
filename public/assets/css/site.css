@@ -751,3 +751,7 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 .value-line { font-size: 1.125rem; border-left: 3px solid var(--bronze); padding-left: var(--space-4); }
 .apply-pains { text-align: left; max-width: 40rem; margin: var(--space-3) auto var(--space-4); }
 .h1-mark { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: .12em; text-underline-offset: .18em; text-decoration-skip-ink: none; }
+.proof-strip .proof-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.proof-strip .proof-item img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+@media (max-width: 760px) { .proof-strip .proof-list { grid-template-columns: 1fr; max-width: 30rem; margin: 0 auto; } }
+.proof-strip .proof-item { grid-column: auto; }

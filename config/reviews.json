@@ -244,5 +244,17 @@
     "half-baked"
   ],
   "home_title": "What people say",
-  "home_intro": "Real WhatsApp messages from people in my community, as they sent them."
+  "home_intro": "Real WhatsApp messages from people in my community, as they sent them.",
+  "apply_title": "Real systems running right now",
+  "apply": [
+    "receipts",
+    "daily-9pm",
+    "founding-member"
+  ],
+  "apply_labels": {
+    "receipts": "",
+    "daily-9pm": "",
+    "founding-member": ""
+  },
+  "_apply_labels_help": "Caption under each screenshot on /apply only. An empty string shows no caption."
 }
