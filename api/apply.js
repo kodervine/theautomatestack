@@ -5,6 +5,12 @@ import { saveLead } from "./_notion.js";
 import { rateLimited, sendJson, readBody } from "./_quickclass.js";
 import { validateApplication, routeApplication, applicationNotes, applyCfg } from "./_apply.js";
 
+// The current and next month in Lagos, e.g. "December" and "January".
+function lagosMonth(offset, now = new Date()) {
+  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit" }).format(now).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + offset, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.statusCode = 405;
@@ -34,5 +40,5 @@ export default async function handler(req, res) {
   }
 
   const next = route === "call" ? applyCfg.call_url || "" : route === "kit" ? applyCfg.kit_path : "";
-  return sendJson(res, 200, { ok: true, route, next, month: applyCfg.month, nextMonth: applyCfg.next_month });
+  return sendJson(res, 200, { ok: true, route, next, month: lagosMonth(0), nextMonth: lagosMonth(1) });
 }

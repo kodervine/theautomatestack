@@ -1,17 +1,11 @@
-// /apply: the video gate and the application form. No libraries.
-// The form only appears after real viewing (scrubbing ahead does not count, same rule as the Quick Class watch page).
-// ?debug=1 logs events to the console and adds a button that unlocks the form for testing.
+// /apply: video watch tracking and the application form. No libraries.
+// The form is always open. ?debug=1 logs events to the console.
 import { tick, allowedStep } from "./qc-progress.js";
 import { readCost } from "./cost-calc.js";
 
 const params = new URLSearchParams(location.search);
 const DEBUG = params.get("debug") === "1";
 const cfg = (() => { try { return JSON.parse(document.getElementById("apply-data").textContent); } catch { return {}; } })();
-const K = { max: "apply_max_time", unlocked: "apply_unlocked" };
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, String(v)); } catch { /* private mode: carry on */ } },
-};
 const log = (...a) => { if (DEBUG) console.log("[apply]", ...a); };
 // PostHog funnel steps. Never sends what people type: only which step they reached.
 const track = (name, props) => { log("posthog", name, props || ""); try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch { /* analytics must never break the form */ } };
@@ -20,115 +14,49 @@ const pixel = (name, custom = false) => {
   if (typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", name, { content_name: "Done-for-you application" });
 };
 
+// The month follows the calendar in Lagos, so the page never shows last month's name.
+(function setMonths() {
+  try {
+    const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit" }).format(new Date()).split("-").map(Number);
+    const name = (offset) => new Date(Date.UTC(y, m - 1 + offset, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+    document.querySelectorAll("[data-month]").forEach((el) => { el.textContent = name(el.dataset.month === "next" ? 1 : 0); });
+  } catch { /* keep the month from the build */ }
+})();
+
 const form = document.getElementById("apply-form");
-let state = { maxWatched: Math.max(0, Number(store.get(K.max)) || 0), last: null };
-let unlocked = false;
+let state = { maxWatched: 0, last: null };
 
-function unlock({ first }) {
-  if (unlocked) return;
-  unlocked = true;
-  form.hidden = false;
-  document.getElementById("apply-locked").hidden = true;
-  document.getElementById("apply-note").textContent = "Thank you for watching. Your application is open below.";
-  if (first) {
-    store.set(K.unlocked, "1");
-    pixel("ApplyVideoWatched", true);
-  }
-  track("apply_form_unlocked", { first, watched_seconds: Math.floor(state.maxWatched) });
-  log("form unlocked", { first, watched: Math.floor(state.maxWatched) });
-}
-
-// ---------------------------------------------------------------- the video gate
-function loadYouTubeApi() {
-  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
-  return new Promise((resolve) => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(window.YT); };
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    s.async = true;
-    document.head.appendChild(s);
-  });
-}
-
-function initVideo() {
-  let player = null;
-  let timer = null;
-  let lastPollAt = 0;
-  let wasPlaying = false;
-  let played = false;
-  const unlockAt = () => {
-    const d = player && player.getDuration ? player.getDuration() : 0;
-    return cfg.unlockSeconds > 0 ? cfg.unlockSeconds : d > 10 ? d - 5 : Infinity;
-  };
-  function poll() {
-    if (!player || !player.getCurrentTime) return;
-    const now = performance.now();
-    const allowed = wasPlaying && lastPollAt ? allowedStep((now - lastPollAt) / 1000, player.getPlaybackRate ? player.getPlaybackRate() : 1) : allowedStep(0);
-    lastPollAt = now;
-    wasPlaying = player.getPlayerState && player.getPlayerState() === window.YT.PlayerState.PLAYING;
-    const before = state.maxWatched;
-    state = tick(state, player.getCurrentTime(), allowed);
-    if (state.maxWatched !== before) store.set(K.max, state.maxWatched.toFixed(1));
-    if (!unlocked && state.maxWatched >= unlockAt()) unlock({ first: true });
-  }
-  loadYouTubeApi().then((YT) => {
-    player = new YT.Player("apply-player", {
-      host: "https://www.youtube-nocookie.com",
-      videoId: cfg.videoId,
-      width: "100%",
-      height: "100%",
-      playerVars: { rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
-      events: {
-        onReady: () => { const f = player.getIframe && player.getIframe(); if (f) f.title = "Why you still chase your team, video"; },
-        onStateChange: (e) => {
-          poll();
-          if (e.data === YT.PlayerState.PLAYING) { if (!played) { played = true; track("apply_video_play"); } if (!timer) timer = setInterval(poll, 1000); }
-          else { clearInterval(timer); timer = null; }
-          if (e.data === YT.PlayerState.ENDED && state.maxWatched >= unlockAt() - 3) unlock({ first: !unlocked });
-        },
-      },
-    });
-  });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && timer) poll(); });
-}
-
-if (store.get(K.unlocked) === "1") unlock({ first: false });
-// The same gate for a plain video file: time only counts while it really plays, so seeking ahead does not.
+// ---------------------------------------------------------------- the video
+// The form is always open. The video autoplays muted (see vsl.js). Here we only count real watching:
+// how many seconds were actually played goes with the application, and a full watch tells Meta and PostHog.
 function initFileVideo(v) {
   let lastAt = 0;
-  let played = false;
-  const unlockAt = () => (cfg.unlockSeconds > 0 ? cfg.unlockSeconds : v.duration > 10 ? v.duration - 5 : Infinity);
+  let heard = false;
+  let finished = false;
   function poll() {
     const now = performance.now();
     const playing = !v.paused && !v.ended;
     const allowed = playing && lastAt ? allowedStep((now - lastAt) / 1000, v.playbackRate || 1) : allowedStep(0);
     lastAt = playing ? now : 0;
-    const before = state.maxWatched;
     state = tick(state, v.currentTime, allowed);
-    if (state.maxWatched !== before) store.set(K.max, state.maxWatched.toFixed(1));
-    if (!unlocked && state.maxWatched >= unlockAt()) unlock({ first: true });
+    if (!finished && v.duration > 10 && state.maxWatched >= v.duration - 5) {
+      finished = true;
+      pixel("ApplyVideoWatched", true);
+      track("apply_video_finished", { watched_seconds: Math.floor(state.maxWatched) });
+    }
   }
-  v.addEventListener("play", () => { lastAt = performance.now(); if (!played) { played = true; track("apply_video_play"); } });
+  // "Play" counts once someone hears it: the muted autoplay alone does not.
+  const heardCheck = () => { if (!heard && !v.muted && !v.paused) { heard = true; track("apply_video_play"); } };
+  v.addEventListener("play", () => { lastAt = performance.now(); heardCheck(); });
+  v.addEventListener("volumechange", heardCheck);
   v.addEventListener("timeupdate", poll);
   v.addEventListener("pause", poll);
   v.addEventListener("seeking", () => { lastAt = 0; });
-  v.addEventListener("ended", () => { poll(); if (state.maxWatched >= unlockAt() - 3) unlock({ first: !unlocked }); });
+  v.addEventListener("ended", poll);
 }
 
 const fileVideo = document.getElementById("apply-video");
 if (fileVideo) initFileVideo(fileVideo);
-else if (cfg.videoId) initVideo();
-else if (cfg.draft) unlock({ first: false }); // Draft preview with no video yet: show the form so it can be checked.
-
-if (DEBUG) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "btn btn--ghost";
-  b.textContent = "Debug: unlock the form";
-  b.addEventListener("click", () => unlock({ first: true }));
-  document.getElementById("apply-note").after(b);
-}
 
 // ---------------------------------------------------------------- the form
 const status = document.getElementById("apply-status");
@@ -160,6 +88,22 @@ function clearError(e) {
   if (!form.querySelector("[data-error]:not([hidden])") && !busy) status.textContent = "";
 }
 form.addEventListener("input", clearError);
+
+// "Select all" on the multi-select questions. It skips "Something else" and "Other", which need a typed answer.
+// It has no name, so it is never sent with the application.
+form.querySelectorAll("[data-select-all]").forEach((all) => {
+  const group = all.dataset.selectAll;
+  const boxes = () => Array.from(form.querySelectorAll(`input[name="${group}"]`)).filter((b) => !/^other$/i.test(b.value));
+  all.addEventListener("change", () => {
+    boxes().forEach((b) => { b.checked = all.checked; });
+    const first = boxes()[0];
+    if (first) first.dispatchEvent(new Event("change", { bubbles: true })); // clears a "pick at least one" message
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== group) return;
+    all.checked = boxes().every((b) => b.checked);
+  });
+});
 let started = false;
 form.addEventListener("focusin", () => { if (!started) { started = true; track("apply_form_started"); } });
 form.addEventListener("change", clearError);

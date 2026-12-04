@@ -269,6 +269,12 @@ function applyIsBuilt(drafts) {
 const CALC_TEAM = { calc_team: true, calc_title: "Calculate what the chasing costs you every year", calc_hours_q: "How many hours a week do you spend checking, chasing, or redoing your staff's work?", calc_hours_out: "Your time spent chasing:" };
 const CALC_SOLO = { calc_team: false, calc_title: "Calculate what these jobs cost you every year", calc_hours_q: "How many hours a week do you spend on captions, video edits, DMs and typing in bank alerts?", calc_hours_out: "Your hours on these jobs:" };
 
+// The month on /apply follows the calendar in Lagos. apply.js updates it again in the browser, so it rolls over on the 1st without a new build.
+function lagosMonth(offset, now = new Date()) {
+  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit" }).format(now).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + offset, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+}
+
 function applyEntries({ site, drafts }) {
   const cfg = readApplyConfig();
   if (cfg.status !== "ready" && !drafts) return [];
@@ -279,11 +285,11 @@ function applyEntries({ site, drafts }) {
   const levels = cfg.levels.map((text, i) => ({ n: i + 1, text }));
   const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const video_html = cfg.video_src
-    ? `<div class="apply-vsl"><video id="apply-video" src="${attr(cfg.video_src)}"${cfg.video_poster ? ` poster="${attr(cfg.video_poster)}"` : ""} controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Why you still chase your team, video"></video></div>`
+    ? `<div class="apply-vsl" data-vsl><video id="apply-video" src="${attr(cfg.video_src)}"${cfg.video_poster ? ` poster="${attr(cfg.video_poster)}"` : ""} controls playsinline muted autoplay preload="auto" controlslist="nodownload" disablepictureinpicture aria-label="Why you still chase your team, video"></video><button type="button" class="vsl-sound">&#128264; Tap for sound</button></div><script src="/assets/js/vsl.js" defer></script>`
     : cfg.video_id
-    ? `<div class="qc-player-frame"><div id="apply-player" class="qc-player"></div></div>`
+    ? `<div class="qc-player-frame"><iframe src="https://www.youtube-nocookie.com/embed/${attr(cfg.video_id)}?rel=0&amp;playsinline=1" title="Why you still chase your team, video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`
     : `<div class="video-placeholder">Video goes here. Add video_src in config/apply.json.</div>`;
-  const apply_json = JSON.stringify({ videoSrc: cfg.video_src || "", videoId: cfg.video_src ? "" : cfg.video_id, unlockSeconds: Number(cfg.unlock_seconds) || 0, kitPath: cfg.kit_path, draft: cfg.status !== "ready" }).replace(/</g, "\\u003c");
+  const apply_json = JSON.stringify({ videoSrc: cfg.video_src || "", videoId: cfg.video_src ? "" : cfg.video_id, kitPath: cfg.kit_path, draft: cfg.status !== "ready" }).replace(/</g, "\\u003c");
   return [{
     path: "/apply/",
     template: "pages/apply.html",
@@ -299,8 +305,8 @@ function applyEntries({ site, drafts }) {
       apply_json,
       levels_today: levels,
       levels_goal: levels,
-      month: cfg.month,
-      next_month: cfg.next_month,
+      month: lagosMonth(0),
+      next_month: lagosMonth(1),
       spots_per_month: cfg.spots_per_month,
       spots_open: cfg.spots_open,
       month_full: !cfg.spots_open,
@@ -310,8 +316,6 @@ function applyEntries({ site, drafts }) {
       calc_class: " section--tint",
       calc_note: "Use your own numbers below.",
       calc_close: "",
-      apply_locked_note: Number(cfg.unlock_seconds) > 0 ? `The form shows here after ${Number(cfg.unlock_seconds) === 60 ? "the first minute" : `${Number(cfg.unlock_seconds)} seconds`} of the video above.` : "The form shows here once you finish the video above.",
-      apply_note: Number(cfg.unlock_seconds) > 0 ? `The application form opens after ${Number(cfg.unlock_seconds) === 60 ? "the first minute" : `${Number(cfg.unlock_seconds)} seconds`} of the video. Skipping ahead will not open it sooner.` : "The application form unlocks once you finish watching. Skipping ahead will not open it sooner.",
       calc_compare: false,
       pixel_json: JSON.stringify({ content_name: "Done-for-you application", content_type: "service" }),
     },

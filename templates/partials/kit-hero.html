@@ -4,10 +4,12 @@
     {{#if hero_callout}}<p class="callout">{{{hero_callout}}}</p>{{/if}}
     <h1 class="{{h1_class}}">{{hero_title}}</h1>
     <p class="lead">{{{hero_sub}}}</p>
-{{#if hero_video}}    <div class="hero-video">
-      <video src="{{hero_video_src}}" poster="{{hero_video_poster}}" controls playsinline preload="metadata" aria-label="{{hero_video_label}}"></video>
+{{#if hero_video}}    <div class="hero-video" data-vsl>
+      <video src="{{hero_video_src}}" poster="{{hero_video_poster}}" controls playsinline muted autoplay preload="auto" aria-label="{{hero_video_label}}"></video>
+      <button type="button" class="vsl-sound">&#128264; Tap for sound</button>
     </div>
-    <script>(function(){var v=document.querySelector(".hero-video video");if(!v)return;if(!v.getAttribute("poster"))v.removeAttribute("poster");var sent=false;v.addEventListener("play",function(){if(sent)return;sent=true;try{if(window.posthog&&window.posthog.capture)window.posthog.capture("kit_video_play",{page:location.pathname});}catch(e){}});})();</script>
+    <script src="/assets/js/vsl.js" defer></script>
+    <script>(function(){var v=document.querySelector(".hero-video video");if(!v)return;if(!v.getAttribute("poster"))v.removeAttribute("poster");var sent=false;var f=function(){if(sent||v.muted||v.paused)return;sent=true;try{if(window.posthog&&window.posthog.capture)window.posthog.capture("kit_video_play",{page:location.pathname});}catch(e){}};v.addEventListener("play",f);v.addEventListener("volumechange",f);})();</script>
 {{/if}}{{#if hero_clips}}    <div class="hero-clips">
 {{#each hero_clips}}      <figure class="hero-clip">
         <video autoplay muted loop playsinline preload="metadata" poster="{{poster}}" aria-label="{{alt}}">

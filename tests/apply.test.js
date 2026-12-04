@@ -42,8 +42,8 @@ test("routing: researching or not ready goes to the kit", () => {
   assert.equal(routeApplication({ timeline: "research", budget: "no" }, { spotsOpen: false }).route, "kit");
 });
 
-test("routing: someone who works alone goes to the kit", () => {
-  assert.equal(routeApplication({ timeline: "now", budget: "ready", staff: "none" }, { spotsOpen: true }).route, "kit");
+test("routing: someone who works alone can still book the call", () => {
+  assert.equal(routeApplication({ timeline: "now", budget: "ready", staff: "none" }, { spotsOpen: true }).route, "call");
 });
 
 test("unknown tasks are dropped and at least one is needed", () => {

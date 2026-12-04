@@ -50,11 +50,11 @@ export function validateApplication(body = {}) {
 
 /**
  * Where an application goes next.
- * kit: just researching, not ready to invest, or works alone (the service is for owners with staff). call: book the 15-minute call. waitlist: the month is full.
+ * kit: just researching or not ready to invest. Owners who work alone are welcome on the call too. call: book the 15-minute call. waitlist: the month is full.
  * later: has the budget and starts later. Still gets the call, tagged Later.
  */
-export function routeApplication({ timeline, budget, staff }, { spotsOpen = applyCfg.spots_open } = {}) {
-  if (timeline === "research" || budget === "no" || staff === "none") return { route: "kit", tag: "Starter Kit" };
+export function routeApplication({ timeline, budget }, { spotsOpen = applyCfg.spots_open } = {}) {
+  if (timeline === "research" || budget === "no") return { route: "kit", tag: "Starter Kit" };
   if (!spotsOpen) return { route: "waitlist", tag: "Waitlist" };
   return { route: "call", tag: budget === "later" || timeline === "soon" ? "Later" : "Ready" };
 }

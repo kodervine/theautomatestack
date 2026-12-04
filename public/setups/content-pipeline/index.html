@@ -169,6 +169,7 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   if (a.href.indexOf('selar.com') !== -1) posthog.capture('kit_buy_click', { page: location.pathname });
   else if (a.id === 'apply-call-btn') posthog.capture('apply_call_click');
+  else if (a.id === 'apply-whatsapp') posthog.capture('apply_whatsapp_click');
 }, { passive: true });
 </script>
 

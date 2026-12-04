@@ -72,6 +72,7 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   if (a.href.indexOf('selar.com') !== -1) posthog.capture('kit_buy_click', { page: location.pathname });
   else if (a.id === 'apply-call-btn') posthog.capture('apply_call_click');
+  else if (a.id === 'apply-whatsapp') posthog.capture('apply_whatsapp_click');
 }, { passive: true });
 </script>
 
@@ -107,8 +108,7 @@ document.addEventListener('click', function (e) {
 
 <section class="section apply-watch">
   <div class="wrap read-wide">
-    <div class="apply-vsl"><video id="apply-video" src="https://share.cysafepath.com/2026/vsl_1x1_web.mp4" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Why you still chase your team, video"></video></div>
-    <p class="qc-note" id="apply-note">The application form unlocks once you finish watching. Skipping ahead will not open it sooner.</p>
+    <div class="apply-vsl" data-vsl><video id="apply-video" src="https://share.cysafepath.com/2026/vsl_1x1_web.mp4" controls playsinline muted autoplay preload="auto" controlslist="nodownload" disablepictureinpicture aria-label="Why you still chase your team, video"></video><button type="button" class="vsl-sound">&#128264; Tap for sound</button></div><script src="/assets/js/vsl.js" defer></script>
   </div>
 </section>
 
@@ -178,7 +178,7 @@ document.addEventListener('click', function (e) {
     <h2>How it works</h2>
     <ol class="steps">
       <li>Watch the short video above.</li>
-      <li>Complete the 6-question application below. It takes two minutes.</li>
+      <li>Complete the short application below. It takes two minutes.</li>
       <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
       <li>If we're a fit, I walk you through the exact scope on the call and how we can work together.</li>
     </ol>
@@ -187,7 +187,7 @@ document.addEventListener('click', function (e) {
 
 <section class="section section--dark">
   <div class="wrap read-wide prose prose--dark reveal">
-    <h2>Only 3 spots open in December</h2>
+    <h2>Only 3 spots open in <span data-month>December</span></h2>
     <p>I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.</p>
     <p>Spots go to qualified applicants in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.</p>
     <p>Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.</p>
@@ -198,7 +198,7 @@ document.addEventListener('click', function (e) {
 <section class="section">
   <div class="wrap read-wide prose reveal">
     <h2>Who should skip this</h2>
-    <p>Skip this if you work completely alone. The <a href="/starter-kit/">Starter Kit</a> is built for solo operators.</p>
+    <p>Skip this if you would rather your staff set it up themselves. The <a href="/team-starter-kit/">Team Starter Kit</a> walks them through it.</p>
     <p>Skip this if you want an agency to hire or supervise your staff.</p>
     <p>Skip this if you need accounting or tax filing.</p>
     <p>Skip this if your core staff issue is honesty or attitude. Systems remove forgotten tasks and manual errors, while character stays a hiring decision.</p>
@@ -208,9 +208,8 @@ document.addEventListener('click', function (e) {
 <section class="section section--tint" id="application">
   <div class="wrap read-wide">
     <h2>Your application</h2>
-    <p class="apply-locked" id="apply-locked">The form shows here once you finish the video above.</p>
 
-    <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate hidden>
+    <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate>
       <div class="field-row">
         <label>First Name
           <input type="text" name="name" required maxlength="100" autocomplete="given-name">
@@ -238,6 +237,7 @@ document.addEventListener('click', function (e) {
 
       <fieldset>
         <legend>Which weekly tasks are slowing you down most? Pick all that apply.</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
         <label class="pill"><input type="checkbox" name="tasks" value="money"> Tracking money and bank alerts</label>
         <label class="pill"><input type="checkbox" name="tasks" value="reports"> Getting updates and reports from staff</label>
         <label class="pill"><input type="checkbox" name="tasks" value="instructions"> Repeating the same instructions</label>
@@ -275,7 +275,7 @@ document.addEventListener('click', function (e) {
 
       <fieldset>
         <legend>4. When do you want this set up?</legend>
-        <label class="pill"><input type="radio" name="timeline" value="now" required> Immediately (I want one of the 3 December spots)</label>
+        <label class="pill"><input type="radio" name="timeline" value="now" required> Immediately (I want one of the 3 <span data-month>December</span> spots)</label>
         <label class="pill"><input type="radio" name="timeline" value="soon"> Within 30 to 60 days</label>
         <label class="pill"><input type="radio" name="timeline" value="research"> Just researching for later</label>
         <span class="field-error" data-error="timeline" hidden></span>
@@ -283,6 +283,7 @@ document.addEventListener('click', function (e) {
 
       <fieldset>
         <legend>5. Which tools does your team use daily?</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tools"> Select all</label>
         <label class="pill"><input type="checkbox" name="tools" value="Gmail"> Gmail</label>
         <label class="pill"><input type="checkbox" name="tools" value="Google Drive"> Google Drive</label>
         <label class="pill"><input type="checkbox" name="tools" value="Google Sheets"> Google Sheets</label>
@@ -316,9 +317,10 @@ document.addEventListener('click', function (e) {
     <div class="apply-done" id="apply-call" hidden tabindex="-1">
       <p>Thank you, <span data-name></span>. Pick a time for your 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
       <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7" target="_blank" rel="noopener">Book Your 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p class="apply-wa"><a id="apply-whatsapp" href="https://wa.me/2347062041388?text=Hi%20Chinenye%2C%20I%20have%20a%20quick%20question%20before%20I%20book%20my%20call." target="_blank" rel="noopener">Have a quick question before booking? Message me directly on WhatsApp<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a></p>
     </div>
     <div class="apply-done" id="apply-waitlist" hidden tabindex="-1">
-      <p>All 3 December spots are filled. You are on the January waitlist, and I will email you first when a slot opens. While you wait, your team can start with our ready-made setups inside the Starter Kit.</p>
+      <p>All 3 <span data-month>December</span> spots are filled. You are on the <span data-month="next">January</span> waitlist, and I will email you first when a slot opens. While you wait, your team can start with our ready-made setups inside the Starter Kit.</p>
       <p class="actions"><a class="btn btn--big" href="/team-starter-kit/">See the Team Starter Kit</a></p>
     </div>
   </div>
@@ -344,7 +346,7 @@ document.addEventListener('click', function (e) {
   </div>
 </section>
 
-<script type="application/json" id="apply-data">{"videoSrc":"https://share.cysafepath.com/2026/vsl_1x1_web.mp4","videoId":"","unlockSeconds":0,"kitPath":"/team-starter-kit/","draft":false}</script>
+<script type="application/json" id="apply-data">{"videoSrc":"https://share.cysafepath.com/2026/vsl_1x1_web.mp4","videoId":"","kitPath":"/team-starter-kit/","draft":false}</script>
 <script type="module" src="/assets/js/apply.js"></script>
 
   </main>
