@@ -138,9 +138,9 @@ test("email event: links come from config and the cost line repeats their number
   assert.ok(Object.values(p).every((x) => typeof x === "string"), "Resend payload is all strings");
 });
 
-test("email event: no calculator means an empty cost line", () => {
+test("email event: no calculator gets its own sentence", () => {
   const { value } = validateApplication(good);
-  assert.equal(applyEventPayload(value, { tag: "Starter Kit", month: "December", nextMonth: "January" }).costLine, "");
+  assert.equal(applyEventPayload(value, { tag: "Starter Kit", month: "December", nextMonth: "January" }).costLine, "We will also put a rough number on what those hours cost you each month.");
 });
 
 test("email event: without RESEND_API_KEY nothing is sent", async () => {

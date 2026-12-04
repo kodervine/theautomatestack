@@ -83,14 +83,14 @@ export function applicationNotes(v, { tag }) {
 
 /**
  * The payload for the Resend event "apply.submitted". The three Resend automations branch on `tag`.
- * Every link comes from config, never from the browser. costLine is a whole sentence, or empty when the
- * calculator was not used, so the email reads fine either way.
+ * Every link comes from config, never from the browser. costLine is a whole sentence: their own number
+ * when they used the calculator, or a line about working the number out together when they did not.
  */
 export function applyEventPayload(v, { tag, month, nextMonth }) {
   const money = (n, c) => (c === "USD" ? "$" : "₦") + n.toLocaleString("en-US");
   const costLine = v.cost && v.cost.yearly
     ? `You worked it out on the page: the manual work is costing you about ${money(v.cost.monthly, v.cost.currency)} a month. That is ${money(v.cost.yearly, v.cost.currency)} a year.`
-    : "";
+    : "We will also put a rough number on what those hours cost you each month.";
   return {
     firstName: v.name.split(" ")[0],
     tag,
