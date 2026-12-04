@@ -355,9 +355,9 @@ Is my Gmail, Drive, and bank alert data private?
 
 Yes, 100%. You are connecting your own accounts directly to each other. Your emails, spreadsheets, and files stay inside your private Google, Notion, and AI workspace. I never have access to your data.
 
-Will this work for my 9-to-5 job or my business in Nigeria?
+Will this work for my business or my 9-to-5, wherever I live?
 
-Yes. Whether you are managing reports and project tasks at your day job or tracking Naira bank alerts and client orders in your business, the templates plug straight into your daily workflow.
+Yes. The setups run inside Gmail, Google Sheets, Google Drive and Notion, so they work in Nigeria, the UK, the US or anywhere else. Bank alerts that reach your email are sorted in naira, dollars, pounds or your own currency. Outside Nigeria, you may need to switch on email alerts in your bank's app first, and Stripe and PayPal payment emails work too. And if you work a day job, the same setups handle your reports, project tasks and follow-ups.
 
 What if I get stuck on a step?
 
