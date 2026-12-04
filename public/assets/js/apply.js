@@ -13,6 +13,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, String(v)); } catch { /* private mode: carry on */ } },
 };
 const log = (...a) => { if (DEBUG) console.log("[apply]", ...a); };
+// PostHog funnel steps. Never sends what people type: only which step they reached.
+const track = (name, props) => { log("posthog", name, props || ""); try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch { /* analytics must never break the form */ } };
 const pixel = (name, custom = false) => {
   log("pixel", name);
   if (typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", name, { content_name: "Done-for-you application" });
@@ -32,6 +34,7 @@ function unlock({ first }) {
     store.set(K.unlocked, "1");
     pixel("ApplyVideoWatched", true);
   }
+  track("apply_form_unlocked", { first, watched_seconds: Math.floor(state.maxWatched) });
   log("form unlocked", { first, watched: Math.floor(state.maxWatched) });
 }
 
@@ -53,6 +56,7 @@ function initVideo() {
   let timer = null;
   let lastPollAt = 0;
   let wasPlaying = false;
+  let played = false;
   const unlockAt = () => {
     const d = player && player.getDuration ? player.getDuration() : 0;
     return cfg.unlockSeconds > 0 ? cfg.unlockSeconds : d > 10 ? d - 5 : Infinity;
@@ -79,7 +83,7 @@ function initVideo() {
         onReady: () => { const f = player.getIframe && player.getIframe(); if (f) f.title = "Why you still chase your team, video"; },
         onStateChange: (e) => {
           poll();
-          if (e.data === YT.PlayerState.PLAYING) { if (!timer) timer = setInterval(poll, 1000); }
+          if (e.data === YT.PlayerState.PLAYING) { if (!played) { played = true; track("apply_video_play"); } if (!timer) timer = setInterval(poll, 1000); }
           else { clearInterval(timer); timer = null; }
           if (e.data === YT.PlayerState.ENDED && state.maxWatched >= unlockAt() - 3) unlock({ first: !unlocked });
         },
@@ -132,6 +136,8 @@ function clearError(e) {
   if (!form.querySelector("[data-error]:not([hidden])") && !busy) status.textContent = "";
 }
 form.addEventListener("input", clearError);
+let started = false;
+form.addEventListener("focusin", () => { if (!started) { started = true; track("apply_form_started"); } });
 form.addEventListener("change", clearError);
 
 function values() {
@@ -164,6 +170,7 @@ form.addEventListener("submit", async (e) => {
     const res = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
     const data = await res.json().catch(() => ({}));
     if (res.status === 400 && data.errors) {
+      track("apply_form_errors", { fields: Object.keys(data.errors) });
       const unplaced = showErrors(data.errors);
       throw new Error(unplaced.length ? unplaced.join(" ") : "Please check the answers marked above.");
     }
@@ -171,6 +178,7 @@ form.addEventListener("submit", async (e) => {
     showErrors({});
     status.textContent = "";
     pixel("Lead");
+    track("apply_submitted", { route: data.route, budget: v.budget, timeline: v.timeline, staff: v.staff });
     log("routed", data.route);
     if (data.route === "kit") return void setTimeout(() => location.assign(data.next || cfg.kitPath), 250);
     if (data.route === "waitlist") return done("apply-waitlist", String(v.name || "").trim());

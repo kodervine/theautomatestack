@@ -14,11 +14,12 @@ I keep this short and plain. Here is what I collect, why I collect it, and how y
 -   **When you email me.** I keep your message so I can reply to you.
 -   **When you buy.** Selar takes your payment, not me. I never see your card details. I may see order details such as your name and email, so I can deliver what you bought and help you if you get stuck.
 -   **Tracking across the site.** This site uses Meta's tracking tool (the Meta Pixel). It records which pages you visit, which setup you look at, when you click to buy, and when you sign up for a free resource. It saves cookies on your device and shares that with Meta, so I can see which of my ads work and show them to people who may want them.
+-   **How the sales pages are used.** The pages that sell my kit and my done-for-you setup use PostHog, a website analytics tool. It records how far you scroll, what you click, whether you play the video and which step of the application you reach, and it can record a replay of the visit. Anything you type into a form is hidden from those replays. It saves a cookie on your device, so I can see where people get stuck and make the pages clearer.
 -   **Technical details.** Like any website, the service that hosts these pages (Vercel) may record basic technical information, such as your IP address.
 
 ## Who else handles your information
 
-Notion stores my list of people who asked for a resource. Selar handles payments and delivery. Vercel hosts the site. Meta receives the tracking data from this site. I do not sell your information.
+Notion stores my list of people who asked for a resource. Selar handles payments and delivery. Vercel hosts the site. Meta receives the tracking data from this site. PostHog receives the analytics from the sales pages. I do not sell your information.
 
 ## Your choices
 
