@@ -4,7 +4,11 @@
     {{#if hero_callout}}<p class="callout">{{{hero_callout}}}</p>{{/if}}
     <h1 class="{{h1_class}}">{{hero_title}}</h1>
     <p class="lead">{{{hero_sub}}}</p>
-{{#if hero_clips}}    <div class="hero-clips">
+{{#if hero_video}}    <div class="hero-video">
+      <video src="{{hero_video.src}}" poster="{{hero_video.poster}}" controls playsinline preload="metadata" aria-label="{{hero_video.label}}"></video>
+    </div>
+    <script>(function(){var v=document.querySelector(".hero-video video");if(!v)return;if(!v.getAttribute("poster"))v.removeAttribute("poster");var sent=false;v.addEventListener("play",function(){if(sent)return;sent=true;try{if(window.posthog&&window.posthog.capture)window.posthog.capture("kit_video_play",{page:location.pathname});}catch(e){}});})();</script>
+{{/if}}{{#if hero_clips}}    <div class="hero-clips">
 {{#each hero_clips}}      <figure class="hero-clip">
         <video autoplay muted loop playsinline preload="metadata" poster="{{poster}}" aria-label="{{alt}}">
           <source src="{{src}}" type="video/mp4">

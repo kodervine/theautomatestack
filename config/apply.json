@@ -1,8 +1,11 @@
 {
   "_help": "The done-for-you application page at /apply/. status: draft builds it only in the draft preview. ready needs video_id and call_url. Update spots_open by hand when the month fills. No prices live here on purpose: /apply shows no price.",
   "status": "ready",
+  "video_src": "https://share.cysafepath.com/2026/vsl_1x1_web.mp4",
+  "video_poster": "",
+  "_video_src_help": "The /apply video file (mp4). It wins over video_id. Add video_poster once the poster image is uploaded.",
   "video_id": "s2Kj1UUNdfs",
-  "unlock_seconds": 60,
+  "unlock_seconds": 0,
   "_unlock_help": "0 means the form unlocks 5 seconds before the video ends. Set a number of seconds to unlock earlier.",
   "month": "December",
   "next_month": "January",
@@ -16,6 +19,5 @@
     "Staff use AI on their own. Everyone does it differently and nothing is shared.",
     "One shared AI workspace holds my business context and SOPs. Staff run tasks from it. I review.",
     "Apps are connected. Reports and follow-ups arrive without chasing. A new staff member can take over without retraining."
-  ],
-  "_video_note": "For now: the income tracker Quick Class video, unlocking after 60 seconds. Swap in the /apply video when it is ready and set unlock_seconds back to 0."
+  ]
 }

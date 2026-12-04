@@ -262,7 +262,8 @@ function applyIsBuilt(drafts) {
 
 /**
  * /apply/: video, then the application form. No price on this page.
- * ready = live (needs video_id and call_url). draft = built only in the draft preview.
+ * ready = live (needs video_src or video_id, and call_url). draft = built only in the draft preview.
+ * video_src (an mp4 link) wins over video_id (YouTube).
  */
 // Wording for the cost calculator: one set for owners with staff, one for people who work alone.
 const CALC_TEAM = { calc_team: true, calc_title: "Calculate what the chasing costs you every year", calc_hours_q: "How many hours a week do you spend checking, chasing, or redoing your staff's work?", calc_hours_out: "Your time spent chasing:" };
@@ -272,14 +273,17 @@ function applyEntries({ site, drafts }) {
   const cfg = readApplyConfig();
   if (cfg.status !== "ready" && !drafts) return [];
   if (cfg.status === "ready") {
-    const missing = [["video_id", cfg.video_id], ["call_url", cfg.call_url]].filter(([, v]) => !v).map(([k]) => k);
+    const missing = [["video_src or video_id", cfg.video_src || cfg.video_id], ["call_url", cfg.call_url]].filter(([, v]) => !v).map(([k]) => k);
     if (missing.length) throw new Error(`/apply is marked ready but config/apply.json has no ${missing.join(", ")}, so it will not build.`);
   }
   const levels = cfg.levels.map((text, i) => ({ n: i + 1, text }));
-  const video_html = cfg.video_id
+  const attr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const video_html = cfg.video_src
+    ? `<div class="apply-vsl"><video id="apply-video" src="${attr(cfg.video_src)}"${cfg.video_poster ? ` poster="${attr(cfg.video_poster)}"` : ""} controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Why you still chase your team, video"></video></div>`
+    : cfg.video_id
     ? `<div class="qc-player-frame"><div id="apply-player" class="qc-player"></div></div>`
-    : `<div class="video-placeholder">Video goes here. Add video_id in config/apply.json.</div>`;
-  const apply_json = JSON.stringify({ videoId: cfg.video_id, unlockSeconds: Number(cfg.unlock_seconds) || 0, kitPath: cfg.kit_path, draft: cfg.status !== "ready" }).replace(/</g, "\\u003c");
+    : `<div class="video-placeholder">Video goes here. Add video_src in config/apply.json.</div>`;
+  const apply_json = JSON.stringify({ videoSrc: cfg.video_src || "", videoId: cfg.video_src ? "" : cfg.video_id, unlockSeconds: Number(cfg.unlock_seconds) || 0, kitPath: cfg.kit_path, draft: cfg.status !== "ready" }).replace(/</g, "\\u003c");
   return [{
     path: "/apply/",
     template: "pages/apply.html",
@@ -543,7 +547,7 @@ export function buildPages({ out, site, posts, drafts }) {
     return {
       ...(v === "team" ? teamExtras() : soloCalc()),
       pains_intro: moneyHtml(c.pains_intro || ""),
-      hero_eyebrow: c.eyebrow || "", hero_callout: moneyHtml(c.callout || ""), hero_title: c.title, hero_clips: (c.hero_clips || kit.hero_clips || []).length ? (c.hero_clips || kit.hero_clips) : "", hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: moneyHtml(c.sub), cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
+      hero_eyebrow: c.eyebrow || "", hero_callout: moneyHtml(c.callout || ""), hero_title: c.title, hero_video: c.hero_video && c.hero_video.src ? { src: c.hero_video.src, poster: c.hero_video.poster || "", label: c.hero_video.label || "" } : "", hero_clips: c.hero_video && c.hero_video.src ? "" : (c.hero_clips || kit.hero_clips || []).length ? (c.hero_clips || kit.hero_clips) : "", hero_tap: kit.hero_tap, hero_cta: c.hero_cta, h1_class: c.title.length > 85 ? "h1-long" : "", hero_sub: moneyHtml(c.sub), cta_label: c.cta, pains: c.pains || [], skip: (c.skip || []).map((text) => ({ text })), skip_class: v === "team" ? "" : " section--tint",
       groups_title: kit.groups_title, groups_intro: kit.groups_intro, groups: kit.groups.map((g) => ({ ...g, media_html: (c.group_videos === false ? [] : [[g.video, g.poster], [g.video2, g.poster2]]).filter((m) => m[0]).map((m) => `<video class="pillar-video" controls playsinline preload="none" poster="${m[1]}"><source src="${m[0]}" type="video/mp4"></video>`).join("") })), price_title: kit.price_title,
       pixel_json: JSON.stringify({ content_ids: ["starter-kit"], content_name: "AutoStack Starter Kit", content_type: "product", page_variant: v, value: Number(String(kit.price_now).replace(/[^0-9]/g, "")) || 0, currency: "NGN" }).replace(/</g, "\\u003c"),
     };

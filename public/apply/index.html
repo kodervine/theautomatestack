@@ -107,8 +107,8 @@ document.addEventListener('click', function (e) {
 
 <section class="section apply-watch">
   <div class="wrap read-wide">
-    <div class="qc-player-frame"><div id="apply-player" class="qc-player"></div></div>
-    <p class="qc-note" id="apply-note">The application form opens after the first minute of the video. Skipping ahead will not open it sooner.</p>
+    <div class="apply-vsl"><video id="apply-video" src="https://share.cysafepath.com/2026/vsl_1x1_web.mp4" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Why you still chase your team, video"></video></div>
+    <p class="qc-note" id="apply-note">The application form unlocks once you finish watching. Skipping ahead will not open it sooner.</p>
   </div>
 </section>
 
@@ -208,7 +208,7 @@ document.addEventListener('click', function (e) {
 <section class="section section--tint" id="application">
   <div class="wrap read-wide">
     <h2>Your application</h2>
-    <p class="apply-locked" id="apply-locked">The form shows here after the first minute of the video above.</p>
+    <p class="apply-locked" id="apply-locked">The form shows here once you finish the video above.</p>
 
     <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate hidden>
       <div class="field-row">
@@ -344,7 +344,7 @@ document.addEventListener('click', function (e) {
   </div>
 </section>
 
-<script type="application/json" id="apply-data">{"videoId":"s2Kj1UUNdfs","unlockSeconds":60,"kitPath":"/team-starter-kit/","draft":false}</script>
+<script type="application/json" id="apply-data">{"videoSrc":"https://share.cysafepath.com/2026/vsl_1x1_web.mp4","videoId":"","unlockSeconds":0,"kitPath":"/team-starter-kit/","draft":false}</script>
 <script type="module" src="/assets/js/apply.js"></script>
 
   </main>

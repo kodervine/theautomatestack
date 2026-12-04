@@ -94,7 +94,31 @@ function initVideo() {
 }
 
 if (store.get(K.unlocked) === "1") unlock({ first: false });
-if (cfg.videoId) initVideo();
+// The same gate for a plain video file: time only counts while it really plays, so seeking ahead does not.
+function initFileVideo(v) {
+  let lastAt = 0;
+  let played = false;
+  const unlockAt = () => (cfg.unlockSeconds > 0 ? cfg.unlockSeconds : v.duration > 10 ? v.duration - 5 : Infinity);
+  function poll() {
+    const now = performance.now();
+    const playing = !v.paused && !v.ended;
+    const allowed = playing && lastAt ? allowedStep((now - lastAt) / 1000, v.playbackRate || 1) : allowedStep(0);
+    lastAt = playing ? now : 0;
+    const before = state.maxWatched;
+    state = tick(state, v.currentTime, allowed);
+    if (state.maxWatched !== before) store.set(K.max, state.maxWatched.toFixed(1));
+    if (!unlocked && state.maxWatched >= unlockAt()) unlock({ first: true });
+  }
+  v.addEventListener("play", () => { lastAt = performance.now(); if (!played) { played = true; track("apply_video_play"); } });
+  v.addEventListener("timeupdate", poll);
+  v.addEventListener("pause", poll);
+  v.addEventListener("seeking", () => { lastAt = 0; });
+  v.addEventListener("ended", () => { poll(); if (state.maxWatched >= unlockAt() - 3) unlock({ first: !unlocked }); });
+}
+
+const fileVideo = document.getElementById("apply-video");
+if (fileVideo) initFileVideo(fileVideo);
+else if (cfg.videoId) initVideo();
 else if (cfg.draft) unlock({ first: false }); // Draft preview with no video yet: show the form so it can be checked.
 
 if (DEBUG) {
