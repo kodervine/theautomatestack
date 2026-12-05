@@ -5,7 +5,7 @@ import site from "../config/site.json" with { type: "json" };
 import kit from "../config/starter-kit.json" with { type: "json" };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Meta Ads", "Stripe", "Metricool or Buffer", "Other"];
+export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Meta Ads", "Stripe", "Metricool or Buffer", "CRM", "Email marketing", "Shopify", "Other"];
 export const STAFF = { none: "None, works alone", "1": "1", "2": "2", "3-4": "3 to 4", "5+": "5 or more" };
 export const TASKS = { money: "Tracking money and bank alerts", reports: "Getting updates and reports from staff", instructions: "Repeating the same instructions", replies: "Client replies and follow-ups", invoices: "Chasing unpaid invoices", content: "Content and posting", video: "Video editing", ads: "Running ads and tracking the results", other: "Something else" };
 export const TIMELINES = { now: "Immediately", soon: "Within 30 to 60 days", research: "Just researching for later" };

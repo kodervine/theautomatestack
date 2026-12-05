@@ -149,3 +149,8 @@ test("email event: without RESEND_API_KEY nothing is sent", async () => {
   assert.deepEqual(await sendResendEvent("apply.submitted", "a@b.co", {}), { sent: false, reason: "no RESEND_API_KEY" });
   if (saved) process.env.RESEND_API_KEY = saved;
 });
+
+test("CRM, email marketing and Shopify are accepted as options", () => {
+  const picked = ["CRM", "Email marketing", "Shopify"];
+  assert.deepEqual(validateApplication({ ...good, tools: picked }).value.tools, picked);
+});
