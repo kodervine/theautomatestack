@@ -13,6 +13,11 @@ const pixel = (name, custom = false) => {
   log("pixel", name);
   if (typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", name, { content_name: "Done-for-you application" });
 };
+// TikTok counts a finished application as a form submit. It sees nothing the visitor typed.
+const tiktokSubmit = () => {
+  log("tiktok", "SubmitForm");
+  try { if (window.ttq && window.ttq.track) window.ttq.track("SubmitForm", { content_name: "Done-for-you application" }); } catch { /* ads must never break the form */ }
+};
 
 // The month follows the calendar in Lagos, so the page never shows last month's name.
 (function setMonths() {
@@ -146,6 +151,7 @@ form.addEventListener("submit", async (e) => {
     showErrors({});
     status.textContent = "";
     pixel("Lead");
+    tiktokSubmit();
     track("apply_submitted", { route: data.route, budget: v.budget, timeline: v.timeline, staff: v.staff });
     log("routed", data.route);
     if (data.route === "kit") return void setTimeout(() => location.assign(data.next || cfg.kitPath), 250);

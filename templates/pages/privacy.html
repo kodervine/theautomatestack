@@ -14,16 +14,17 @@
       <li><strong>When you email me.</strong> I keep your message so I can reply to you.</li>
       <li><strong>When you buy.</strong> Selar takes your payment, not me. I never see your card details. I may see order details such as your name and email, so I can deliver what you bought and help you if you get stuck.</li>
 {{#if meta_pixel_id}}      <li><strong>Tracking across the site.</strong> This site uses Meta's tracking tool (the Meta Pixel). It records which pages you visit, which setup you look at, when you click to buy, and when you sign up for a free resource. It saves cookies on your device and shares that with Meta, so I can see which of my ads work and show them to people who may want them.</li>
+{{/if}}{{#if tiktok_pixel_id}}      <li><strong>TikTok tracking on the sales pages.</strong> The pages that sell my kit and my done-for-you setup use TikTok's tracking tool (the TikTok Pixel). It records which pages you visit and when you send an application, without what you type in the form. It saves cookies on your device and shares that with TikTok, so I can see which of my TikTok ads work.</li>
 {{/if}}{{#if posthog_key}}      <li><strong>How the sales pages are used.</strong> The pages that sell my kit and my done-for-you setup use PostHog, a website analytics tool. It records how far you scroll, what you click, whether you play the video and which step of the application you reach, and it can record a replay of the visit. Anything you type into a form is hidden from those replays. It saves a cookie on your device, so I can see where people get stuck and make the pages clearer.</li>
 {{/if}}      <li><strong>Technical details.</strong> Like any website, the service that hosts these pages (Vercel) may record basic technical information, such as your IP address.</li>
     </ul>
 
     <h2>Who else handles your information</h2>
-    <p>Notion stores my list of people who asked for a resource. Selar handles payments and delivery. Vercel hosts the site.{{#if meta_pixel_id}} Meta receives the tracking data from this site.{{/if}}{{#if posthog_key}} PostHog receives the analytics from the sales pages.{{/if}} I do not sell your information.</p>
+    <p>Notion stores my list of people who asked for a resource. Selar handles payments and delivery. Vercel hosts the site.{{#if meta_pixel_id}} Meta receives the tracking data from this site.{{/if}}{{#if tiktok_pixel_id}} TikTok receives the tracking data from the sales pages.{{/if}}{{#if posthog_key}} PostHog receives the analytics from the sales pages.{{/if}} I do not sell your information.</p>
 
     <h2>Your choices</h2>
     <ul>
-{{#if meta_pixel_id}}      <li><strong>Opt out of tracking.</strong> Block cookies and trackers in your browser settings, use an ad blocker, or change your ad preferences in your Facebook or Instagram account. Any of these stops the Pixel from following you.</li>
+{{#if meta_pixel_id}}      <li><strong>Opt out of tracking.</strong> Block cookies and trackers in your browser settings, use an ad blocker, or change your ad preferences in your Facebook, Instagram or TikTok account. Any of these stops the pixels from following you.</li>
 {{/if}}      <li><strong>Ask to see, fix or delete what I have.</strong> Email <a href="mailto:{{contact_email}}">{{contact_email}}</a> and I will sort it out.</li>
       <li><strong>Stop hearing from me.</strong> Tell me and I will remove you from my list.</li>
     </ul>
