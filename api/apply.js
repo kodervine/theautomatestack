@@ -1,7 +1,7 @@
 // Vercel serverless function: POST /api/apply
 // Saves a done-for-you application to the Notion "Leads" database, then tells the page where to send the visitor.
 // The Notion token comes from environment variables, see api/_notion.js. No price is stored or shown.
-import { saveLead } from "./_notion.js";
+import { upsertApplyLead } from "./_notion.js";
 import { rateLimited, sendJson, readBody } from "./_quickclass.js";
 import { validateApplication, routeApplication, applicationNotes, applyEventPayload, applyCfg } from "./_apply.js";
 import { sendResendEvent } from "./_resend.js";
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
   const { route, tag } = routeApplication(value);
   try {
-    await saveLead({
+    await upsertApplyLead({
       name: value.name,
       email: value.email,
       source: "Apply page",

@@ -41,7 +41,7 @@ On the application you pick where you are now and where you want to be in 90 day
 ## How it works
 
 1.  Complete the short application. It takes two minutes.
-2.  Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.
+2.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
 3.  If we are a fit, I walk you through the exact scope on the call and how we can work together.
 4.  I build the workflows myself and train your staff directly, so nothing breaks after handoff.
 
@@ -95,7 +95,7 @@ Book a one-on-one consultation. You talk through your business with me and leave
 
 ## Only 3 spots open in December
 
-Apply, then book a 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
+Apply, then book a free 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
 
 [Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
 

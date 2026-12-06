@@ -712,9 +712,9 @@ body:has(.site-header--sales) .btn--big:focus-visible { box-shadow: 0 0 44px 8px
 .money-input { display: flex; align-items: stretch; }
 .money-input .cur-sym { display: grid; place-items: center; padding: 0 .8rem; border: 1px solid rgba(116,108,97,.5); border-right: 0; border-radius: var(--radius) 0 0 var(--radius); background: rgba(200,153,108,.12); font-weight: 700; }
 .money-input input { border-radius: 0 var(--radius) var(--radius) 0 !important; }
-.calc fieldset, .apply-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.calc legend, .apply-form legend { font-weight: 700; font-size: .95rem; margin-bottom: var(--space-2); padding: 0; width: 100%; }
-label.pill { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; padding: .5rem .9rem; border: 1px solid rgba(116,108,97,.35); border-radius: 999px; background: var(--white); cursor: pointer; }
+.calc fieldset, .apply-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.calc legend, .apply-form legend { font-weight: 700; font-size: 1rem; line-height: 1.5; margin-bottom: var(--space-3); padding: 0; width: 100%; }
+label.pill { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; padding: .65rem 1.1rem; border: 1px solid rgba(116,108,97,.35); border-radius: 999px; background: var(--white); cursor: pointer; }
 label.pill input, label.level input { accent-color: var(--bronze); }
 label.pill--all { font-weight: 700; border-style: dashed; }
 .calc-result { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(116,108,97,.2); }
@@ -737,7 +737,7 @@ label.pill--all { font-weight: 700; border-style: dashed; }
 .apply-form { display: grid; gap: var(--space-8); margin-top: var(--space-6); }
 .apply-form .btn { cursor: pointer; font-family: var(--font-body); justify-self: start; }
 .apply-form input:focus-visible, .apply-form textarea:focus-visible, .calc input:focus-visible { outline: 3px solid var(--bronze); outline-offset: 1px; }
-.field-row { display: grid; gap: var(--space-4); }
+.field-row { display: grid; gap: var(--space-5, 1.25rem); }
 @media (min-width: 48rem) { .field-row { grid-template-columns: repeat(3, 1fr); } }
 .apply-form .levels { flex-direction: column; flex-wrap: nowrap; }
 label.level { display: flex; align-items: flex-start; gap: .7rem; font-weight: 400; padding: .75rem 1rem; border: 1px solid rgba(116,108,97,.3); border-radius: var(--radius); background: var(--white); cursor: pointer; }
@@ -770,3 +770,20 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 .hero-note { margin-top: var(--space-4, 1rem); font-size: .95rem; opacity: .85; }
 .hero-note a { text-decoration: underline; }
 .hero-stack .hero-note { text-align: center; }
+
+/* /apply two-step form: each step lays out like the form did, so questions and buttons keep their breathing room */
+.apply-step { display: grid; gap: var(--space-8); }
+.apply-step[data-step="1"] { gap: var(--space-4); }
+.apply-step[data-step="1"] .apply-step-label, .apply-step[data-step="1"] .apply-consent { margin: 0; }
+.apply-step[data-step="1"] .btn { margin-top: var(--space-2); }
+/* A deeper brand gold: the pale bronze is too faint for a headline on the cream background. On dark sections the normal bronze reads fine. */
+.h1-accent { color: #a87438; }
+.section--dark .h1-accent, .hero:not(.sales-hero) .h1-accent { color: var(--bronze); }
+/* The form and its buttons set their own display, which would otherwise beat the hidden attribute. */
+.apply-form[hidden], .apply-form [hidden] { display: none !important; }
+.apply-step-label { margin: 0 0 var(--space-4, 1rem); font-size: .95rem; opacity: .85; }
+.apply-step-title { margin: 0 0 calc(var(--space-5, 1.25rem) * -1); }
+.apply-consent { margin: 0; font-size: .88rem; opacity: .8; }
+.apply-consent a { text-decoration: underline; }
+.apply-form input[readonly] { opacity: .75; }
+.apply-cta { margin-top: var(--space-6, 1.5rem); justify-content: center; }

@@ -6,11 +6,11 @@
 const LEADS_DATA_SOURCE_ID = "6cefd048-3d76-4c55-9d2c-201ac9afaa7e";
 const NOTION_VERSION = "2025-09-03";
 
-async function notion(path, body) {
+async function notion(path, body, method = "POST") {
   const token = process.env.NOTION_LEADS_TOKEN || process.env.NOTION_TOKEN;
   if (!token) throw new Error("No NOTION_LEADS_TOKEN set");
   const res = await fetch(`https://api.notion.com/v1/${path}`, {
-    method: "POST",
+    method,
     headers: { Authorization: `Bearer ${token}`, "Notion-Version": NOTION_VERSION, "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(8000),
@@ -46,4 +46,33 @@ export async function saveLead({ name, email, source, interestedIn = "Not sure",
     },
   });
   return true;
+}
+
+/** Marks a row that only has step 1 of the application, so step 2 can find it and fill it in. */
+export const STARTED_PREFIX = "Done-for-you application started";
+
+/**
+ * Saves a done-for-you application as one row per person.
+ * Step 1 adds a row that starts with STARTED_PREFIX. Step 2 finds that row by email and fills it in,
+ * so nobody gets two rows. Older, finished rows are never overwritten: those get a new row.
+ */
+export async function upsertApplyLead({ name, email, source, interestedIn, notes }) {
+  const dataSourceId = process.env.NOTION_LEADS_DATA_SOURCE_ID || LEADS_DATA_SOURCE_ID;
+  const found = await notion(`data_sources/${dataSourceId}/query`, {
+    filter: { property: "Email", email: { equals: email } },
+    page_size: 10,
+  });
+  const started = found.results.find((r) => (r.properties?.Notes?.rich_text?.[0]?.plain_text || "").startsWith(STARTED_PREFIX));
+  if (started) {
+    await notion(`pages/${started.id}`, {
+      properties: {
+        Name: { title: [{ text: { content: name } }] },
+        "Interested in": { select: { name: interestedIn } },
+        Notes: { rich_text: [{ text: { content: String(notes).slice(0, 1900) } }] },
+      },
+    }, "PATCH");
+    return "updated";
+  }
+  await saveLead({ name, email, source, interestedIn, notes });
+  return "created";
 }

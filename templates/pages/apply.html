@@ -1,6 +1,6 @@
 <section class="hero sales-hero">
   <div class="wrap hero-stack">
-    <h1 class="h1-long">You hired help to buy back your time. Now <span class="h1-mark">you pay salaries and still chase every task.</span></h1>
+    <h1 class="h1-long">You hired help to buy back your time. Now you <span class="h1-mark h1-accent">pay salaries</span> and still <span class="h1-mark h1-accent">chase every task.</span></h1>
     <p class="lead">You pay a VA, a social media manager or an admin. And still:</p>
     <ul class="cross-list apply-pains">
       <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
@@ -15,6 +15,7 @@
 <section class="section apply-watch">
   <div class="wrap read-wide">
     {{{video_html}}}
+    <p class="actions apply-cta"><a class="btn btn--big" href="#application">{{apply_start_cta}}</a></p>
   </div>
 </section>
 
@@ -38,6 +39,7 @@
   <div class="wrap reveal">
     <h2>{{proof_title}}</h2>
     {{{proof_html}}}
+    <p class="actions apply-cta"><a class="btn btn--big" href="#application">{{apply_start_cta}}</a></p>
   </div>
 </section>
 
@@ -47,7 +49,7 @@
     <ol class="steps">
       <li>Watch the short video above.</li>
       <li>Complete the short application below. It takes two minutes.</li>
-      <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
+      <li>Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
       <li>If we're a fit, I walk you through the exact scope on the call and how we can work together.</li>
     </ol>
   </div>
@@ -60,7 +62,7 @@
 {{/if}}    <p>I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept {{spots_per_month}} new clients each month.</p>
     <p>Spots go to qualified applicants in the order they book. Once all {{spots_per_month}} slots are taken, intake closes immediately and the next opening moves to the next month.{{#if month_full}} New applications now go to the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
     <p>Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.</p>
-    <p class="actions"><a class="btn btn--big" href="#application">Start my application</a></p>
+    <p class="actions"><a class="btn btn--big" href="#application">{{apply_start_cta}}</a></p>
   </div>
 </section>
 
@@ -79,6 +81,7 @@
     <h2>Your application</h2>
 
     <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate>
+      <div class="apply-step" data-step="1">
       <div class="field-row">
         <label>First Name
           <input type="text" name="name" required maxlength="100" autocomplete="given-name">
@@ -94,6 +97,13 @@
         </label>
       </div>
 
+      <p class="apply-consent">By continuing, you agree that I can email you about your application and send you useful emails after. You can opt out anytime.</p>
+      <button class="btn btn--big" type="button" id="apply-continue">{{apply_continue_cta}}</button>
+      </div>
+
+      <div class="apply-step" data-step="2" id="apply-step2" hidden>
+      <h3 class="apply-step-title">One last step before you book a call</h3>
+      <p class="apply-step-label">This helps me understand where you are at and how I can help you once we jump on a call.</p>
       <fieldset>
         <legend>1. How many staff or VAs work in your business?</legend>
         <label class="pill"><input type="radio" name="staff" value="none" required> None, I work alone</label>
@@ -165,7 +175,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>6. Do you have an investment budget set aside for a done-for-you setup and staff training, and are you ready to start?</legend>
+        <legend>6. Is this something you are looking to invest in? There is no wrong answer, it just helps me prepare for our call.</legend>
         <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I have a budget set aside and I am ready to start</label>
         <label class="pill"><input type="radio" name="budget" value="later"> I have a budget, though I am looking to start a bit later</label>
         <label class="pill"><input type="radio" name="budget" value="no"> Not right now, send me the Starter Kit details instead</label>
@@ -176,12 +186,13 @@
         <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <button class="btn btn--big" type="submit">Send my application</button>
+      </div>
       <p class="form-status" id="apply-status" role="status" aria-live="polite"></p>
     </form>
 
     <div class="apply-done" id="apply-call" hidden tabindex="-1">
-      <p>Thank you, <span data-name></span>. Pick a time for your 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
-      <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="{{call_url}}" target="_blank" rel="noopener">Book Your 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>Thank you, <span data-name></span>. Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
+      <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="{{call_url}}" target="_blank" rel="noopener">Book Your Free 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
 {{#if whatsapp_url}}      <p class="apply-wa"><a id="apply-whatsapp" href="{{whatsapp_url}}" target="_blank" rel="noopener">{{whatsapp_cta}}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a></p>
 {{/if}}    </div>
     <div class="apply-done" id="apply-waitlist" hidden tabindex="-1">

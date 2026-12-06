@@ -50,6 +50,19 @@ export function validateApplication(body = {}) {
   return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, goal, timeline, budget, tools, toolsOther, watched, cost } : null };
 }
 
+/** Step 1 of the form: just name, email and WhatsApp. Returns { ok, errors, value }. */
+export function validateContact(body = {}) {
+  const errors = {};
+  const name = clean(body.name, 100);
+  const email = clean(body.email, 200).toLowerCase();
+  const whatsapp = clean(body.whatsapp, 30);
+  if (!name) errors.name = "Please add your first name.";
+  if (!EMAIL_RE.test(email)) errors.email = "Please check your email address.";
+  if (!/^\+?[0-9 ()-]{7,30}$/.test(whatsapp)) errors.whatsapp = "Please add your WhatsApp number, starting with + and your country code.";
+  const ok = Object.keys(errors).length === 0;
+  return { ok, errors, value: ok ? { name, email, whatsapp } : null };
+}
+
 /**
  * Where an application goes next.
  * kit: just researching or not ready to invest. Owners who work alone are welcome on the call too. call: book the 15-minute call. waitlist: the month is full.
@@ -101,6 +114,16 @@ export function applyEventPayload(v, { tag, month, nextMonth }) {
     guaranteeDays: String(kit.guarantee_days || ""),
     month,
     nextMonth,
+  };
+}
+
+/** The payload for the Resend event "apply.started" (step 1 done, questions not yet answered). Links come from config. */
+export function applyStartedPayload(v) {
+  return {
+    firstName: v.name.split(" ")[0],
+    applyUrl: `${site.site_url}/apply/#application`,
+    kitUrl: site.site_url + applyCfg.kit_path,
+    whatsappUrl: site.whatsapp_url || "",
   };
 }
 

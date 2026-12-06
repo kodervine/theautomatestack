@@ -11,6 +11,7 @@ I keep this short and plain. Here is what I collect, why I collect it, and how y
 ## What I collect, and why
 
 -   **When you ask for a free resource.** Your first name, your email, and the fact that you agreed to be contacted. I save them in Notion, the tool I use to run my work, so I can follow up about what you asked for and related offers.
+-   **When you apply for a done-for-you setup.** The form asks for your first name, email and WhatsApp number first, and I save them as soon as you continue, even if you do not finish. I may email you about your application and send you useful emails after that. Every email has an unsubscribe link. Your answers to the other questions are saved in Notion once you send them.
 -   **When you email me.** I keep your message so I can reply to you.
 -   **When you buy.** Selar takes your payment, not me. I never see your card details. I may see order details such as your name and email, so I can deliver what you bought and help you if you get stuck.
 -   **Tracking across the site.** This site uses Meta's tracking tool (the Meta Pixel). It records which pages you visit, which setup you look at, when you click to buy, and when you sign up for a free resource. It saves cookies on your device and shares that with Meta, so I can see which of my ads work and show them to people who may want them.

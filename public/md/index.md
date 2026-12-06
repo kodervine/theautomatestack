@@ -128,7 +128,7 @@ From the blog
 
 ## Stop chasing your team
 
-Apply, then book a 15-minute call. Only 3 new clients/month, so spots go in the order people book.
+Apply, then book a free 15-minute call. Only 3 new clients/month, so spots go in the order people book.
 
 [Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
 

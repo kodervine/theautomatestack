@@ -1,7 +1,7 @@
 // /apply: validation, routing and the cost calculator maths.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateApplication, routeApplication, applicationNotes, applyEventPayload } from "../api/_apply.js";
+import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload } from "../api/_apply.js";
 import { sendResendEvent } from "../api/_resend.js";
 import { costOf, WEEKS_PER_MONTH } from "../public/assets/js/cost-math.js";
 import geo from "../api/geo.js";
@@ -153,4 +153,20 @@ test("email event: without RESEND_API_KEY nothing is sent", async () => {
 test("CRM, email marketing and Shopify are accepted as options", () => {
   const picked = ["CRM", "Email marketing", "Shopify"];
   assert.deepEqual(validateApplication({ ...good, tools: picked }).value.tools, picked);
+});
+
+test("step 1: only name, email and WhatsApp are checked", () => {
+  const ok = validateContact({ name: " Ada Obi ", email: "Ada@Example.com", whatsapp: "+234 801 234 5678" });
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.value, { name: "Ada Obi", email: "ada@example.com", whatsapp: "+234 801 234 5678" });
+  const bad = validateContact({ name: "", email: "nope", whatsapp: "12" });
+  assert.deepEqual(Object.keys(bad.errors).sort(), ["email", "name", "whatsapp"]);
+});
+
+test("step 1: the reminder email payload has config links and strings only", () => {
+  const p = applyStartedPayload({ name: "Ada Obi", email: "ada@example.com", whatsapp: "+2348012345678" });
+  assert.equal(p.firstName, "Ada");
+  assert.match(p.applyUrl, /^https:\/\/.+\/apply\/#application$/);
+  assert.match(p.kitUrl, /\/team-starter-kit\/$/);
+  assert.ok(Object.values(p).every((x) => typeof x === "string"));
 });

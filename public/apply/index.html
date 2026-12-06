@@ -140,7 +140,7 @@ document.addEventListener('click', function (e) {
   <main id="main">
 <section class="hero sales-hero">
   <div class="wrap hero-stack">
-    <h1 class="h1-long">You hired help to buy back your time. Now <span class="h1-mark">you pay salaries and still chase every task.</span></h1>
+    <h1 class="h1-long">You hired help to buy back your time. Now you <span class="h1-mark h1-accent">pay salaries</span> and still <span class="h1-mark h1-accent">chase every task.</span></h1>
     <p class="lead">You pay a VA, a social media manager or an admin. And still:</p>
     <ul class="cross-list apply-pains">
       <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
@@ -155,6 +155,7 @@ document.addEventListener('click', function (e) {
 <section class="section apply-watch">
   <div class="wrap read-wide">
     <div class="apply-vsl" data-vsl><video id="apply-video" src="https://share.cysafepath.com/2026/12/vsl_1x1_web.mp4" controls playsinline muted autoplay preload="auto" controlslist="nodownload" disablepictureinpicture aria-label="Why you still chase your team, video"></video><button type="button" class="vsl-sound">&#128264; Tap for sound</button></div><script src="/assets/js/vsl.js" defer></script>
+    <p class="actions apply-cta"><a class="btn btn--big" href="#application">Start my application</a></p>
   </div>
 </section>
 
@@ -216,6 +217,7 @@ document.addEventListener('click', function (e) {
   <div class="wrap reveal">
     <h2>Real systems running right now</h2>
     <div class="proof-list"><figure class="proof-item"><img src="/assets/reviews/receipts-70.png" width="1170" height="681" alt="A WhatsApp chat. The student writes: It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I&#39;m lazy. For it to even read my dashboard and the charts too. I&#39;m super impressed. Chinenye replies: Yesss, it&#39;s the intelligence for me oo. It knew you already had formulars and it updated accordingly." loading="lazy"><figcaption><q>It automated the 70 receipts I got from my client. This is something that usually takes me 3 days...</q></figcaption></figure><figure class="proof-item"><img src="/assets/reviews/daily-9pm-tracker.png" width="802" height="418" alt="A WhatsApp chat. A community member says it now runs automatically every 9 pm, pulls all the receipts for the day and sends a notification that it is done. She adds a phone notification from the AI and writes: This is what AI automation can do. I scheduled with ChatGPT, and it updated my client&#39;s tracker from email to sheets. I only go through to ensure things are in order." loading="lazy"><figcaption><q>I scheduled with ChatGPT, and it updated my client&#39;s tracker from email to sheets. I only go through to ensure things are in order.</q></figcaption></figure><figure class="proof-item"><img src="/assets/reviews/founding-member-premium.jpg" width="1120" height="702" alt="A WhatsApp chat. A community member writes: It worked. It updated the sheet and my sheet dashboard too. Thank you so much, you are the best. See how I&#39;m getting first-hand premium treatment. Chinenye replies: I know right. Perks of being founding member." loading="lazy"><figcaption><q>It worked. It updated the sheet and my sheet dashboard too.</q></figcaption></figure></div>
+    <p class="actions apply-cta"><a class="btn btn--big" href="#application">Start my application</a></p>
   </div>
 </section>
 
@@ -225,7 +227,7 @@ document.addEventListener('click', function (e) {
     <ol class="steps">
       <li>Watch the short video above.</li>
       <li>Complete the short application below. It takes two minutes.</li>
-      <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
+      <li>Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
       <li>If we're a fit, I walk you through the exact scope on the call and how we can work together.</li>
     </ol>
   </div>
@@ -256,6 +258,7 @@ document.addEventListener('click', function (e) {
     <h2>Your application</h2>
 
     <form class="apply-form" id="apply-form" method="post" action="/api/apply" novalidate>
+      <div class="apply-step" data-step="1">
       <div class="field-row">
         <label>First Name
           <input type="text" name="name" required maxlength="100" autocomplete="given-name">
@@ -271,6 +274,13 @@ document.addEventListener('click', function (e) {
         </label>
       </div>
 
+      <p class="apply-consent">By continuing, you agree that I can email you about your application and send you useful emails after. You can opt out anytime.</p>
+      <button class="btn btn--big" type="button" id="apply-continue">Continue</button>
+      </div>
+
+      <div class="apply-step" data-step="2" id="apply-step2" hidden>
+      <h3 class="apply-step-title">One last step before you book a call</h3>
+      <p class="apply-step-label">This helps me understand where you are at and how I can help you once we jump on a call.</p>
       <fieldset>
         <legend>1. How many staff or VAs work in your business?</legend>
         <label class="pill"><input type="radio" name="staff" value="none" required> None, I work alone</label>
@@ -349,7 +359,7 @@ document.addEventListener('click', function (e) {
       </fieldset>
 
       <fieldset>
-        <legend>6. Do you have an investment budget set aside for a done-for-you setup and staff training, and are you ready to start?</legend>
+        <legend>6. Is this something you are looking to invest in? There is no wrong answer, it just helps me prepare for our call.</legend>
         <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I have a budget set aside and I am ready to start</label>
         <label class="pill"><input type="radio" name="budget" value="later"> I have a budget, though I am looking to start a bit later</label>
         <label class="pill"><input type="radio" name="budget" value="no"> Not right now, send me the Starter Kit details instead</label>
@@ -360,12 +370,13 @@ document.addEventListener('click', function (e) {
         <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <button class="btn btn--big" type="submit">Send my application</button>
+      </div>
       <p class="form-status" id="apply-status" role="status" aria-live="polite"></p>
     </form>
 
     <div class="apply-done" id="apply-call" hidden tabindex="-1">
-      <p>Thank you, <span data-name></span>. Pick a time for your 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
-      <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7" target="_blank" rel="noopener">Book Your 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>Thank you, <span data-name></span>. Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.</p>
+      <p class="actions"><a class="btn btn--big" id="apply-call-btn" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7" target="_blank" rel="noopener">Book Your Free 15-Minute Call<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <p class="apply-wa"><a id="apply-whatsapp" href="https://wa.me/2347062041388?text=Hi%20Chinenye%2C%20I%20have%20a%20quick%20question%20before%20I%20book%20my%20call." target="_blank" rel="noopener">Have a quick question before booking? Message me directly on WhatsApp<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a></p>
     </div>
     <div class="apply-done" id="apply-waitlist" hidden tabindex="-1">

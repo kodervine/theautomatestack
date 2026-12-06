@@ -13,6 +13,8 @@ You pay a VA, a social media manager or an admin. And still:
 
 Watch this short video. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them.
 
+Start my application
+
 ## Calculate what the chasing costs you every year
 
 Use your own numbers below.
@@ -52,11 +54,13 @@ A WhatsApp chat. A community member writes: It worked. It updated the sheet and 
 
 It worked. It updated the sheet and my sheet dashboard too.
 
+Start my application
+
 ## How it works
 
 1.  Watch the short video above.
 2.  Complete the short application below. It takes two minutes.
-3.  Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.
+3.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
 4.  If we're a fit, I walk you through the exact scope on the call and how we can work together.
 
 ## Only 3 spots open in December
@@ -81,9 +85,9 @@ Skip this if your core staff issue is honesty or attitude. Systems remove forgot
 
 ## Your application
 
-Thank you, . Pick a time for your 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.
+Thank you, . Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.
 
-[Book Your 15-Minute Call (opens in a new tab)](https://calendar.app.google/VTmUQAoJ5g2kgMSQ7)
+[Book Your Free 15-Minute Call (opens in a new tab)](https://calendar.app.google/VTmUQAoJ5g2kgMSQ7)
 
 [Have a quick question before booking? Message me directly on WhatsApp (opens WhatsApp in a new tab)](https://wa.me/2347062041388?text=Hi%20Chinenye%2C%20I%20have%20a%20quick%20question%20before%20I%20book%20my%20call.)
 

@@ -13,10 +13,10 @@ const pixel = (name, custom = false) => {
   log("pixel", name);
   if (typeof window.fbq === "function") window.fbq(custom ? "trackCustom" : "track", name, { content_name: "Done-for-you application" });
 };
-// TikTok counts a finished application as a form submit. It sees nothing the visitor typed.
-const tiktokSubmit = () => {
-  log("tiktok", "SubmitForm");
-  try { if (window.ttq && window.ttq.track) window.ttq.track("SubmitForm", { content_name: "Done-for-you application" }); } catch { /* ads must never break the form */ }
+// TikTok events. They see nothing the visitor typed. SubmitForm = step 1 (contact details), CompleteRegistration = the full application.
+const tiktok = (name) => {
+  log("tiktok", name);
+  try { if (window.ttq && window.ttq.track) window.ttq.track(name, { content_name: "Done-for-you application" }); } catch { /* ads must never break the form */ }
 };
 
 // The month follows the calendar in Lagos, so the page never shows last month's name.
@@ -134,6 +134,8 @@ function done(id, name) {
 let busy = false;
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  // Enter pressed in step 1 means "Continue", not "send".
+  if (step2.hidden) return void continueBtn.click();
   if (busy) return;
   busy = true;
   button.disabled = true;
@@ -150,8 +152,8 @@ form.addEventListener("submit", async (e) => {
     if (!res.ok || !data.ok) throw new Error(data.error || "Please try again.");
     showErrors({});
     status.textContent = "";
-    pixel("Lead");
-    tiktokSubmit();
+    pixel("ApplicationSent", true);
+    tiktok("CompleteRegistration");
     track("apply_submitted", { route: data.route, budget: v.budget, timeline: v.timeline, staff: v.staff });
     log("routed", data.route);
     if (data.route === "kit") return void setTimeout(() => location.assign(data.next || cfg.kitPath), 250);
@@ -162,5 +164,44 @@ form.addEventListener("submit", async (e) => {
     status.textContent = `${err.message} What you typed is still here.`;
     busy = false;
     button.disabled = false;
+  }
+});
+
+// ---------------------------------------------------------------- step 1 to step 2
+// Step 1 saves name, email and WhatsApp as soon as they are valid, so someone who stops here still gets the reminder emails.
+const step1 = form.querySelector('[data-step="1"]');
+const step2 = document.getElementById("apply-step2");
+const continueBtn = document.getElementById("apply-continue");
+continueBtn.addEventListener("click", async () => {
+  if (busy) return;
+  busy = true;
+  continueBtn.disabled = true;
+  status.textContent = "One moment...";
+  const v = values();
+  try {
+    const res = await fetch("/api/apply-start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: v.name, email: v.email, whatsapp: v.whatsapp, website: v.website }) });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 400 && data.errors) {
+      track("apply_form_errors", { fields: Object.keys(data.errors), step: 1 });
+      const unplaced = showErrors(data.errors);
+      throw new Error(unplaced.length ? unplaced.join(" ") : "Please check the answers marked above.");
+    }
+    if (!res.ok || !data.ok) throw new Error(data.error || "Please try again.");
+    showErrors({});
+    status.textContent = "";
+    pixel("Lead");
+    tiktok("SubmitForm");
+    track("apply_step1_done");
+    log("step 1 done");
+    step1.querySelectorAll("input").forEach((i) => { i.readOnly = true; });
+    continueBtn.hidden = true;
+    step1.querySelector(".apply-consent").hidden = true;
+    step2.hidden = false;
+    step2.querySelector(".apply-step-title").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  } catch (err) {
+    status.textContent = `${err.message} What you typed is still here.`;
+  } finally {
+    busy = false;
+    continueBtn.disabled = false;
   }
 });
