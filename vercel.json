@@ -4,6 +4,26 @@
   "buildCommand": "echo \"No build needed. Run npm run build before you push.\"",
   "redirects": [
     {
+      "source": "/dm-automation",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/dm-automation/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/blueprint",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/blueprint/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/services/",
       "permanent": true

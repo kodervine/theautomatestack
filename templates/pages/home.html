@@ -1,13 +1,14 @@
-<section class="hero">
+<section class="hero sales-hero">
   <div class="wrap hero-split">
     <div class="hero-copy">
-      <p class="eyebrow">For business owners tired of doing everything by hand</p>
-      <h1>Automate your business busywork with AI</h1>
-      <p class="lead">Busy all day, yet replies go out late, receipts live in WhatsApp chats, and leads disappear after asking for your price? I am Chinenye, a software engineer and founder of TheAutomateStack. I build practical workflows and plug-and-play starter kits that handle your repetitive admin, follow-ups, and profit tracking automatically. No coding required.</p>
+      <p class="eyebrow">For business owners who pay a team</p>
+      <h1 class="h1-long">You hired help to buy back your time. Now you pay salaries and still chase every task.</h1>
+      <p class="lead">I am Chinenye, a software engineer. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them. No coding required.</p>
       <div class="actions">
-        <a class="btn" href="/starter-kit/">See the Starter Kit</a>
-        <a class="btn btn--ghost" href="/freebies/">Get the free Checklist</a>
+        <a class="btn" href="/apply/">{{apply_cta_label}}</a>
+        <a class="btn btn--ghost" href="/services/">See what is included</a>
       </div>
+      <p class="hero-note">{{#if spots_open}}Only {{spots_per_month}} new clients/month.{{/if}}{{#if month_full}}All {{spots_per_month}} <span data-month>{{month}}</span> spots are filled.{{/if}} Not ready yet? <a href="/freebies/">Start with the free Checklist</a>.</p>
     </div>
     <div class="hero-media">
       <div class="portrait">
@@ -17,34 +18,36 @@
   </div>
 </section>
 
-<section class="factbar" aria-label="At a glance">
-  <ul class="wrap factbar-list">
-    <li><strong>36</strong> ready-made setups</li>
-    <li><strong>50</strong> n8n workflows</li>
-    <li><strong>1</strong> free Checklist to start</li>
-  </ul>
-</section>
-
 <section class="section section--tint">
-  <div class="wrap showcase reveal">
-    <div class="showcase-media showcase-media--tall">
-      <img src="/assets/img/starter-kit-overview.jpg" width="1080" height="1350" loading="lazy" alt="The AutoStack Starter Kit overview. Get 10 hours of your week back. Four jobs handed off to AI: content and social, video editing, admin and money, clients and communication. Also included: a private community, a 5-minute Start Here video and weekend live classes.">
-    </div>
-    <div class="showcase-copy">
-      <p class="eyebrow">Do it yourself</p>
-      <h2>The AutoStack Starter Kit</h2>
-      <p class="label-line">For business owners, creators and operators</p>
-      <p>36 ready-made setups. One page each. Pick one and finish it tonight.</p>
-      <ul class="job-list">
-{{#each kit_jobs}}        <li><strong>{{name}}</strong><span>{{new}}</span></li>
-{{/each}}      </ul>
-      <p>It comes as a Private workspace, with a 5-minute onboarding video and a private community.</p>
-      <p class="actions"><a class="btn" href="{{starter_kit_url}}" rel="noopener">Get the Starter Kit</a> <a class="btn btn--ghost btn--dark" href="/starter-kit/">About the Starter Kit</a></p>
-    </div>
+  <div class="wrap read-wide reveal">
+    <p class="eyebrow">Does this sound like your week?</p>
+    <h2>You pay a VA, a social media manager or an admin. And still:</h2>
+    <ul class="cross-list">
+      <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
+      <li>You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.</li>
+      <li>Your team posts every day and nobody can tell you which posts bring customers.</li>
+      <li>Payments land in the bank and nobody updates the records until month-end.</li>
+    </ul>
   </div>
 </section>
 
-<section class="section" id="reviews">
+<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <p class="eyebrow">After the setup</p>
+    <h2>What changes in your week</h2>
+    <ul class="tick-list">
+      <li><strong>You stop chasing.</strong> A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.</li>
+      <li><strong>You know which ads to keep.</strong> Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.</li>
+      <li><strong>You know which posts work.</strong> Your post numbers land in the same dashboard, so you see which posts bring engagement and customers, and your team makes more of them.</li>
+      <li><strong>You know your real profit any day.</strong> Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.</li>
+      <li><strong>Your setup stays when staff leave.</strong> Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.</li>
+      <li><strong>Your team runs it, not you.</strong> I train your staff to use every part of it, so the work moves while you step back.</li>
+    </ul>
+    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a> <a class="btn btn--ghost btn--dark" href="/services/">How it works</a></p>
+  </div>
+</section>
+
+<section class="section section--tint" id="reviews">
   <div class="wrap reveal">
     <p class="eyebrow">Proof</p>
     <h2>{{home_reviews_title}}</h2>
@@ -53,111 +56,31 @@
   </div>
 </section>
 
-<section class="section section--tint" id="what-we-automate">
-  <div class="wrap reveal">
-    <p class="eyebrow">What we automate</p>
-    <h2>Where your time and money leak</h2>
-    <p class="section-intro">{{entity_statement}}</p>
-    <ul class="cards cards--3">
-{{#each pillars}}      <li class="card">
-        <h3>{{title}}</h3>
-        <p>{{text}}</p>
-        <p class="card-link">{{{link_html}}}</p>
-      </li>
-{{/each}}    </ul>
-  </div>
-</section>
-
 <section class="section">
   <div class="wrap reveal">
-    <p class="eyebrow">Start where you are</p>
-    <h2>Which of these sounds like you?</h2>
-    <p class="section-intro">Do you keep doing the same work by hand every week? A system can do that work for you. Pick the path that fits where you are.</p>
+    <p class="eyebrow">Ways to start</p>
+    <h2>Pick the one that fits where you are</h2>
     <ul class="cards cards--3">
       <li class="card">
-        <h3>I want to see if this is for me</h3>
-        <p>Grab the free Checklist and see where your time is going.</p>
-        <p class="card-link"><a href="/freebies/">Free resources</a></p>
+        <h3>I want it built for me</h3>
+        <p>I build the systems, add the dashboard and train your staff. {{#if spots_open}}I take {{spots_per_month}} new clients/month only.{{/if}}{{#if month_full}}This month is full, so you join the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
+        <p class="card-link"><a href="/apply/">{{apply_cta_label}}</a></p>
       </li>
       <li class="card">
-        <h3>I want to set it up myself</h3>
-        <p>The Starter Kit gives you ready-to-run AI setups. The Blueprint gives builders 50 n8n workflows.</p>
-        <p class="card-link"><a href="/starter-kit/">Starter Kit</a> &middot; <a href="/blueprint/">Blueprint</a></p>
+        <h3>My team will set it up</h3>
+        <p>The Starter Kit walks your staff through ready-made setups inside the apps you already use, backed by the Connect-It Guarantee.</p>
+        <p class="card-link"><a href="{{kit_path}}">See the Starter Kit</a></p>
       </li>
       <li class="card">
-        <h3>I want help</h3>
-        <p>Book a consultation, or have a DM system built for your business.</p>
-        <p class="card-link"><a href="/services/">Consulting</a> &middot; <a href="/dm-automation/">DM Automation</a></p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section--dark">
-  <div class="wrap showcase showcase--flip reveal">
-    <div class="showcase-copy">
-      <p class="eyebrow">For builders</p>
-      <h2>The AutoStack Blueprint</h2>
-      <p class="label-line">For builders, VAs and DIY operators who use n8n</p>
-      <p>50 ready workflows to run your leads, invoices and daily admin. Each one is an n8n file you download from a simple directory, with a plain note on what it does.</p>
-      <p>It also comes with a client pitch script and a commercial license.</p>
-      <p class="actions"><a class="btn" href="{{blueprint_url}}" rel="noopener">Get the Blueprint</a> <a class="btn btn--ghost" href="/blueprint/">About the Blueprint</a></p>
-    </div>
-    <div class="showcase-media">
-      <img src="/assets/img/blueprint-workflow-directory.jpg" width="1085" height="676" loading="lazy" alt="The Blueprint workflow directory in Notion, listing workflows such as AI Email Classifier and Auto-Draft AI Replies, each with a category, a description and an n8n JSON download.">
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap reveal">
-    <p class="eyebrow">See it work</p>
-    <h2>A DM answered while you sleep</h2>
-    <div class="demo">
-      <div class="chat" role="img" aria-label="An example conversation. A customer asks if they can pay half now and whether it works without a laptop. The system replies with the answer.">
-        <p class="chat-label">Example conversation</p>
-        <div class="bubble bubble--in">Hey, saw the ad. Can I pay half now and balance next week, and does this work without a laptop?</div>
-        <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="bubble bubble--out">Yes, we support structured split setups for cohorts. The entire engine runs on independent servers, so you do not need a laptop running to keep it active. Here is our direct onboarding breakdown.</div>
-      </div>
-      <div class="demo-copy">
-        <p>The reply comes from a system that reads the whole message, not a menu of buttons. It runs on a server, so a flat phone battery or a power cut does not stop it.</p>
-        <p class="actions"><a class="btn" href="/dm-automation/">See the DM automation system</a> <a class="btn btn--ghost btn--dark" href="{{dm_consultation_url}}" rel="noopener">Book a consultation</a></p>
-      </div>
-    </div>
-    <figure class="figure">
-      <img src="/assets/img/dm-workflow-n8n.jpg" width="1400" height="488" loading="lazy" alt="An n8n workflow for Instagram DM auto-replies. It receives the message, filters out emoji-only messages, sets a system prompt, passes the text to an AI agent, then sends the reply back.">
-      <figcaption>Under the hood: an n8n workflow that receives the Instagram message, checks it, passes it to an AI agent and sends the reply back.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section section--tint">
-  <div class="wrap reveal">
-    <p class="eyebrow">Get help</p>
-    <h2>Work with me</h2>
-    <ul class="cards cards--3">
-      <li class="card">
-        <h3>One-on-one consultation</h3>
+        <h3>I want to talk it through first</h3>
         <p>Talk through your business with me and leave knowing what to fix first and what to automate.</p>
-        <p class="card-link"><a href="{{dm_consultation_url}}" rel="noopener">Book a consultation</a></p>
-      </li>
-      <li class="card">
-        <h3>End-to-end process consultation</h3>
-        <p>I look into how your business runs today and tell you what to fix first.</p>
-        <p class="card-link"><a href="{{process_consultation_url}}" rel="noopener">Book the process consultation</a></p>
-      </li>
-      <li class="card">
-        <h3>Done-for-you DM automation</h3>
-        <p>An automated DM system built for your business, so replies and checkout links go out while you sleep.</p>
-        <p class="card-link"><a href="/dm-automation/">See how DM automation works</a></p>
+        <p class="card-link"><a href="{{process_consultation_url}}" rel="noopener">{{consultation_cta}}</a></p>
       </li>
     </ul>
-    <p class="more"><a href="/services/">More about working together</a></p>
   </div>
 </section>
 
-<section class="section" id="buyer-questions">
+<section class="section section--tint" id="buyer-questions">
   <div class="wrap reveal">
     <p class="eyebrow">Straight answers</p>
     <h2>{{faq_title}}</h2>
@@ -170,10 +93,10 @@
   </div>
 </section>
 
-{{#if latest}}<section class="section section--tint">
+{{#if latest}}<section class="section">
   <div class="wrap reveal">
     <p class="eyebrow">From the blog</p>
-    <h2>Straight answers</h2>
+    <h2>Short reads for busy owners</h2>
     <ul class="cards cards--3">
 {{#each latest}}      <li class="card">
         <h3><a href="{{url}}">{{title}}</a></h3>
@@ -186,8 +109,8 @@
 
 <section class="section section--dark">
   <div class="wrap band">
-    <h2>Not sure where to start?</h2>
-    <p>Start with the free Checklist. It is the easiest first step.</p>
-    <p class="actions"><a class="btn" href="/freebies/">Start with the free Checklist</a></p>
+    <h2>Stop chasing your team</h2>
+    <p>{{#if spots_open}}Apply, then book a 15-minute call. Only {{spots_per_month}} new clients/month, so spots go in the order people book.{{/if}}{{#if month_full}}This month is full. Join the waitlist and I will email you first when a spot opens.{{/if}}</p>
+    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a></p>
   </div>
 </section>

@@ -81,15 +81,10 @@ export function jsonLdScripts(...objects) {
     .join("\n  ");
 }
 
-// Header navigation: four items, two with a floating menu. Built here so every generated page matches.
+// Header navigation: Start here, Done-for-you, a Products menu (Starter Kit and live setups), Blog. Built here so every generated page matches.
 const MENUS = [
   { label: "Products", items: [
-    { url: "/starter-kit/", label: "Starter Kit", note: "36 AI setups for your business" },
-    { url: "/blueprint/", label: "Blueprint", note: "50 ready n8n workflows" },
-  ] },
-  { label: "Work with me", items: [
-    { url: "/services/", label: "Consulting", note: "Process consultation and audits" },
-    { url: "/dm-automation/", label: "DM Automation", note: "Replies while you sleep" },
+    { url: "/team-starter-kit/", label: "Starter Kit", note: "Your team sets up AI inside your own apps" },
   ] },
 ];
 
@@ -97,12 +92,18 @@ const MENUS = [
 let setupNavItems = [];
 export function setSetupNav(items) { setupNavItems = items; }
 
-export function navMarkup(activePath = "", hasBlog = true) {
+/** The header button: the application, or the waitlist when the month is full. Wording is in config/site.json. */
+export function headerCta(site, applyCfg) {
+  return applyCfg.spots_open === false ? site.header_apply_cta_waitlist : site.header_apply_cta;
+}
+
+export function navMarkup(activePath = "", hasBlog = true, ctaLabel = "Apply now") {
   const menus = MENUS.map((g) => (g.label === "Products" ? { ...g, items: [...g.items, ...setupNavItems] } : g));
   const on = (url) => (activePath.startsWith(url) ? ' aria-current="page"' : "");
   const groupOn = (g) => (g.items.some((i) => activePath.startsWith(i.url)) ? " is-current" : "");
   const desktop = [
     `<a href="/freebies/"${on("/freebies/")}>Start here</a>`,
+    `<a href="/services/"${on("/services/")}>Done-for-you</a>`,
     ...menus.map((g) => `<div class="menu${groupOn(g)}">
         <button type="button" class="menu-btn" aria-haspopup="true">${g.label}</button>
         <ul class="menu-panel">
@@ -113,9 +114,10 @@ ${g.items.map((i) => `          <li><a href="${i.url}"${on(i.url)}><strong>${i.l
   ].filter(Boolean).join("\n      ");
   const mobile = [
     `<a href="/freebies/">Start here</a>`,
+    `<a href="/services/">Done-for-you</a>`,
     ...menus.flatMap((g) => g.items.map((i) => `<a href="${i.url}">${i.label}</a>`)),
     hasBlog ? `<a href="/blog/">Blog</a>` : "",
-    `<a href="/freebies/" class="btn">Free Checklist</a>`,
+    `<a href="/apply/" class="btn">${ctaLabel}</a>`,
   ].filter(Boolean).join("\n        ");
   return { desktop, mobile };
 }

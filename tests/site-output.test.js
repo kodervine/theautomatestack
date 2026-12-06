@@ -25,7 +25,8 @@ test("every indexable page has a non-empty Markdown mirror", () => {
 test("homepage Markdown uses absolute links and no hand-typed price lines", () => {
   const md = read("md/index.md");
   assert.doesNotMatch(md, /\]\(\/(?!\/)/);
-  assert.ok(md.includes(`](${site.site_url}/starter-kit/)`));
+  assert.ok(md.includes(`](${site.site_url}/apply/)`), "home links to the application");
+  assert.ok(md.includes(`](${site.site_url}/team-starter-kit/)`), "home links to the Starter Kit");
 });
 
 test("htmlToMarkdown drops chrome, keeps content and resolves links", () => {

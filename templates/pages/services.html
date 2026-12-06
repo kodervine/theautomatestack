@@ -1,0 +1,117 @@
+<section class="hero">
+  <div class="wrap hero-stack">
+    <p class="eyebrow">Done-for-you setup for business owners with staff</p>
+    <h1>I build the systems that stop you chasing your team</h1>
+    <p class="lead">You pay a VA, a social media manager or an admin, and you still check every update yourself. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them.</p>
+    <div class="actions">
+      <a class="btn" href="/apply/">{{apply_cta_label}}</a>
+      <a class="btn btn--ghost" href="{{process_consultation_url}}" rel="noopener">{{consultation_cta}}</a>
+    </div>
+    <p class="hero-note">{{#if spots_open}}I take {{spots_per_month}} new clients a month.{{/if}}{{#if month_full}}All {{spots_per_month}} <span data-month>{{month}}</span> spots are filled. New applications join the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap read-wide reveal">
+    <h2>Does this sound like your week?</h2>
+    <ul class="cross-list">
+      <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
+      <li>You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.</li>
+      <li>Your team posts every day and nobody can tell you which posts bring customers.</li>
+      <li>Payments land in the bank and nobody updates the records until month-end.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <h2>What you get</h2>
+    <ul class="tick-list">
+      <li><strong>A daily recap.</strong> It shows what each person finished and what stalled, so you know without asking on WhatsApp.</li>
+      <li><strong>An ads dashboard.</strong> Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.</li>
+      <li><strong>A posts dashboard.</strong> Your post numbers land in the same place, so you see which posts bring engagement and customers.</li>
+      <li><strong>Your real profit, any day.</strong> Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.</li>
+      <li><strong>Setups that stay.</strong> Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.</li>
+      <li><strong>A team that runs it.</strong> I train your staff to use every part of it, so the work moves while you step back.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap read-wide prose reveal">
+    <h2>Where your business is today, and where we take it</h2>
+    <p>On the application you pick where you are now and where you want to be in 90 days. These are the five stages.</p>
+    <ol class="steps">
+{{#each levels}}      <li>{{text}}</li>
+{{/each}}    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Complete the short application. It takes two minutes.</li>
+      <li>Book a 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
+      <li>If we are a fit, I walk you through the exact scope on the call and how we can work together.</li>
+      <li>I build the workflows myself and train your staff directly, so nothing breaks after handoff.</li>
+    </ol>
+  </div>
+</section>
+
+{{#if proof_html}}<section class="section section--tint proof-strip">
+  <div class="wrap reveal">
+    <h2>{{proof_title}}</h2>
+    {{{proof_html}}}
+  </div>
+</section>
+
+{{/if}}<section class="section">
+  <div class="wrap read-wide prose reveal">
+    <h2>Who builds it</h2>
+    <p>I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly. Because I never outsource your setup to junior freelancers, I only accept {{spots_per_month}} new clients each month.</p>
+    <p>Spots go to qualified applicants in the order they book.{{#if month_full}} <span data-month>{{month}}</span> is full, so new applications go to the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap read-wide prose reveal">
+    <h2>Who should skip this</h2>
+    <p>Skip this if you would rather your staff set it up themselves. The <a href="{{kit_path}}">Starter Kit</a> walks them through it.</p>
+    <p>Skip this if you want an agency to hire or supervise your staff.</p>
+    <p>Skip this if you need accounting or tax filing.</p>
+    <p>Skip this if your core staff issue is honesty or attitude. Systems remove forgotten tasks and manual errors, while character stays a hiring decision.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap read-wide reveal">
+    <h2>Questions you may be asking</h2>
+    <div class="faq-list">
+      <details open>
+        <summary>Do I have to learn AI tools myself?</summary>
+        <p>No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job.</p>
+      </details>
+      <details>
+        <summary>Who owns the setup if a staff member resigns?</summary>
+        <p>You do. Everything lives inside your own Google Drive, Gmail and Notion. When someone leaves, the system stays in your business and the next hire works from the same files.</p>
+      </details>
+      <details>
+        <summary>How long does the setup take?</summary>
+        <p>That depends on how many apps and steps your team uses. We map out the exact scope and timeline on our call before you pay anything.</p>
+      </details>
+      <details>
+        <summary>What if I want to talk it through first?</summary>
+        <p>Book a one-on-one consultation. You talk through your business with me and leave knowing what to fix first and what to automate. <a href="{{process_consultation_url}}" rel="noopener">{{consultation_cta}}</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap band">
+    <h2>{{#if spots_open}}Only {{spots_per_month}} spots open in <span data-month>{{month}}</span>{{/if}}{{#if month_full}}<span data-month>{{month}}</span> is full{{/if}}</h2>
+    <p>Apply, then book a 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.</p>
+    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a></p>
+  </div>
+</section>

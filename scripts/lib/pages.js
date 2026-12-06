@@ -42,7 +42,7 @@ export function dualMoney(naira, rate) {
   const usd = "$" + Math.round(digits(naira) / rate).toLocaleString("en-US");
   return `<span class="money" data-ngn="${ngn}" data-usd="${usd}">${ngn}</span>`;
 }
-import { ctaItems, navMarkup, setSetupNav, socialLinks, jsonLdScripts } from "./render.js";
+import { ctaItems, navMarkup, headerCta, setSetupNav, socialLinks, jsonLdScripts } from "./render.js";
 
 export function readFreebies() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "freebies.json"), "utf8")).freebies;
@@ -275,6 +275,30 @@ function lagosMonth(offset, now = new Date()) {
   return new Date(Date.UTC(y, m - 1 + offset, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
 }
 
+/** The three real screenshots shown on /apply, reused on /services/. */
+function applyProofHtml() {
+  const rc = readReviews();
+  const labels = rc.apply_labels || {};
+  const items = Object.fromEntries(Object.entries(rc.items).map(([k, v]) => [k, k in labels ? { ...v, who: labels[k] } : v]));
+  return reviewsHtml({ ...rc, items }, rc.apply || []);
+}
+
+/** What the home and services pages need to show the application button, the spots and the consultation link. */
+function applyCtaCtx(site) {
+  const cfg = readApplyConfig();
+  const open = cfg.spots_open !== false;
+  return {
+    apply_cta_label: open ? site.apply_cta : site.apply_cta_waitlist,
+    spots_per_month: cfg.spots_per_month,
+    spots_open: open,
+    month_full: !open,
+    month: lagosMonth(0),
+    next_month: lagosMonth(1),
+    kit_path: cfg.kit_path,
+    levels: cfg.levels.map((text, i) => ({ n: i + 1, text })),
+  };
+}
+
 function applyEntries({ site, drafts }) {
   const cfg = readApplyConfig();
   if (cfg.status !== "ready" && !drafts) return [];
@@ -296,11 +320,10 @@ function applyEntries({ site, drafts }) {
     layout: "base-sales.html",
     title: `Apply for a done-for-you setup | ${site.publisher_name}`,
     description: "For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.",
-    noindex: true,
     extra: {
       header_note: "Done-for-you setup, Limited Spots available",
       proof_title: readReviews().apply_title || "",
-      proof_html: (() => { const rc = readReviews(); const labels = rc.apply_labels || {}; const items = Object.fromEntries(Object.entries(rc.items).map(([k, v]) => [k, k in labels ? { ...v, who: labels[k] } : v])); return reviewsHtml({ ...rc, items }, rc.apply || []); })(),
+      proof_html: applyProofHtml(),
       video_html,
       apply_json,
       levels_today: levels,
@@ -473,7 +496,6 @@ export function buildPages({ out, site, posts, drafts }) {
     const href = resolveHref(l.href);
     return `<a href="${esc(href)}"${/^https?:/.test(href) ? ' rel="noopener"' : ""}>${esc(l.label)}</a>`;
   };
-  const homePillars = pos.pillars.map((p) => ({ title: p.title, text: p.text, link_html: linkHtml(p.link) }));
   const homeFaqs = pos.faqs.map((f, i) => ({
     question: f.question,
     answer: f.answer,
@@ -564,10 +586,17 @@ export function buildPages({ out, site, posts, drafts }) {
     {
       path: "/",
       template: "pages/home.html",
-      title: `${site.publisher_name} | AI setups, automation and consulting`,
+      title: `${site.publisher_name} | Done-for-you AI automation for business owners with staff`,
       description: pos.meta_description,
       jsonld: jsonLdScripts(org, { "@context": "https://schema.org", "@type": "WebSite", name: site.publisher_name, url: `${site.site_url}/` }, homeFaqSchema),
-      extra: { latest, kit_jobs: kit.groups.map((g) => ({ name: g.name, new: g.new })), home_reviews_title: reviewsCfg.home_title, home_reviews_intro: reviewsCfg.home_intro, home_reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.home), entity_statement: pos.entity_statement, pillars: homePillars, faq_title: pos.faq_title, home_faqs: homeFaqs },
+      extra: { latest, ...applyCtaCtx(site), home_reviews_title: reviewsCfg.home_title, home_reviews_intro: reviewsCfg.home_intro, home_reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.home), entity_statement: pos.entity_statement, faq_title: pos.faq_title, home_faqs: homeFaqs },
+    },
+    {
+      path: "/services/",
+      template: "pages/services.html",
+      title: `Done-for-you AI automation for businesses with staff | ${site.publisher_name}`,
+      description: "For business owners who pay staff and still chase every task. I build the systems inside the apps you already use, add a dashboard, and train your staff to run them. 3 new clients a month.",
+      extra: { ...applyCtaCtx(site), proof_title: readReviews().apply_title || "", proof_html: applyProofHtml() },
     },
     {
       path: "/freebies/",
@@ -678,8 +707,9 @@ export function buildPages({ out, site, posts, drafts }) {
       pixel_json: "{}",
       purchase_value: setupPurchaseValue,
       ...(pg.extra || {}),
-      nav_desktop: navMarkup(pg.path === "/" ? "/__home__" : pg.path, posts.length > 0).desktop,
-      nav_mobile: navMarkup(pg.path === "/" ? "/__home__" : pg.path, posts.length > 0).mobile,
+      header_cta: headerCta(site, readApplyConfig()),
+      nav_desktop: navMarkup(pg.path === "/" ? "/__home__" : pg.path, posts.length > 0, headerCta(site, readApplyConfig())).desktop,
+      nav_mobile: navMarkup(pg.path === "/" ? "/__home__" : pg.path, posts.length > 0, headerCta(site, readApplyConfig())).mobile,
       page_title: pg.title,
       og_title: pg.title,
       description: pg.description,

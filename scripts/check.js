@@ -30,9 +30,14 @@ function balanced(markup, where, { xml = false } = {}) {
   if (stack.length) fail(where, `unclosed <${stack.pop()}>`);
 }
 
+// Pages that were retired and now redirect (vercel.json) still work for a visitor, so a link to one is not broken.
+const REDIRECTED = new Set(
+  (JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "vercel.json"), "utf8")).redirects || []).map((r) => r.source),
+);
+
 function exists(urlPath) {
   const clean = decodeURIComponent(urlPath.split("#")[0].split("?")[0]);
-  if (!clean || clean.startsWith("/api/")) return true;
+  if (!clean || clean.startsWith("/api/") || REDIRECTED.has(clean)) return true;
   for (const base of [dir, PUBLIC]) {
     const p = path.join(base, clean);
     if (fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, "index.html")))) return true;

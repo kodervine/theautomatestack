@@ -10,7 +10,7 @@ import {
 } from "./lib/util.js";
 import { loadAllPosts, sitePosts, tagSlug } from "./lib/posts.js";
 import { renderPage } from "./lib/template.js";
-import { renderMarkdown, ctaItems, faqHtml, articleJsonLd, faqJsonLd, jsonLdScripts, navMarkup } from "./lib/render.js";
+import { renderMarkdown, ctaItems, faqHtml, articleJsonLd, faqJsonLd, jsonLdScripts, navMarkup, headerCta } from "./lib/render.js";
 import { buildMarkdownMirror } from "./lib/markdown.js";
 import { buildPages, injectIntoHandWrittenPages, readPositioning, orgSchema } from "./lib/pages.js";
 
@@ -40,6 +40,7 @@ export function build({ out = PUBLIC, drafts = false, quiet = false } = {}) {
   const posts = sitePosts(allPosts, { includeDrafts: drafts });
   const skipped = allPosts.length - posts.length;
   const year = new Date().getFullYear();
+  const applyCfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "apply.json"), "utf8"));
   const base = {
     ...site,
     year,
@@ -48,8 +49,9 @@ export function build({ out = PUBLIC, drafts = false, quiet = false } = {}) {
     author_initial: site.author_name.charAt(0).toUpperCase(),
     cta_items: ctaItems(site),
     draft_banner: drafts,
-    nav_desktop: navMarkup("/blog/", posts.length > 0).desktop,
-    nav_mobile: navMarkup("/blog/", posts.length > 0).mobile,
+    header_cta: headerCta(site, applyCfg),
+    nav_desktop: navMarkup("/blog/", posts.length > 0, headerCta(site, applyCfg)).desktop,
+    nav_mobile: navMarkup("/blog/", posts.length > 0, headerCta(site, applyCfg)).mobile,
     has_blog: posts.length > 0,
   };
 
@@ -330,9 +332,8 @@ ${bullets(g.not_for)}
 
 ${bullets(g.how_to_engage)}
 - Consultation: ${site.process_consultation_url}
-- DM automation: ${u("/dm-automation/")}
-- Starter Kit: ${site.starter_kit_url}
-- Blueprint: ${site.blueprint_url}
+- Done-for-you application: ${u("/apply/")}
+- Starter Kit: ${u("/team-starter-kit/")}
 - Contact: ${site.contact_email}
 ` : "";
   const pageLine = (e) => `- [${e.title || e.path}](${u(e.path)})${e.description ? `: ${e.description}` : ""}`;

@@ -766,3 +766,7 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 .proof-strip .proof-item img { width: 100%; height: auto; border-radius: var(--radius-lg); }
 @media (max-width: 760px) { .proof-strip .proof-list { grid-template-columns: 1fr; max-width: 30rem; margin: 0 auto; } }
 .proof-strip .proof-item { grid-column: auto; }
+
+.hero-note { margin-top: var(--space-4, 1rem); font-size: .95rem; opacity: .85; }
+.hero-note a { text-decoration: underline; }
+.hero-stack .hero-note { text-align: center; }
