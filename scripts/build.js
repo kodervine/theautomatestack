@@ -332,7 +332,7 @@ ${bullets(g.not_for)}
 
 ${bullets(g.how_to_engage)}
 - Consultation: ${site.process_consultation_url}
-- Done-for-you application: ${u("/apply/")}
+- Done-for-you, request a spot: ${u("/apply/")}
 - Starter Kit: ${u("/team-starter-kit/")}
 - Contact: ${site.contact_email}
 ` : "";

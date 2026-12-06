@@ -8,7 +8,7 @@ For business owners who pay a team
 
 I am Chinenye, a software engineer. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them. No coding required.
 
-[Apply for a done-for-you setup](https://www.theautomatestack.com/apply/) [See what is included](https://www.theautomatestack.com/services/)
+[Request my spot](https://www.theautomatestack.com/apply/) [See what is included](https://www.theautomatestack.com/services/)
 
 Only 3 new clients/month. Not ready yet? [Start with the free Checklist](https://www.theautomatestack.com/freebies/).
 
@@ -34,7 +34,7 @@ After the setup
 -   **Your setup stays when staff leave.** Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
 -   **Your team runs it, not you.** I train your staff to use every part of it, so the work moves while you step back.
 
-[Apply for a done-for-you setup](https://www.theautomatestack.com/apply/) [How it works](https://www.theautomatestack.com/services/)
+[Request my spot](https://www.theautomatestack.com/apply/) [How it works](https://www.theautomatestack.com/services/)
 
 Proof
 
@@ -70,7 +70,7 @@ Ways to start
 
     I build the systems, add the dashboard and train your staff. I take 3 new clients/month only.
 
-    [Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
+    [Request my spot](https://www.theautomatestack.com/apply/)
 
 -   ### My team will set it up
 
@@ -86,11 +86,11 @@ Ways to start
 
 Straight answers
 
-## Quick answers before you apply
+## Quick answers before you request a spot
 
 Do I have to learn AI tools myself?
 
-No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job. [Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
+No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job. [Request my spot](https://www.theautomatestack.com/apply/)
 
 Who owns the setup if a staff member resigns?
 
@@ -128,9 +128,9 @@ From the blog
 
 ## Stop chasing your team
 
-Apply, then book a free 15-minute call. Only 3 new clients/month, so spots go in the order people book.
+Request your spot, then book a free 15-minute call. Only 3 new clients/month, so spots go in the order people book.
 
-[Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
+[Request my spot](https://www.theautomatestack.com/apply/)
 
 ---
 

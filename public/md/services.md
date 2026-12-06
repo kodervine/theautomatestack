@@ -8,7 +8,7 @@ Done-for-you setup for business owners with staff
 
 You pay a VA, a social media manager or an admin, and you still check every update yourself. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them.
 
-[Apply for a done-for-you setup](https://www.theautomatestack.com/apply/) [Book a one-on-one consultation](https://selar.com/1r07r0f120)
+[Request my spot](https://www.theautomatestack.com/apply/) [Book a one-on-one consultation](https://selar.com/1r07r0f120)
 
 I take 3 new clients a month.
 
@@ -30,7 +30,7 @@ I take 3 new clients a month.
 
 ## Where your business is today, and where we take it
 
-On the application you pick where you are now and where you want to be in 90 days. These are the five stages.
+On the form you pick where you are now and where you want to be in 90 days. These are the five stages.
 
 1.  Everything is in my head and in chats. Staff wait for me. I chase updates.
 2.  We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.
@@ -40,7 +40,7 @@ On the application you pick where you are now and where you want to be in 90 day
 
 ## How it works
 
-1.  Complete the short application. It takes two minutes.
+1.  Fill in the short form. It takes two minutes.
 2.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
 3.  If we are a fit, I walk you through the exact scope on the call and how we can work together.
 4.  I build the workflows myself and train your staff directly, so nothing breaks after handoff.
@@ -63,17 +63,17 @@ It worked. It updated the sheet and my sheet dashboard too.
 
 I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.
 
-Spots go to qualified applicants in the order they book.
+Spots go to qualified people in the order they book.
 
 ## Who should skip this
 
-Skip this if you would rather your staff set it up themselves. The [Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it.
+Not sure if this is for you? Here is who it does not suit.
 
-Skip this if you want an agency to hire or supervise your staff.
+Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
 
-Skip this if you need accounting or tax filing.
+Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and copy-paste errors. It will not change how someone feels about the work, and that is a hiring conversation.
 
-Skip this if your core staff issue is honesty or attitude. Systems remove forgotten tasks and manual errors, while character stays a hiring decision.
+Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now. The [free Checklist](https://www.theautomatestack.com/freebies/) is a good place to start in the meantime.
 
 ## Questions you may be asking
 
@@ -95,9 +95,9 @@ Book a one-on-one consultation. You talk through your business with me and leave
 
 ## Only 3 spots open in December
 
-Apply, then book a free 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
+Request your spot, then book a free 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
 
-[Apply for a done-for-you setup](https://www.theautomatestack.com/apply/)
+[Request my spot](https://www.theautomatestack.com/apply/)
 
 ---
 

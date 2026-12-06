@@ -787,3 +787,11 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 .apply-consent a { text-decoration: underline; }
 .apply-form input[readonly] { opacity: .75; }
 .apply-cta { margin-top: var(--space-6, 1.5rem); justify-content: center; }
+
+/* /apply: pull the video up so "Tap for sound" shows without scrolling. */
+.apply-hero { padding-bottom: var(--space-6, 1.5rem); }
+.apply-hero + .apply-watch { padding-top: var(--space-4, 1rem); }
+
+/* Two plain sections in a row: halve the space between them so it reads as one block. */
+.apply-join { padding-bottom: var(--space-4, 1rem); }
+.apply-join + .section { padding-top: var(--space-4, 1rem); }

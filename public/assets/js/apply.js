@@ -139,7 +139,7 @@ form.addEventListener("submit", async (e) => {
   if (busy) return;
   busy = true;
   button.disabled = true;
-  status.textContent = "Sending your application...";
+  status.textContent = "Sending your request...";
   const v = values();
   try {
     const res = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });

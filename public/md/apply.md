@@ -2,18 +2,13 @@
 
 > For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.
 
-# You hired help to buy back your time. Now you pay salaries and still chase every task.
+# You pay a team and still chase them for updates. See how much money that costs you every year.
 
-You pay a VA, a social media manager or an admin. And still:
+I connect the apps you already use, so you see what each person finished, which ads sell, and your real profit without asking on WhatsApp.
 
--   You spend your evenings checking updates, repeating instructions and fixing half-done work.
--   You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.
--   Your team posts every day and nobody can tell you which posts bring customers.
--   Payments land in the bank and nobody updates the records until month-end.
+Calculate my cost
 
-Watch this short video. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them.
-
-Start my application
+Request my spot
 
 ## Calculate what the chasing costs you every year
 
@@ -31,6 +26,13 @@ Payroll spent on work you check, chase or redo: **—** per month
 
 Total annual cost to your business: **—** per year
 
+## You pay a VA, a social media manager or an admin. And still:
+
+-   You spend your evenings checking updates, repeating instructions and fixing half-done work.
+-   You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.
+-   Your team posts every day and nobody can tell you which posts bring customers.
+-   Payments land in the bank and nobody updates the records until month-end.
+
 ## What changes after the setup
 
 -   **You stop chasing.** A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.
@@ -39,6 +41,8 @@ Total annual cost to your business: **—** per year
 -   **You know your real profit any day.** Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.
 -   **Your setup stays when staff leave.** Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
 -   **Your team runs it, not you.** I train your staff to use every part of it, so the work moves while you step back.
+
+Request my spot
 
 ## Real systems running right now
 
@@ -54,12 +58,10 @@ A WhatsApp chat. A community member writes: It worked. It updated the sheet and 
 
 It worked. It updated the sheet and my sheet dashboard too.
 
-Start my application
-
 ## How it works
 
 1.  Watch the short video above.
-2.  Complete the short application below. It takes two minutes.
+2.  Fill in the short form below. It takes two minutes.
 3.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
 4.  If we're a fit, I walk you through the exact scope on the call and how we can work together.
 
@@ -67,23 +69,23 @@ Start my application
 
 I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.
 
-Spots go to qualified applicants in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.
+Spots go to qualified people in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.
 
 Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
 
-Start my application
+Request my spot
 
 ## Who should skip this
 
-Skip this if you would rather your staff set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it.
+Not sure if this is for you? Here is who it does not suit.
 
-Skip this if you want an agency to hire or supervise your staff.
+Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
 
-Skip this if you need accounting or tax filing.
+Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and copy-paste errors. It will not change how someone feels about the work, and that is a hiring conversation.
 
-Skip this if your core staff issue is honesty or attitude. Systems remove forgotten tasks and manual errors, while character stays a hiring decision.
+Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now. The [free Checklist](https://www.theautomatestack.com/freebies/) is a good place to start in the meantime.
 
-## Your application
+## Request your spot
 
 Thank you, . Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.
 

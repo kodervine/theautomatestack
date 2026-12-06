@@ -318,7 +318,7 @@ function applyEntries({ site, drafts }) {
     path: "/apply/",
     template: "pages/apply.html",
     layout: "base-sales.html",
-    title: `Apply for a done-for-you setup | ${site.publisher_name}`,
+    title: `Request a spot for a done-for-you setup | ${site.publisher_name}`,
     description: "For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.",
     extra: {
       header_note: "Done-for-you setup, Limited Spots available",
@@ -558,9 +558,9 @@ export function buildPages({ out, site, posts, drafts }) {
     calc_top: renderPartial("cost-calc", { ...CALC_TEAM, calc_class: "", calc_note: "Use your own numbers below.", calc_close: "", calc_compare: true, price_now: kit.price_now, price_usd: kit.price_usd || "" }),
     calc_link: "Work out what this costs your business in naira or dollars",
     ...(applyLinks ? {
-      apply_hero_html: `<p class="apply-bridge">Want me to build this for your business and train your staff directly? I take ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Apply here</a>.</p>`,
-      apply_skip_html: `<p>Skip the DIY kit if you want me to set everything up and train your team for you. I take ${applyCfg.spots_per_month} done-for-you clients a month. <a href="/apply/">Apply here</a>.</p>`,
-      apply_built_html: `<p>For businesses with staff, I also build these systems myself and train the team, ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Apply here</a>.</p>`,
+      apply_hero_html: `<p class="apply-bridge">Want me to build this for your business and train your staff directly? I take ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Request a spot here</a>.</p>`,
+      apply_skip_html: `<p>Skip the DIY kit if you want me to set everything up and train your team for you. I take ${applyCfg.spots_per_month} done-for-you clients a month. <a href="/apply/">Request a spot here</a>.</p>`,
+      apply_built_html: `<p>For businesses with staff, I also build these systems myself and train the team, ${applyCfg.spots_per_month} clients a month. <a href="/apply/">Request a spot here</a>.</p>`,
     } : {}),
   });
   // The solo pages get the calculator too, without the payroll questions.
