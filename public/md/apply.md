@@ -66,7 +66,7 @@ It worked. It updated the sheet and my sheet dashboard too.
 
 1.  Watch the short video above.
 2.  Fill in the short form below. It takes two minutes.
-3.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
+3.  Book a free 15-minute call. We review where your operations stand today and work out what to fix first.
 4.  If we're a fit, I walk you through the exact scope on the call and how we can work together.
 
 ## Only 3 spots open in December

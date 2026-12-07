@@ -9,7 +9,7 @@ import { moneyHtml, kitRate, dualMoney, valueLineHtml } from "../scripts/lib/pag
 
 const good = {
   name: "Ada", email: "Ada@Example.com", whatsapp: "+234 801 234 5678", staff: "2", tasks: ["money", "reports"],
-  today: "1", goal: "4", revenue: "1to3m", budget: "ready", watched_seconds: 312.7,
+  today: "1", revenue: "1to3m", budget: "ready", watched_seconds: 312.7,
 };
 
 test("a complete application passes and is tidied", () => {

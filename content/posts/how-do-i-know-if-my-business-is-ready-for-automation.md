@@ -79,4 +79,4 @@ Automation copies a process. If the process is unclear, you copy the confusion f
 4. **Automate the steps that never change.**
 5. **Check again in a month** and see if you have moved up.
 
-On the request page, you also pick where you are today and where you want to be in 90 days, so we can talk about the real gap. You can read how the [done-for-you setup](/services/) works, or see the [Starter Kit](/team-starter-kit/) if your team will do it themselves.
+On the request page, you also pick where you are today, so we can start the call from the real picture. You can read how the [done-for-you setup](/services/) works, or see the [Starter Kit](/team-starter-kit/) if your team will do it themselves.

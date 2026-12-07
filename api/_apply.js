@@ -64,7 +64,6 @@ export function validateApplication(body = {}) {
   const tasks = (Array.isArray(body.tasks) ? body.tasks : [body.tasks]).filter((t) => Object.hasOwn(TASKS, t));
   const tasksOther = clean(body.tasks_other, 200);
   const today = Number(body.today);
-  const goal = Number(body.goal);
   const revenue = String(body.revenue || "");
   const budget = String(body.budget || "");
   const watched = Math.max(0, Math.round(Number(body.watched_seconds) || 0));
@@ -80,12 +79,11 @@ export function validateApplication(body = {}) {
   if (!Object.hasOwn(STAFF, staff)) errors.staff = "Please pick how many staff you have.";
   if (!tasks.length) errors.tasks = "Please pick at least one task.";
   if (![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";
-  if (![1, 2, 3, 4, 5].includes(goal)) errors.goal = "Please pick where you want it to be.";
   if (!Object.hasOwn(REVENUES, revenue)) errors.revenue = "Please pick your monthly revenue.";
   if (!Object.hasOwn(BUDGETS, budget)) errors.budget = "Please pick one answer.";
 
   const ok = Object.keys(errors).length === 0;
-  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, goal, revenue, budget, watched, cost } : null };
+  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, revenue, budget, watched, cost } : null };
 }
 
 /** Step 1 of the form: just name, email and WhatsApp. Returns { ok, errors, value }. */
@@ -123,7 +121,6 @@ export function applicationNotes(v, { tag }) {
     `Staff or VAs: ${STAFF[v.staff]}`,
     `Slowing them down: ${v.tasks.map((t) => (t === "other" && v.tasksOther ? `Something else (${v.tasksOther})` : TASKS[t])).join(", ")}`,
     `Today: ${level(v.today)}`,
-    `In 3 months: ${level(v.goal)}`,
     `Monthly revenue: ${REVENUES[v.revenue]}`,
     `Setup minimum (${minSetupLabel()}): ${BUDGETS[v.budget]}`,
     v.cost && v.cost.yearly ? `Their calculator: ${money(v.cost.monthly, v.cost.currency)} a month, ${money(v.cost.yearly, v.cost.currency)} a year` : "Calculator: not used",

@@ -115,7 +115,7 @@ function values() {
   const fd = new FormData(form);
   return {
     name: fd.get("name"), email: fd.get("email"), whatsapp: fd.get("whatsapp"), staff: fd.get("staff"), tasks: fd.getAll("tasks"), tasks_other: fd.get("tasks_other"),
-    today: fd.get("today"), goal: fd.get("goal"), revenue: fd.get("revenue"), budget: fd.get("budget"),
+    today: fd.get("today"), revenue: fd.get("revenue"), budget: fd.get("budget"),
     website: fd.get("website"),
     watched_seconds: Math.floor(state.maxWatched), cost: readCost(),
   };

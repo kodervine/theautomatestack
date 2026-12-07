@@ -55,7 +55,7 @@
     <ol class="steps">
       <li>Watch the short video above.</li>
       <li>Fill in the short form below. It takes two minutes.</li>
-      <li>Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.</li>
+      <li>Book a free 15-minute call. We review where your operations stand today and work out what to fix first.</li>
       <li>If we're a fit, I walk you through the exact scope on the call and how we can work together.</li>
     </ol>
   </div>
@@ -144,20 +144,14 @@
 {{/each}}        <span class="field-error" data-error="today" hidden></span>
       </fieldset>
 
-      <fieldset class="levels">
-        <legend>3. Where do you want your business to be in the next 3 months? Pick 1 to 5.</legend>
-{{#each levels_goal}}        <label class="level"><input type="radio" name="goal" value="{{n}}" required> <span><strong>{{n}}.</strong> {{text}}</span></label>
-{{/each}}        <span class="field-error" data-error="goal" hidden></span>
-      </fieldset>
-
       <fieldset>
-        <legend>4. How much revenue does your business make a month?</legend>
+        <legend>3. How much revenue does your business make a month?</legend>
 {{#each revenue_options}}        <label class="pill"><input type="radio" name="revenue" value="{{id}}" required> {{{html}}}</label>
 {{/each}}        <span class="field-error" data-error="revenue" hidden></span>
       </fieldset>
 
       <fieldset>
-        <legend>5. Setup starts from {{{min_setup_html}}}. Is this something you are willing to start now?</legend>
+        <legend>4. Setup starts from {{{min_setup_html}}}. Is this something you are willing to start now?</legend>
         <p class="field-note">Every setup is custom built for your business, so the exact scope and price are agreed on the call.</p>
         <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I can start now</label>
         <label class="pill"><input type="radio" name="budget" value="no"> I am interested, but I do not have the budget yet</label>

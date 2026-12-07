@@ -330,7 +330,6 @@ function applyEntries({ site, drafts }) {
       revenue_options: revenueOptions(cfg),
       min_setup_html: minSetupHtml(cfg),
       levels_today: levels,
-      levels_goal: levels,
       month: lagosMonth(0),
       next_month: lagosMonth(1),
       spots_per_month: cfg.spots_per_month,

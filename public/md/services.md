@@ -28,9 +28,9 @@ I take 3 new clients a month.
 -   **Setups that stay.** Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
 -   **A team that runs it.** I train your staff to use every part of it, so the work moves while you step back.
 
-## Where your business is today, and where we take it
+## Where your business is today
 
-On the form you pick where you are now and where you want to be in 90 days. These are the five stages.
+On the form you pick where your business is today. These are the five stages.
 
 1.  Everything is in my head and in chats. Staff wait for me. I chase updates.
 2.  We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.
@@ -41,7 +41,7 @@ On the form you pick where you are now and where you want to be in 90 days. Thes
 ## How it works
 
 1.  Fill in the short form. It takes two minutes.
-2.  Book a free 15-minute call. We review where your operations stand today and where you want them in 90 days.
+2.  Book a free 15-minute call. We review where your operations stand today and work out what to fix first.
 3.  If we are a fit, I walk you through the exact scope on the call and how we can work together.
 4.  I build the workflows myself and train your staff directly, so nothing breaks after handoff.
 
