@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#FBF9F4"/>
+<rect x="0" y="0" width="14" height="630" fill="#C8996C"/>
+<text x="70" y="70" font-family="Arial, Lato, sans-serif" font-size="20" letter-spacing="4" fill="#C8996C" font-weight="700">THE AUTOMATE STACK</text>
+<text x="70" y="150" font-family="Georgia, 'Libre Baskerville', serif" font-size="58" font-weight="700" fill="#1A1110">Spend next to sales.</text>
+<text x="70" y="218" font-family="Georgia, 'Libre Baskerville', serif" font-size="58" font-weight="700" fill="#1A1110">Once a week.</text>
+<rect x="70" y="350" width="230" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="94" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">1</text>
+<text x="94" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">Tag every</text>
+<text x="94" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">ad</text>
+<path d="M306 435 H348 M338 425 L350 435 L338 445" stroke="#C8996C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="358" y="350" width="230" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="382" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">2</text>
+<text x="382" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">Record where</text>
+<text x="382" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">buyers came from</text>
+<path d="M594 435 H636 M626 425 L638 435 L626 445" stroke="#C8996C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="646" y="350" width="230" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="670" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">3</text>
+<text x="670" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">One weekly page,</text>
+<text x="670" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">built for you</text>
+<path d="M882 435 H924 M914 425 L926 435 L914 445" stroke="#C8996C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="934" y="350" width="196" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="958" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">4</text>
+<text x="958" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">Keep the</text>
+<text x="958" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">ones that sell</text>
+<text x="70" y="590" font-family="Arial, Lato, sans-serif" font-size="20" fill="#746C61">theautomatestack.com</text>
+</svg>

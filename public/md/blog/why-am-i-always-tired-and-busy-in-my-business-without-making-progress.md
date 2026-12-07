@@ -85,6 +85,10 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
+-   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+
+    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+
 -   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
 
     Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
@@ -92,10 +96,6 @@ I teach non-technical professionals and founders to scale their business operati
 -   ### [What daily small business tasks can actually be automated in 2026?](https://www.theautomatestack.com/blog/what-daily-small-business-tasks-can-be-automated-in-2026/)
 
     More than most people think. Receipt and expense tracking, first replies to DMs, invoice reminders, client onboarding, file organizing, weekly income summaries and content drafting can all run in the background. The test is simple: if the steps are the same every time, a setup can usually do it. Start with one.
-
--   ### [What should happen the second a client pays you, so you do not look disorganized?](https://www.theautomatestack.com/blog/what-should-happen-the-second-a-client-pays-you/)
-
-    Payment should trigger a chain: a welcome message, the intake form, a client folder, a row in your client sheet and a link to book the first session. Build that chain once and every new client gets the same smooth start within a minute, whether you are working, asleep or offline.
 
 ---
 

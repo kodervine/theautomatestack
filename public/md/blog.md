@@ -6,6 +6,16 @@ Blog
 
 Straight answers on using AI and automation to save time in your business, from The Automate Stack.
 
+-   [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+
+    automation
+
+    ## [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+
+    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+
+    7 December 2026 · 3 min read
+
 -   [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
 
     automation
@@ -95,16 +105,6 @@ Straight answers on using AI and automation to save time in your business, from 
     Take yourself out of the awkward part. Write the reminders once in a calm tone, then let a timed sequence send them: a gentle nudge, a clear reminder, and a firm final notice. The same words go to everyone, so it never feels personal, and you stop chasing money while you are annoyed.
 
     22 November 2026 · 2 min read
-
--   [Why do people ask for my price in the DMs and never reply again?](https://www.theautomatestack.com/blog/why-do-people-ask-for-my-price-in-the-dms-and-never-reply-again/)
-
-    instagram dms
-
-    ## [Why do people ask for my price in the DMs and never reply again?](https://www.theautomatestack.com/blog/why-do-people-ask-for-my-price-in-the-dms-and-never-reply-again/)
-
-    Because by the time you answered, they had already moved on. A price question is a buying signal with a short shelf life. If the reply comes hours later, the buyer has asked someone else. An automatic first reply that gives the price or a link and asks one question keeps the conversation alive while you are busy.
-
-    21 November 2026 · 2 min read
 
 ---
 

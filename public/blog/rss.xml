@@ -5,8 +5,52 @@
     <link>https://www.theautomatestack.com/blog/</link>
     <description>Straight answers on using AI and automation to save time in your business, from The Automate Stack.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.theautomatestack.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How do I know what my VA or staff actually did today without asking on WhatsApp?</title>
+      <link>https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/</link>
+      <guid isPermaLink="true">https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+      <dc:creator>Chinenye</dc:creator>
+      <category>automation</category>
+      <category>getting started</category>
+      <description>Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.</description>
+      <content:encoded><![CDATA[<p>It is 4 PM and you type the message you promised yourself you would stop typing.</p>
+<p>&quot;Did you post today?&quot;</p>
+<p>Then you wait. The reply comes late, or it comes as &quot;almost done&quot;, which tells you nothing. So you open the sheet yourself, check what changed, and fix what is wrong. By night you have done a second job on top of the one you are already paying someone for.</p>
+<p>Here is the part nobody says out loud. Your staff are not hiding anything. There is just no place where the answer lives. The update is in their head, or it is buried in a chat that also has forty other messages.</p>
+<p><img loading="lazy" decoding="async" src="https://www.theautomatestack.com/blog/images/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/three-questions.png" alt="A daily recap with three questions. One, what did you finish. Two, what stalled and why. Three, what do you need from me. The answers land in one place, and one recap reaches you each evening."></p>
+<h2>Why asking on WhatsApp makes it worse</h2>
+<p>Every question you send creates a small task for them. They stop what they are doing, find the answer, type it, and go back. Do that five times a day across three people and nobody gets a clear hour of work.</p>
+<p>And the answers are scattered. One is in a voice note, one is a thumbs up, one is &quot;I will send it tonight&quot;. You still cannot tell, at a glance, what is done and what is not.</p>
+<h2>Give the answer one home</h2>
+<p>Pick one place where updates live. A shared sheet, a Notion page or a simple form will do. It does not matter which, as long as it is the same place every day and it belongs to you, not to a personal account.</p>
+<h2>Ask three questions, not twelve</h2>
+<p>At the end of the day, each person answers:</p>
+<ol>
+<li>What did you finish?</li>
+<li>What stalled, and why?</li>
+<li>What do you need from me?</li>
+</ol>
+<p>That is all. It is short enough that nobody skips it, and specific enough that you can see a stalled task before it turns into a late one.</p>
+<h2>Let the recap come to you</h2>
+<p>This is where most owners stop, because it still means you reading five separate answers.</p>
+<p>Say you have a VA, a social media manager and an admin. Instead of opening three places, one recap lands in your inbox or on WhatsApp at the same time every evening, with every answer in one list. Finished on top, stalled in the middle, needs-you at the bottom.</p>
+<p>Setting that up is plain automation. The answers go into a sheet, and a small workflow reads the sheet and sends you the summary. You read one page and reply only to what is stalled.</p>
+<h2>What changes</h2>
+<p>You stop asking. Your team learns that the recap is read, so they fill it in properly. A stalled task shows up the same evening, not at month-end. And when someone is off sick, their answers are already written down, so nobody starts from zero.</p>
+<h2>The steps</h2>
+<ol>
+<li><strong>Pick one place for updates</strong> that you own.</li>
+<li><strong>Ask three questions</strong> at the end of each day.</li>
+<li><strong>Have one recap sent to you</strong> at the same time every day.</li>
+<li><strong>Read it, and reply only to what is stalled.</strong></li>
+<li><strong>After two weeks,</strong> remove any question nobody uses.</li>
+</ol>
+<p>This daily recap is part of what I build for <a href="https://www.theautomatestack.com/services/">done-for-you clients</a>, and I train your staff to run it so it keeps working without you. If your team would rather set it up themselves, the <a href="https://www.theautomatestack.com/team-starter-kit/">Starter Kit</a> walks them through it. Either way, you should know what happened today without having to ask.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>How can I take a break from my business without losing customers?</title>
       <link>https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/</link>
