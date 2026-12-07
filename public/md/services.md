@@ -67,13 +67,13 @@ Spots go to qualified people in the order they book.
 
 ## Who should skip this
 
-Not sure if this is for you? Here is who it does not suit.
+Not sure if this is for you? Here is who is not a good fit.
 
 Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
 
-Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and copy-paste errors. It will not change how someone feels about the work, and that is a hiring conversation.
+Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.
 
-Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now. The [free Checklist](https://www.theautomatestack.com/freebies/) is a good place to start in the meantime.
+Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.
 
 ## Questions you may be asking
 
@@ -95,7 +95,7 @@ Book a one-on-one consultation. You talk through your business with me and leave
 
 ## Only 3 spots open in December
 
-Request your spot, then book a free 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
+Request your spot, then book a free 15-minute call. Every month you wait is another 30 days of paying full salaries while chasing for updates at 10 PM.
 
 [Request my spot](https://www.theautomatestack.com/apply/)
 

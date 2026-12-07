@@ -88,7 +88,9 @@ Use your own numbers below.
 
 Show in  |
 
-How many hours a week do you spend on captions, video edits, DMs and typing in bank alerts?  What is one hour of your time worth? (Unsure? Divide your monthly income by 160.) ₦
+How many hours a week do you spend on captions, video edits, DMs and typing in bank alerts?  How much is one hour of your time worth? ₦ Not sure? Click the plus sign here to find out what your hour is worth What do you earn in a month? ₦
+
+Your hour is worth about **—**. It's populated above for you.
 
 Your hours on these jobs: **—** per month
 

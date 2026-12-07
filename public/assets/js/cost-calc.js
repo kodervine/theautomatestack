@@ -1,7 +1,7 @@
 // The "what the chasing costs you" calculator and the naira/dollar switch. No libraries.
 // The visitor's own numbers only: nothing is assumed and nothing is sent anywhere from here.
 // Currency: a saved choice wins, then ?currency=usd|ngn, then the visitor's country (Nigeria = naira, elsewhere = dollars).
-import { costOf } from "./cost-math.js";
+import { costOf, hourlyRate } from "./cost-math.js";
 
 const KEY = "tas_currency";
 const store = {
@@ -24,6 +24,13 @@ export function initCalc(root) {
     out("chasing").textContent = any ? fmt(c.chasing, currency) : "\u2014";
     out("payroll").textContent = any ? fmt(c.payroll, currency) : "\u2014";
     out("yearly").textContent = any ? fmt(c.yearly, currency) : "\u2014";
+    // "Every month you wait... losing X": shown anywhere on the page once they have calculated, with their own monthly figure.
+    const lossPerMonth = any ? c.chasing + c.payroll : 0;
+    document.querySelectorAll("[data-wait-loss]").forEach((el) => {
+      el.hidden = !lossPerMonth;
+      const amount = el.querySelector("[data-wait-amount]");
+      if (amount) amount.textContent = fmt(lossPerMonth, currency);
+    });
     root.dataset.monthly = String(Math.round(c.chasing + c.payroll));
     root.dataset.yearly = String(Math.round(c.yearly));
     root.dataset.currency = currency;
@@ -39,6 +46,21 @@ export function initCalc(root) {
     }
   }
 
+  // The "Not sure?" accordion: what they earn in a month becomes the hourly rate, filled into the box above.
+  const income = root.querySelector('[name="calc_income"]');
+  const rateInput = root.querySelector('[name="calc_rate"]');
+  function showRate() {
+    const out = root.querySelector('[data-out="rate"]');
+    if (!income || !out) return;
+    const rate = hourlyRate(income.value);
+    out.textContent = rate ? fmt(rate, currency) : "—";
+  }
+  income?.addEventListener("input", () => {
+    const rate = hourlyRate(income.value);
+    if (rate && rateInput) rateInput.value = String(rate);
+    showRate();
+  });
+
   function setCurrency(cur, save) {
     currency = cur === "USD" ? "USD" : "NGN";
     if (save) store.set(currency);
@@ -46,6 +68,7 @@ export function initCalc(root) {
     // Example figures in the page copy have a naira and a dollar version (not a conversion).
     document.querySelectorAll(".money[data-ngn]").forEach((el) => { el.textContent = currency === "USD" ? el.dataset.usd : el.dataset.ngn; });
     root.querySelectorAll("[data-currency]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.currency === currency)));
+    showRate();
     render();
   }
 

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload } from "../api/_apply.js";
 import { sendResendEvent } from "../api/_resend.js";
-import { costOf, WEEKS_PER_MONTH } from "../public/assets/js/cost-math.js";
+import { costOf, WEEKS_PER_MONTH, hourlyRate } from "../public/assets/js/cost-math.js";
 import geo from "../api/geo.js";
 import { moneyHtml, kitRate, dualMoney, valueLineHtml } from "../scripts/lib/pages.js";
 
@@ -169,4 +169,12 @@ test("step 1: the reminder email payload has config links and strings only", () 
   assert.match(p.applyUrl, /^https:\/\/.+\/apply\/#application$/);
   assert.match(p.kitUrl, /\/team-starter-kit\/$/);
   assert.ok(Object.values(p).every((x) => typeof x === "string"));
+});
+
+test("calculator: the hour rate is monthly income over 160, and bad input is zero", () => {
+  assert.equal(hourlyRate(800000), 5000);
+  assert.equal(hourlyRate("320000"), 2000);
+  assert.equal(hourlyRate(0), 0);
+  assert.equal(hourlyRate(-5), 0);
+  assert.equal(hourlyRate("abc"), 0);
 });

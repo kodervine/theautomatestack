@@ -166,9 +166,16 @@ document.addEventListener('click', function (e) {
         <label>How many hours a week do you spend checking, chasing, or redoing your staff&#39;s work?
           <input type="number" inputmode="decimal" min="0" max="100" step="0.5" name="calc_hours">
         </label>
-        <label>What is one hour of your time worth? <span class="hint">(Unsure? Divide your monthly income by 160.)</span>
+        <label>How much is one hour of your time worth?
           <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_rate"></span>
         </label>
+        <details class="rate-help">
+          <summary>Not sure? Click the plus sign here to find out what your hour is worth</summary>
+          <label>What do you earn in a month?
+            <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_income"></span>
+          </label>
+          <p class="rate-result" aria-live="polite">Your hour is worth about <strong data-out="rate">&mdash;</strong>. It's populated above for you.</p>
+        </details>
         <label>What is your total monthly payroll for your team?
           <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll"></span>
         </label>
@@ -244,7 +251,7 @@ document.addEventListener('click', function (e) {
     <h2>Only 3 spots open in <span data-month>December</span></h2>
     <p>I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.</p>
     <p>Spots go to qualified people in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.</p>
-    <p>Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.</p>
+    <p>Every month you wait is another 30 days of paying full salaries<span data-wait-loss hidden> and losing <strong data-wait-amount></strong>/month</span> while chasing for updates at 10 PM.</p>
     <p class="actions"><a class="btn btn--big" href="#application">Request my spot</a></p>
   </div>
 </section>
@@ -252,10 +259,10 @@ document.addEventListener('click', function (e) {
 <section class="section">
   <div class="wrap read-wide prose reveal">
     <h2>Who should skip this</h2>
-    <p>Not sure if this is for you? Here is who it does not suit.</p>
+    <p>Not sure if this is for you? Here is who is not a good fit.</p>
     <p>Skip this if you want your staff to set it up themselves. The <a href="/team-starter-kit/">Team Starter Kit</a> walks them through it step by step.</p>
-    <p>Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and copy-paste errors. It will not change how someone feels about the work, and that is a hiring conversation.</p>
-    <p>Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now. The <a href="/freebies/">free Checklist</a> is a good place to start in the meantime.</p>
+    <p>Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.</p>
+    <p>Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.</p>
   </div>
 </section>
 
@@ -280,7 +287,7 @@ document.addEventListener('click', function (e) {
         </label>
       </div>
 
-      <p class="apply-consent">By continuing, you agree that I can email you about your request and send you useful emails after. You can opt out anytime.</p>
+      <p class="apply-consent">By continuing, you agree that I can email you about your request and send you updates. You can opt out anytime.</p>
       <button class="btn btn--big" type="button" id="apply-continue">Continue</button>
       </div>
 

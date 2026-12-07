@@ -795,3 +795,13 @@ label.level:has(input:checked), label.pill:has(input:checked) { border-color: va
 /* Two plain sections in a row: halve the space between them so it reads as one block. */
 .apply-join { padding-bottom: var(--space-4, 1rem); }
 .apply-join + .section { padding-top: var(--space-4, 1rem); }
+
+/* Calculator: "Not sure? Work out what your hour is worth" */
+.rate-help { border: 1px dashed rgba(116,108,97,.5); border-radius: var(--radius); padding: var(--space-3) var(--space-4); background: rgba(200,153,108,.06); }
+.rate-help summary { cursor: pointer; font-weight: 700; font-size: .95rem; list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+.rate-help summary::-webkit-details-marker { display: none; }
+.rate-help summary::after { content: "+"; color: var(--bronze); font-size: 1.3rem; line-height: 1; }
+.rate-help[open] summary::after { content: "\2212"; }
+.rate-help[open] summary { margin-bottom: var(--space-3); }
+.rate-help .rate-result { margin: var(--space-3) 0 0; color: var(--stone); font-size: .95rem; }
+.rate-help .rate-result strong { color: var(--onyx); }

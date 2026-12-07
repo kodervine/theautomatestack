@@ -16,7 +16,11 @@ Use your own numbers below.
 
 Show in  |
 
-How many hours a week do you spend checking, chasing, or redoing your staff's work?  What is one hour of your time worth? (Unsure? Divide your monthly income by 160.) ₦ What is your total monthly payroll for your team? ₦
+How many hours a week do you spend checking, chasing, or redoing your staff's work?  How much is one hour of your time worth? ₦ Not sure? Click the plus sign here to find out what your hour is worth What do you earn in a month? ₦
+
+Your hour is worth about **—**. It's populated above for you.
+
+What is your total monthly payroll for your team? ₦
 
 How much of their work do you still have to check, chase or redo?  A little (10%)  A quarter (25%)  Half (50%)  Most of it (75%)
 
@@ -71,19 +75,19 @@ I am a software engineer, and I have built workflows like this for six and seven
 
 Spots go to qualified people in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.
 
-Every month you wait is another 30 days of paying full salaries while chasing basic updates at 10 PM.
+Every month you wait is another 30 days of paying full salaries and losing /month while chasing for updates at 10 PM.
 
 Request my spot
 
 ## Who should skip this
 
-Not sure if this is for you? Here is who it does not suit.
+Not sure if this is for you? Here is who is not a good fit.
 
 Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
 
-Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and copy-paste errors. It will not change how someone feels about the work, and that is a hiring conversation.
+Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.
 
-Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now. The [free Checklist](https://www.theautomatestack.com/freebies/) is a good place to start in the meantime.
+Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.
 
 ## Request your spot
 
