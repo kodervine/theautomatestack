@@ -7,7 +7,7 @@ import kit from "../config/starter-kit.json" with { type: "json" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const STAFF = { none: "None, works alone", "1": "1", "2": "2", "3-4": "3 to 4", "5+": "5 or more" };
 export const TASKS = { money: "Tracking money and bank alerts", reports: "Getting updates and reports from staff", instructions: "Repeating the same instructions", replies: "Client replies and follow-ups", invoices: "Chasing unpaid invoices", content: "Content and posting", video: "Video editing", ads: "Running ads and tracking the results", other: "Something else" };
-export const BUDGETS = { ready: "Willing to start now at the minimum", no: "Not right now, wants the Starter Kit" };
+export const BUDGETS = { ready: "Can start now at the minimum", no: "Interested, but no budget yet, sent to the Starter Kit" };
 
 // Dollar figures use the site's own rate: the Starter Kit's two prices (for example ₦50,000 and $50 give ₦1,000 per dollar).
 const digits = (x) => Number(String(x ?? "").replace(/[^0-9.]/g, "")) || 0;
