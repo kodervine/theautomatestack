@@ -43,6 +43,7 @@ export function dualMoney(naira, rate) {
   return `<span class="money" data-ngn="${ngn}" data-usd="${usd}">${ngn}</span>`;
 }
 import { ctaItems, navMarkup, headerCta, setSetupNav, socialLinks, jsonLdScripts } from "./render.js";
+import { revenueOptions, minSetupHtml } from "../../api/_apply.js";
 
 export function readFreebies() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "freebies.json"), "utf8")).freebies;
@@ -326,6 +327,8 @@ function applyEntries({ site, drafts }) {
       proof_html: applyProofHtml(),
       video_html,
       apply_json,
+      revenue_options: revenueOptions(cfg),
+      min_setup_html: minSetupHtml(cfg),
       levels_today: levels,
       levels_goal: levels,
       month: lagosMonth(0),

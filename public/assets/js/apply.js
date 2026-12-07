@@ -66,8 +66,6 @@ if (fileVideo) initFileVideo(fileVideo);
 // ---------------------------------------------------------------- the form
 const status = document.getElementById("apply-status");
 const button = form.querySelector('button[type="submit"]');
-const otherBox = form.querySelector(".tools-other");
-form.querySelector('input[name="tools"][value="Other"]').addEventListener("change", (e) => { otherBox.hidden = !e.target.checked; });
 const tasksOtherBox = form.querySelector(".tasks-other");
 form.querySelector('input[name="tasks"][value="other"]').addEventListener("change", (e) => { tasksOtherBox.hidden = !e.target.checked; });
 
@@ -87,7 +85,7 @@ function showErrors(errors) {
 
 // An error clears as soon as that answer is changed.
 function clearError(e) {
-  const name = e.target.name === "tasks_other" ? "tasks" : e.target.name === "tools_other" ? "tools" : e.target.name;
+  const name = e.target.name === "tasks_other" ? "tasks" : e.target.name;
   const el = name && form.querySelector(`[data-error="${name}"]`);
   if (el && !el.hidden) { el.hidden = true; el.textContent = ""; }
   if (!form.querySelector("[data-error]:not([hidden])") && !busy) status.textContent = "";
@@ -117,8 +115,8 @@ function values() {
   const fd = new FormData(form);
   return {
     name: fd.get("name"), email: fd.get("email"), whatsapp: fd.get("whatsapp"), staff: fd.get("staff"), tasks: fd.getAll("tasks"), tasks_other: fd.get("tasks_other"),
-    today: fd.get("today"), goal: fd.get("goal"), timeline: fd.get("timeline"), budget: fd.get("budget"),
-    tools: fd.getAll("tools"), tools_other: fd.get("tools_other"), website: fd.get("website"),
+    today: fd.get("today"), goal: fd.get("goal"), revenue: fd.get("revenue"), budget: fd.get("budget"),
+    website: fd.get("website"),
     watched_seconds: Math.floor(state.maxWatched), cost: readCost(),
   };
 }
@@ -154,7 +152,7 @@ form.addEventListener("submit", async (e) => {
     status.textContent = "";
     pixel("ApplicationSent", true);
     tiktok("CompleteRegistration");
-    track("apply_submitted", { route: data.route, budget: v.budget, timeline: v.timeline, staff: v.staff });
+    track("apply_submitted", { route: data.route, budget: v.budget, revenue: v.revenue, staff: v.staff });
     log("routed", data.route);
     if (data.route === "kit") return void setTimeout(() => location.assign(data.next || cfg.kitPath), 250);
     if (data.route === "waitlist") return done("apply-waitlist", String(v.name || "").trim());

@@ -1,7 +1,7 @@
 // /apply: validation, routing and the cost calculator maths.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload } from "../api/_apply.js";
+import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload, revenueOptions, minSetupLabel, minSetupHtml, REVENUES } from "../api/_apply.js";
 import { sendResendEvent } from "../api/_resend.js";
 import { costOf, WEEKS_PER_MONTH, hourlyRate } from "../public/assets/js/cost-math.js";
 import geo from "../api/geo.js";
@@ -9,7 +9,7 @@ import { moneyHtml, kitRate, dualMoney, valueLineHtml } from "../scripts/lib/pag
 
 const good = {
   name: "Ada", email: "Ada@Example.com", whatsapp: "+234 801 234 5678", staff: "2", tasks: ["money", "reports"],
-  today: "1", goal: "4", timeline: "now", budget: "ready", tools: ["Gmail", "WhatsApp"], watched_seconds: 312.7,
+  today: "1", goal: "4", revenue: "1to3m", budget: "ready", watched_seconds: 312.7,
 };
 
 test("a complete application passes and is tidied", () => {
@@ -18,33 +18,27 @@ test("a complete application passes and is tidied", () => {
   assert.equal(value.email, "ada@example.com");
   assert.equal(value.today, 1);
   assert.equal(value.watched, 313);
-  assert.deepEqual(value.tools, ["Gmail", "WhatsApp"]);
+  assert.equal(value.revenue, "1to3m");
 });
 
 test("missing answers come back as field errors", () => {
-  const { ok, errors } = validateApplication({ ...good, email: "nope", today: "9", tools: [], budget: "" });
+  const { ok, errors } = validateApplication({ ...good, email: "nope", today: "9", revenue: "", budget: "" });
   assert.equal(ok, false);
-  assert.deepEqual(Object.keys(errors).sort(), ["budget", "email", "today", "tools"]);
+  assert.deepEqual(Object.keys(errors).sort(), ["budget", "email", "revenue", "today"]);
 });
 
-test("ads, payments and analytics tools are accepted", () => {
-  const { value } = validateApplication({ ...good, tools: ["Meta Ads", "Stripe", "Metricool or Buffer"] });
-  assert.deepEqual(value.tools, ["Meta Ads", "Stripe", "Metricool or Buffer"]);
+test("an unknown revenue answer is refused, a known one is kept", () => {
+  assert.ok(validateApplication({ ...good, revenue: "a lot" }).errors.revenue);
+  assert.equal(validateApplication({ ...good, revenue: "10m" }).value.revenue, "10m");
 });
 
-test("unknown tools are dropped", () => {
-  const { value } = validateApplication({ ...good, tools: ["Gmail", "<script>"] });
-  assert.deepEqual(value.tools, ["Gmail"]);
-});
-
-test("routing: researching or not ready goes to the kit", () => {
-  assert.equal(routeApplication({ timeline: "research", budget: "ready" }, { spotsOpen: true }).route, "kit");
-  assert.equal(routeApplication({ timeline: "now", budget: "no" }, { spotsOpen: true }).route, "kit");
-  assert.equal(routeApplication({ timeline: "research", budget: "no" }, { spotsOpen: false }).route, "kit");
+test("routing: not willing to start at the minimum goes to the kit, even when the month is full", () => {
+  assert.equal(routeApplication({ budget: "no" }, { spotsOpen: true }).route, "kit");
+  assert.equal(routeApplication({ budget: "no" }, { spotsOpen: false }).route, "kit");
 });
 
 test("routing: someone who works alone can still book the call", () => {
-  assert.equal(routeApplication({ timeline: "now", budget: "ready", staff: "none" }, { spotsOpen: true }).route, "call");
+  assert.equal(routeApplication({ budget: "ready", staff: "none" }, { spotsOpen: true }).route, "call");
 });
 
 test("unknown tasks are dropped and at least one is needed", () => {
@@ -52,14 +46,13 @@ test("unknown tasks are dropped and at least one is needed", () => {
   assert.ok(validateApplication({ ...good, tasks: [] }).errors.tasks);
 });
 
-test("routing: budget and a spot gets the call, tagged Ready or Later", () => {
-  assert.deepEqual(routeApplication({ timeline: "now", budget: "ready" }, { spotsOpen: true }), { route: "call", tag: "Ready" });
-  assert.deepEqual(routeApplication({ timeline: "now", budget: "later" }, { spotsOpen: true }), { route: "call", tag: "Later" });
-  assert.deepEqual(routeApplication({ timeline: "soon", budget: "ready" }, { spotsOpen: true }), { route: "call", tag: "Later" });
+test("routing: willing to start and a spot gets the call, tagged Ready, whatever the revenue", () => {
+  assert.deepEqual(routeApplication({ budget: "ready", revenue: "lt1m" }, { spotsOpen: true }), { route: "call", tag: "Ready" });
+  assert.deepEqual(routeApplication({ budget: "ready", revenue: "10m" }, { spotsOpen: true }), { route: "call", tag: "Ready" });
 });
 
 test("routing: a full month goes to the waitlist", () => {
-  assert.equal(routeApplication({ timeline: "now", budget: "ready" }, { spotsOpen: false }).route, "waitlist");
+  assert.equal(routeApplication({ budget: "ready" }, { spotsOpen: false }).route, "waitlist");
 });
 
 test("the Notion note carries the answers and no price", () => {
@@ -150,10 +143,6 @@ test("email event: without RESEND_API_KEY nothing is sent", async () => {
   if (saved) process.env.RESEND_API_KEY = saved;
 });
 
-test("CRM, email marketing and Shopify are accepted as options", () => {
-  const picked = ["CRM", "Email marketing", "Shopify"];
-  assert.deepEqual(validateApplication({ ...good, tools: picked }).value.tools, picked);
-});
 
 test("step 1: only name, email and WhatsApp are checked", () => {
   const ok = validateContact({ name: " Ada Obi ", email: "Ada@Example.com", whatsapp: "+234 801 234 5678" });
@@ -177,4 +166,35 @@ test("calculator: the hour rate is monthly income over 160, and bad input is zer
   assert.equal(hourlyRate(0), 0);
   assert.equal(hourlyRate(-5), 0);
   assert.equal(hourlyRate("abc"), 0);
+});
+
+test("revenue choices carry naira and a dollar equivalent, worked out from the site's own rate", () => {
+  const opts = revenueOptions({ revenue_ranges: [{ id: "a", from: 0, to: 1000000 }, { id: "b", from: 1000000, to: 3000000 }, { id: "c", from: 10000000, to: null }] }, 1000);
+  assert.deepEqual(opts.map((o) => o.label), [
+    "Less than ₦1m a month (about $1,000)",
+    "₦1m to ₦3m a month (about $1,000 to $3,000)",
+    "₦10m and above a month (about $10,000 and above)",
+  ]);
+  assert.equal(minSetupLabel({ min_setup_ngn: 200000 }, 1000), "₦200,000 (about $200)");
+});
+
+test("with no dollar rate the labels stay in naira", () => {
+  assert.equal(minSetupLabel({ min_setup_ngn: 200000 }, 0), "₦200,000");
+  assert.equal(revenueOptions({ revenue_ranges: [{ id: "a", from: 0, to: 1000000 }] }, 0)[0].label, "Less than ₦1m a month");
+});
+
+test("the live config has every revenue choice and the notes show revenue and the minimum", () => {
+  assert.deepEqual(Object.keys(REVENUES), ["lt1m", "1to3m", "3to10m", "10m"]);
+  const { value } = validateApplication(good);
+  const notes = applicationNotes(value, { tag: "Ready" });
+  assert.match(notes, /Monthly revenue: ₦1m to ₦3m/);
+  assert.match(notes, /Setup minimum \(₦200,000/);
+  assert.doesNotMatch(notes, /Tools:|Timeline:/);
+});
+
+test("on the page the amounts switch between naira and dollars with the visitor's currency", () => {
+  const [first] = revenueOptions({ revenue_ranges: [{ id: "a", from: 0, to: 1000000 }] }, 1000);
+  assert.match(first.html, /<span class="money" data-ngn="₦1m" data-usd="\$1,000">₦1m<\/span>/);
+  assert.equal(minSetupHtml({ min_setup_ngn: 200000 }, 1000), '<span class="money" data-ngn="₦200,000" data-usd="$200">₦200,000</span>');
+  assert.equal(minSetupHtml({ min_setup_ngn: 200000 }, 0), "₦200,000");
 });

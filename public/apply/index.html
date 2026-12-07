@@ -343,38 +343,18 @@ document.addEventListener('click', function (e) {
       </fieldset>
 
       <fieldset>
-        <legend>4. When do you want this set up?</legend>
-        <label class="pill"><input type="radio" name="timeline" value="now" required> Immediately (I want one of the 3 <span data-month>December</span> spots)</label>
-        <label class="pill"><input type="radio" name="timeline" value="soon"> Within 30 to 60 days</label>
-        <label class="pill"><input type="radio" name="timeline" value="research"> Just researching for later</label>
-        <span class="field-error" data-error="timeline" hidden></span>
+        <legend>4. How much revenue does your business make a month?</legend>
+        <label class="pill"><input type="radio" name="revenue" value="lt1m" required> Less than <span class="money" data-ngn="₦1m" data-usd="$1,000">₦1m</span> a month</label>
+        <label class="pill"><input type="radio" name="revenue" value="1to3m" required> <span class="money" data-ngn="₦1m" data-usd="$1,000">₦1m</span> to <span class="money" data-ngn="₦3m" data-usd="$3,000">₦3m</span> a month</label>
+        <label class="pill"><input type="radio" name="revenue" value="3to10m" required> <span class="money" data-ngn="₦3m" data-usd="$3,000">₦3m</span> to <span class="money" data-ngn="₦10m" data-usd="$10,000">₦10m</span> a month</label>
+        <label class="pill"><input type="radio" name="revenue" value="10m" required> <span class="money" data-ngn="₦10m" data-usd="$10,000">₦10m</span> and above a month</label>
+        <span class="field-error" data-error="revenue" hidden></span>
       </fieldset>
 
       <fieldset>
-        <legend>5. Which tools does your team use daily?</legend>
-        <label class="pill pill--all"><input type="checkbox" data-select-all="tools"> Select all</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Gmail"> Gmail</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Google Drive"> Google Drive</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Google Sheets"> Google Sheets</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Notion"> Notion</label>
-        <label class="pill"><input type="checkbox" name="tools" value="WhatsApp"> WhatsApp</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Meta Ads"> Meta Ads</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Stripe"> Stripe</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Metricool or Buffer"> Metricool, Buffer (or other social media analytics)</label>
-        <label class="pill"><input type="checkbox" name="tools" value="CRM"> HubSpot, Zoho, Salesforce, Pipedrive (or other CRM)</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Email marketing"> Klaviyo, Mailchimp, Kit, Flodesk, Omnisend (or other email marketing)</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Shopify"> Shopify (or other online store)</label>
-        <label class="pill"><input type="checkbox" name="tools" value="Other"> Other</label>
-        <label class="tools-other" hidden>Which other tools?
-          <input type="text" name="tools_other" maxlength="200">
-        </label>
-        <span class="field-error" data-error="tools" hidden></span>
-      </fieldset>
-
-      <fieldset>
-        <legend>6. Is this something you are looking to invest in? There is no wrong answer, it just helps me prepare for our call.</legend>
-        <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I have a budget set aside and I am ready to start</label>
-        <label class="pill"><input type="radio" name="budget" value="later"> I have a budget, though I am looking to start a bit later</label>
+        <legend>5. Setup starts from <span class="money" data-ngn="₦200,000" data-usd="$200">₦200,000</span>. Is this something you are willing to start now?</legend>
+        <p class="field-note">Every setup is custom built for your business, so the exact scope and price are agreed on the call.</p>
+        <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I am willing to start now</label>
         <label class="pill"><input type="radio" name="budget" value="no"> Not right now, send me the Starter Kit details instead</label>
         <span class="field-error" data-error="budget" hidden></span>
       </fieldset>

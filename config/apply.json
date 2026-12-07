@@ -7,6 +7,15 @@
   "video_id": "s2Kj1UUNdfs",
   "spots_per_month": 3,
   "spots_open": true,
+  "min_setup_ngn": 200000,
+  "_min_setup_help": "The starting price of a setup, in naira. Shown on /apply in the last question, with a dollar figure worked out from the Starter Kit's own two prices.",
+  "revenue_ranges": [
+    { "id": "lt1m", "from": 0, "to": 1000000 },
+    { "id": "1to3m", "from": 1000000, "to": 3000000 },
+    { "id": "3to10m", "from": 3000000, "to": 10000000 },
+    { "id": "10m", "from": 10000000, "to": null }
+  ],
+  "_revenue_help": "Monthly revenue choices on /apply, in naira. The labels and their dollar figures are built in code, so edit the numbers here and nothing else.",
   "call_url": "https://calendar.app.google/VTmUQAoJ5g2kgMSQ7",
   "kit_path": "/team-starter-kit/",
   "levels": [

@@ -5,11 +5,52 @@ import site from "../config/site.json" with { type: "json" };
 import kit from "../config/starter-kit.json" with { type: "json" };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-export const TOOLS = ["Gmail", "Google Drive", "Google Sheets", "Notion", "WhatsApp", "Meta Ads", "Stripe", "Metricool or Buffer", "CRM", "Email marketing", "Shopify", "Other"];
 export const STAFF = { none: "None, works alone", "1": "1", "2": "2", "3-4": "3 to 4", "5+": "5 or more" };
 export const TASKS = { money: "Tracking money and bank alerts", reports: "Getting updates and reports from staff", instructions: "Repeating the same instructions", replies: "Client replies and follow-ups", invoices: "Chasing unpaid invoices", content: "Content and posting", video: "Video editing", ads: "Running ads and tracking the results", other: "Something else" };
-export const TIMELINES = { now: "Immediately", soon: "Within 30 to 60 days", research: "Just researching for later" };
-export const BUDGETS = { ready: "Budget set aside, ready to start", later: "Budget set aside, starting a bit later", no: "Not right now, wants the Starter Kit" };
+export const BUDGETS = { ready: "Willing to start now at the minimum", no: "Not right now, wants the Starter Kit" };
+
+// Dollar figures use the site's own rate: the Starter Kit's two prices (for example ₦50,000 and $50 give ₦1,000 per dollar).
+const digits = (x) => Number(String(x ?? "").replace(/[^0-9.]/g, "")) || 0;
+export function nairaPerDollar(k = kit) {
+  const usd = digits(k.price_usd);
+  return usd ? digits(k.price_now) / usd : 0;
+}
+const naira = (n) => "₦" + Math.round(n).toLocaleString("en-US");
+const nairaShort = (n) => (n >= 1e6 ? "₦" + +(n / 1e6).toFixed(1) + "m" : naira(n));
+const dollars = (n, rate) => "$" + Math.round(n / rate).toLocaleString("en-US");
+
+// One amount that shows in naira or dollars to match the visitor's currency (the calculator's switch and their country change it on the page).
+const moneySpan = (n, rate, short) => {
+  const ngn = short ? nairaShort(n) : naira(n);
+  return rate ? `<span class="money" data-ngn="${ngn}" data-usd="${dollars(n, rate)}">${ngn}</span>` : ngn;
+};
+
+/**
+ * The monthly revenue choices: [{ id, label, html }].
+ * label is plain text with both currencies, for the Notion note. html shows one currency at a time on the page.
+ */
+export function revenueOptions(cfg = applyCfg, rate = nairaPerDollar()) {
+  return (cfg.revenue_ranges || []).map(({ id, from, to }) => {
+    const up = to == null;
+    const ngn = !from ? `Less than ${nairaShort(to)}` : up ? `${nairaShort(from)} and above` : `${nairaShort(from)} to ${nairaShort(to)}`;
+    const usd = !rate ? "" : !from ? ` (about ${dollars(to, rate)})` : up ? ` (about ${dollars(from, rate)} and above)` : ` (about ${dollars(from, rate)} to ${dollars(to, rate)})`;
+    const m = (n) => moneySpan(n, rate, true);
+    const html = !from ? `Less than ${m(to)} a month` : up ? `${m(from)} and above a month` : `${m(from)} to ${m(to)} a month`;
+    return { id, label: `${ngn} a month${usd}`, html };
+  });
+}
+export const REVENUES = Object.fromEntries(revenueOptions().map((o) => [o.id, o.label]));
+
+/** "₦200,000 (about $200)": the minimum a setup starts from. */
+export function minSetupLabel(cfg = applyCfg, rate = nairaPerDollar()) {
+  const n = Number(cfg.min_setup_ngn) || 0;
+  return rate ? `${naira(n)} (about ${dollars(n, rate)})` : naira(n);
+}
+
+/** The same minimum for the page: shows in naira or dollars to match the visitor's currency. */
+export function minSetupHtml(cfg = applyCfg, rate = nairaPerDollar()) {
+  return moneySpan(Number(cfg.min_setup_ngn) || 0, rate, false);
+}
 
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, max);
 
@@ -24,10 +65,8 @@ export function validateApplication(body = {}) {
   const tasksOther = clean(body.tasks_other, 200);
   const today = Number(body.today);
   const goal = Number(body.goal);
-  const timeline = String(body.timeline || "");
+  const revenue = String(body.revenue || "");
   const budget = String(body.budget || "");
-  const tools = (Array.isArray(body.tools) ? body.tools : [body.tools]).filter((t) => TOOLS.includes(t));
-  const toolsOther = clean(body.tools_other, 200);
   const watched = Math.max(0, Math.round(Number(body.watched_seconds) || 0));
   const cost = body.cost && typeof body.cost === "object" ? {
     currency: body.cost.currency === "USD" ? "USD" : "NGN",
@@ -42,12 +81,11 @@ export function validateApplication(body = {}) {
   if (!tasks.length) errors.tasks = "Please pick at least one task.";
   if (![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";
   if (![1, 2, 3, 4, 5].includes(goal)) errors.goal = "Please pick where you want it to be.";
-  if (!Object.hasOwn(TIMELINES, timeline)) errors.timeline = "Please pick when you want this set up.";
-  if (!tools.length) errors.tools = "Please pick at least one tool.";
+  if (!Object.hasOwn(REVENUES, revenue)) errors.revenue = "Please pick your monthly revenue.";
   if (!Object.hasOwn(BUDGETS, budget)) errors.budget = "Please pick one answer.";
 
   const ok = Object.keys(errors).length === 0;
-  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, goal, timeline, budget, tools, toolsOther, watched, cost } : null };
+  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, goal, revenue, budget, watched, cost } : null };
 }
 
 /** Step 1 of the form: just name, email and WhatsApp. Returns { ok, errors, value }. */
@@ -64,20 +102,20 @@ export function validateContact(body = {}) {
 }
 
 /**
- * Where an application goes next.
- * kit: just researching or not ready to invest. Owners who work alone are welcome on the call too. call: book the 15-minute call. waitlist: the month is full.
- * later: has the budget and starts later. Still gets the call, tagged Later.
+ * Where an application goes next. The last question decides it.
+ * kit: not willing to start at the minimum right now. Owners who work alone are welcome on the call too.
+ * call: willing to start, book the 15-minute call. waitlist: willing, but the month is full.
+ * Revenue is saved for the owner to read and never blocks anyone.
  */
-export function routeApplication({ timeline, budget }, { spotsOpen = applyCfg.spots_open } = {}) {
-  if (timeline === "research" || budget === "no") return { route: "kit", tag: "Starter Kit" };
+export function routeApplication({ budget }, { spotsOpen = applyCfg.spots_open } = {}) {
+  if (budget !== "ready") return { route: "kit", tag: "Starter Kit" };
   if (!spotsOpen) return { route: "waitlist", tag: "Waitlist" };
-  return { route: "call", tag: budget === "later" || timeline === "soon" ? "Later" : "Ready" };
+  return { route: "call", tag: "Ready" };
 }
 
 /** Plain-text summary for the Notion row. */
 export function applicationNotes(v, { tag }) {
   const level = (n) => `${n}. ${applyCfg.levels[n - 1]}`;
-  const tools = v.tools.map((t) => (t === "Other" && v.toolsOther ? `Other (${v.toolsOther})` : t)).join(", ");
   const money = (n, c) => (c === "USD" ? "$" : "₦") + n.toLocaleString("en-US");
   return [
     `Done-for-you application. Route: ${tag}.`,
@@ -86,9 +124,8 @@ export function applicationNotes(v, { tag }) {
     `Slowing them down: ${v.tasks.map((t) => (t === "other" && v.tasksOther ? `Something else (${v.tasksOther})` : TASKS[t])).join(", ")}`,
     `Today: ${level(v.today)}`,
     `In 3 months: ${level(v.goal)}`,
-    `Timeline: ${TIMELINES[v.timeline]}`,
-    `Tools: ${tools}`,
-    `Budget: ${BUDGETS[v.budget]}`,
+    `Monthly revenue: ${REVENUES[v.revenue]}`,
+    `Setup minimum (${minSetupLabel()}): ${BUDGETS[v.budget]}`,
     v.cost && v.cost.yearly ? `Their calculator: ${money(v.cost.monthly, v.cost.currency)} a month, ${money(v.cost.yearly, v.cost.currency)} a year` : "Calculator: not used",
     `Video watched: ${v.watched} seconds`,
   ].join("\n");
