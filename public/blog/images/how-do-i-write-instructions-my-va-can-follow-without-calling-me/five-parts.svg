@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#FBF9F4"/>
+<rect x="0" y="0" width="14" height="630" fill="#C8996C"/>
+<text x="70" y="70" font-family="Arial, Lato, sans-serif" font-size="20" letter-spacing="4" fill="#C8996C" font-weight="700">THE AUTOMATE STACK</text>
+<text x="70" y="150" font-family="Georgia, 'Libre Baskerville', serif" font-size="58" font-weight="700" fill="#1A1110">Five parts.</text>
+<text x="70" y="218" font-family="Georgia, 'Libre Baskerville', serif" font-size="58" font-weight="700" fill="#1A1110">One page.</text>
+<rect x="70" y="350" width="200" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="94" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">1</text>
+<text x="94" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">Why it</text>
+<text x="94" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">matters</text>
+<rect x="292" y="350" width="200" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="316" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">2</text>
+<text x="316" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">Steps in</text>
+<text x="316" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">order</text>
+<rect x="514" y="350" width="200" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="538" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">3</text>
+<text x="538" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">One real</text>
+<text x="538" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">example</text>
+<rect x="736" y="350" width="200" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="760" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">4</text>
+<text x="760" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">What good</text>
+<text x="760" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">looks like</text>
+<rect x="958" y="350" width="200" height="170" rx="10" fill="#FFFFFF" stroke="#C8996C" stroke-width="3"/>
+<text x="982" y="394" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#C8996C">5</text>
+<text x="982" y="434" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">When to</text>
+<text x="982" y="464" font-family="Arial, Lato, sans-serif" font-size="24" fill="#746C61">ask me</text>
+<text x="70" y="590" font-family="Arial, Lato, sans-serif" font-size="20" fill="#746C61">theautomatestack.com</text>
+</svg>
