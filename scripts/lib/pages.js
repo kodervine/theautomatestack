@@ -300,6 +300,30 @@ function applyCtaCtx(site) {
   };
 }
 
+/** /book/: the short call-booking form for the BOOK keyword (config/book.json). Uses the /apply calendar link. Hidden from search. */
+function bookEntries({ site, drafts }) {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "book.json"), "utf8"));
+  if (cfg.status !== "ready" && !drafts) return [];
+  const call_url = readApplyConfig().call_url;
+  if (cfg.status === "ready" && !call_url) throw new Error("/book is marked ready but config/apply.json has no call_url, so it will not build.");
+  return [{
+    path: "/book/",
+    template: "pages/book.html",
+    layout: "base-sales.html",
+    title: `Book a call | ${site.publisher_name}`,
+    description: "Tell me how your business runs today and the one task eating your week, then pick a time for a free 15-minute call.",
+    noindex: true,
+    extra: {
+      header_note: "Free 15-minute call",
+      book_tasks: cfg.tasks,
+      min_setup_html: minSetupHtml(readApplyConfig()),
+      book_setups: cfg.setups,
+      call_url: call_url || "#",
+      pixel_json: JSON.stringify({ content_name: "Book a call", content_type: "service" }),
+    },
+  }];
+}
+
 function applyEntries({ site, drafts }) {
   const cfg = readApplyConfig();
   if (cfg.status !== "ready" && !drafts) return [];
@@ -584,6 +608,7 @@ export function buildPages({ out, site, posts, drafts }) {
   const pages = [
     ...replayPages,
     ...applyEntries({ site, drafts }),
+    ...bookEntries({ site, drafts }),
     ...quickClassEntries({ site, drafts }),
     {
       path: "/",

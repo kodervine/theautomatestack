@@ -50,19 +50,21 @@ export async function saveLead({ name, email, source, interestedIn = "Not sure",
 
 /** Marks a row that only has step 1 of the application, so step 2 can find it and fill it in. */
 export const STARTED_PREFIX = "Done-for-you application started";
+/** The same for the /book form. */
+export const BOOK_STARTED_PREFIX = "Book call form started";
 
 /**
  * Saves a done-for-you application as one row per person.
  * Step 1 adds a row that starts with STARTED_PREFIX. Step 2 finds that row by email and fills it in,
  * so nobody gets two rows. Older, finished rows are never overwritten: those get a new row.
  */
-export async function upsertApplyLead({ name, email, source, interestedIn, notes }) {
+export async function upsertApplyLead({ name, email, source, interestedIn, notes, startedPrefix = STARTED_PREFIX }) {
   const dataSourceId = process.env.NOTION_LEADS_DATA_SOURCE_ID || LEADS_DATA_SOURCE_ID;
   const found = await notion(`data_sources/${dataSourceId}/query`, {
     filter: { property: "Email", email: { equals: email } },
     page_size: 10,
   });
-  const started = found.results.find((r) => (r.properties?.Notes?.rich_text?.[0]?.plain_text || "").startsWith(STARTED_PREFIX));
+  const started = found.results.find((r) => (r.properties?.Notes?.rich_text?.[0]?.plain_text || "").startsWith(startedPrefix));
   if (started) {
     await notion(`pages/${started.id}`, {
       properties: {

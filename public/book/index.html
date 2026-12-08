@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a call | The Automate Stack</title>
+  <meta name="description" content="Tell me how your business runs today and the one task eating your week, then pick a time for a free 15-minute call.">
+  <link rel="canonical" href="https://www.theautomatestack.com/book/">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="The Automate Stack Blog" href="https://www.theautomatestack.com/blog/rss.xml">
+
+  <meta property="og:site_name" content="The Automate Stack">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book a call | The Automate Stack">
+  <meta property="og:description" content="Tell me how your business runs today and the one task eating your week, then pick a time for a free 15-minute call.">
+  <meta property="og:url" content="https://www.theautomatestack.com/book/">
+  <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Book a call | The Automate Stack">
+  <meta name="twitter:description" content="Tell me how your business runs today and the one task eating your week, then pick a time for a free 15-minute call.">
+  <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Lato:wght@400;700&amp;family=Poppins:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/brand.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+  <script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1067023309651592');
+fbq('track', 'PageView');
+(function () {
+  var data = {"content_name":"Book a call","content_type":"service"};
+  // A setup page: tell Meta which product is being viewed.
+  if (data.content_ids) fbq('track', 'ViewContent', data);
+  // Someone presses a buy button, on their way to Selar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn--big');
+    if (a && data.content_ids) fbq('track', 'InitiateCheckout', data);
+  }, { passive: true });
+  // The free-resource form: someone leaves their details to be contacted. Meta calls that a Lead.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('lead-form') || form.__leadSent) return;
+    form.__leadSent = true;
+    e.preventDefault();
+    fbq('track', 'Lead', { content_name: form.elements.freebie ? form.elements.freebie.value : '', content_category: 'free resource' });
+    setTimeout(function () { form.submit(); }, 250); // a moment for the browser to send the event before the page moves on
+  });
+  // The page Selar sends buyers back to after paying. Counted once per visit, and only when a setup is named in the link.
+  var m = /^\/before-you-go\/?$/.test(location.pathname) && new URLSearchParams(location.search).get('setup');
+  if (m) {
+    try { if (sessionStorage.getItem('px-purchase-' + m)) return; sessionStorage.setItem('px-purchase-' + m, '1'); } catch (x) {}
+    fbq('track', 'Purchase', { content_ids: [m], currency: 'NGN', value: 5000 });
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1067023309651592&amp;ev=PageView&amp;noscript=1"></noscript>
+
+  <script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCAIB7JC77U3QQ2A0ITG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
+  <script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Sales pages only. No names, emails or phone numbers are sent: session replay hides everything typed into the form.
+posthog.init('phc_i338oEj20c8rZIjqCCyi2LSSF4m1mJHGs0szgLBUspe', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true, session_recording: { maskAllInputs: true } });
+// Named clicks that leave the site, so the funnel shows them: the buy button (to Selar) and the booking link.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  if (a.href.indexOf('selar.com') !== -1) posthog.capture('kit_buy_click', { page: location.pathname });
+  else if (a.id === 'apply-call-btn') posthog.capture('apply_call_click');
+  else if (a.id === 'apply-whatsapp') posthog.capture('apply_whatsapp_click');
+}, { passive: true });
+</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <header class="site-header site-header--sales">
+  <div class="wrap">
+    <span class="brand">
+      <img src="/assets/img/logo.png" alt="The Automate Stack logo" width="36" height="36">
+      <span>theautomatestack</span>
+    </span>
+    <p class="header-price">Free 15-minute call</p>
+  </div>
+  <div class="price-band">Free 15-minute call</div>
+</header>
+
+  <main id="main">
+<section class="hero sales-hero apply-hero">
+  <div class="wrap hero-stack">
+    <h1>Let's map out your Automate Stack</h1>
+    <p class="lead">Came here from one of my videos or a DM? Fill in this short form. It takes about two minutes. I read your answers before we talk, so I come to the call with ideas that fit how your business runs today.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="book">
+  <div class="wrap read-wide">
+    <form class="apply-form" id="book-form" method="post" action="/api/book" novalidate>
+      <div class="apply-step" data-step="1">
+      <div class="field-row">
+        <label>First Name
+          <input type="text" name="name" required maxlength="100" autocomplete="given-name">
+          <span class="field-error" data-error="name" hidden></span>
+        </label>
+        <label>Email Address
+          <input type="email" name="email" required maxlength="200" autocomplete="email">
+          <span class="field-error" data-error="email" hidden></span>
+        </label>
+        <label>WhatsApp Number (with country code)
+          <input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="Start with + and your country code">
+          <span class="field-error" data-error="whatsapp" hidden></span>
+        </label>
+      </div>
+
+      <p class="apply-consent">By continuing, you agree that I can email you about your call. You can opt out anytime.</p>
+      <button class="btn btn--big" type="button" id="book-continue">Continue</button>
+      </div>
+
+      <div class="apply-step" data-step="2" id="book-step2" hidden>
+      <h3 class="apply-step-title">A few quick questions before you pick a time</h3>
+      <p class="apply-step-label">This helps me come to the call with ideas for your business.</p>
+
+      <label>1. What do you do?
+        <input type="text" name="role" required maxlength="100" placeholder="For example: event planner, travel agent, social media manager">
+        <span class="field-error" data-error="role" hidden></span>
+      </label>
+
+      <fieldset>
+        <legend>2. Which repetitive tasks are eating most of your week right now? Pick all that apply.</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="enquiries"> Answering the same questions in DMs and WhatsApp</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="leads"> Following up with people who asked and went quiet</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="intake"> Collecting client details, forms and documents</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="quotes"> Sending quotes, proposals and rate cards</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="bookings"> Booking appointments and sending reminders</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="updates"> Sending updates and reports to clients</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="invoices"> Chasing invoices and payments</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="content"> Writing captions and planning content</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="video"> Editing videos</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="money"> Tracking income and expenses</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="other"> Something else</label>
+        <label class="tasks-other" hidden>What else is eating your week?
+          <input type="text" name="tasks_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tasks" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. How would you like to set this up?</legend>
+        <label class="pill"><input type="radio" name="setup" value="dfy" required> Build it and connect it for me</label>
+        <label class="pill"><input type="radio" name="setup" value="diy" required> Give me templates and guidance so I set it up myself</label>
+        <label class="pill"><input type="radio" name="setup" value="exploring" required> I am still looking and want to see my options on the call</label>
+        <span class="field-error" data-error="setup" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. The investment for the setup starts from <span class="money" data-ngn="₦200,000" data-usd="$200">₦200,000</span>. Is this something you are ready to start now?</legend>
+        <p class="field-note">Every setup is custom built for your business, so the exact scope and price are agreed on the call.</p>
+        <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I can start now</label>
+        <label class="pill"><input type="radio" name="budget" value="no"> I am interested, but I do not have the budget yet</label>
+        <span class="field-error" data-error="budget" hidden></span>
+      </fieldset>
+
+      <button class="btn btn--big" type="submit">Submit and pick a call time</button>
+      </div>
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="form-status" id="book-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="book-call" hidden tabindex="-1">
+      <p>Thank you, <span data-name></span>. Your calendar is opening. If it does not open, use the button below to pick a time for your free 15-minute call.</p>
+      <p class="actions"><a class="btn btn--big" id="book-call-btn" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7">Pick a call time</a></p>
+      <p class="apply-wa"><a href="https://wa.me/2347062041388?text=Hi%20Chinenye%2C%20I%20have%20a%20quick%20question%20before%20I%20book%20my%20call." target="_blank" rel="noopener">Have a quick question before booking? Message me directly on WhatsApp<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a></p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="/assets/js/book.js"></script>
+
+  </main>
+  <footer class="sales-footer">
+  <p>Questions? <a href="mailto:support@theautomatestack.com">support@theautomatestack.com</a></p>
+  <p>&copy; 2026 The Automate Stack. All rights reserved. <a href="/privacy/">Privacy note</a></p>
+  <p>Registered with the Corporate Affairs Commission of Nigeria. Business Name No. 9841634.</p>
+  <div class="sales-disclaimer">
+    <p>Any examples of time or money on this page are only illustrations, not promises or estimates of what you will earn or save. Individual results will always vary and depend on your own situation, effort and skills.</p>
+    <p>Product names and logos belong to their owners. This page is not affiliated with or endorsed by them.</p>
+    <p>This site is not a part of the Facebook website or Meta Platforms, Inc. This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>
+    <p>This page uses the Meta Pixel to measure my ads. It saves cookies on your device. See the <a href="/privacy/">privacy note</a> for what it records and how to opt out.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>

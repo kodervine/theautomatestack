@@ -45,7 +45,7 @@ function resolveFile(urlPath) {
 
 loadEnv();
 
-const API_ROUTES = { "/api/lead": "lead.js", "/api/apply": "apply.js", "/api/apply-start": "apply-start.js", "/api/geo": "geo.js", "/api/quickclass-register": "quickclass-register.js", "/api/quickclass-watched": "quickclass-watched.js" };
+const API_ROUTES = { "/api/lead": "lead.js", "/api/apply": "apply.js", "/api/apply-start": "apply-start.js", "/api/book": "book.js", "/api/book-start": "book-start.js", "/api/geo": "geo.js", "/api/quickclass-register": "quickclass-register.js", "/api/quickclass-watched": "quickclass-watched.js" };
 for (const [k, hook] of [["N8N_REGISTER_WEBHOOK_URL", "register"], ["N8N_WATCHED_WEBHOOK_URL", "watched"]]) {
   if (!process.env[k]) process.env[k] = `http://localhost:${port}/__mock-n8n/${hook}`;
 }

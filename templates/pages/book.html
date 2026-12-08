@@ -1,0 +1,81 @@
+<section class="hero sales-hero apply-hero">
+  <div class="wrap hero-stack">
+    <h1>Let's map out your Automate Stack</h1>
+    <p class="lead">Came here from one of my videos or a DM? Fill in this short form. It takes about two minutes. I read your answers before we talk, so I come to the call with ideas that fit how your business runs today.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="book">
+  <div class="wrap read-wide">
+    <form class="apply-form" id="book-form" method="post" action="/api/book" novalidate>
+      <div class="apply-step" data-step="1">
+      <div class="field-row">
+        <label>First Name
+          <input type="text" name="name" required maxlength="100" autocomplete="given-name">
+          <span class="field-error" data-error="name" hidden></span>
+        </label>
+        <label>Email Address
+          <input type="email" name="email" required maxlength="200" autocomplete="email">
+          <span class="field-error" data-error="email" hidden></span>
+        </label>
+        <label>WhatsApp Number (with country code)
+          <input type="tel" name="whatsapp" required maxlength="30" autocomplete="tel" placeholder="Start with + and your country code">
+          <span class="field-error" data-error="whatsapp" hidden></span>
+        </label>
+      </div>
+
+      <p class="apply-consent">By continuing, you agree that I can email you about your call. You can opt out anytime.</p>
+      <button class="btn btn--big" type="button" id="book-continue">Continue</button>
+      </div>
+
+      <div class="apply-step" data-step="2" id="book-step2" hidden>
+      <h3 class="apply-step-title">A few quick questions before you pick a time</h3>
+      <p class="apply-step-label">This helps me come to the call with ideas for your business.</p>
+
+      <label>1. What do you do?
+        <input type="text" name="role" required maxlength="100" placeholder="For example: event planner, travel agent, social media manager">
+        <span class="field-error" data-error="role" hidden></span>
+      </label>
+
+      <fieldset>
+        <legend>2. Which repetitive tasks are eating most of your week right now? Pick all that apply.</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
+{{#each book_tasks}}        <label class="pill"><input type="checkbox" name="tasks" value="{{id}}"> {{label}}</label>
+{{/each}}        <label class="tasks-other" hidden>What else is eating your week?
+          <input type="text" name="tasks_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tasks" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. How would you like to set this up?</legend>
+{{#each book_setups}}        <label class="pill"><input type="radio" name="setup" value="{{id}}" required> {{label}}</label>
+{{/each}}        <span class="field-error" data-error="setup" hidden></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. The investment for the setup starts from {{{min_setup_html}}}. Is this something you are ready to start now?</legend>
+        <p class="field-note">Every setup is custom built for your business, so the exact scope and price are agreed on the call.</p>
+        <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I can start now</label>
+        <label class="pill"><input type="radio" name="budget" value="no"> I am interested, but I do not have the budget yet</label>
+        <span class="field-error" data-error="budget" hidden></span>
+      </fieldset>
+
+      <button class="btn btn--big" type="submit">Submit and pick a call time</button>
+      </div>
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="form-status" id="book-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="book-call" hidden tabindex="-1">
+      <p>Thank you, <span data-name></span>. Your calendar is opening. If it does not open, use the button below to pick a time for your free 15-minute call.</p>
+      <p class="actions"><a class="btn btn--big" id="book-call-btn" href="{{call_url}}">Pick a call time</a></p>
+{{#if whatsapp_url}}      <p class="apply-wa"><a href="{{whatsapp_url}}" target="_blank" rel="noopener">{{whatsapp_cta}}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a></p>
+{{/if}}    </div>
+  </div>
+</section>
+
+<script type="module" src="/assets/js/book.js"></script>

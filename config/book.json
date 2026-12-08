@@ -1,0 +1,68 @@
+{
+  "_help": "The general call-booking page at /book/, for the ManyChat keyword BOOK on The Automate Stack series. It fits any service business: social media managers, VAs, travel agents, event planners, cleaners and so on, so 'what do you do' is typed, not picked. People who want templates, or who have no budget for the setup yet, go to kit_path instead of the calendar. The setup's starting price comes from min_setup_ngn in config/apply.json. Owners with staff go to /apply/ instead. status: draft builds it only in the draft preview. The calendar link is call_url in config/apply.json, so there is one place to change it.",
+  "status": "ready",
+  "kit_path": "/starter-kit/",
+  "tasks": [
+    {
+      "id": "enquiries",
+      "label": "Answering the same questions in DMs and WhatsApp"
+    },
+    {
+      "id": "leads",
+      "label": "Following up with people who asked and went quiet"
+    },
+    {
+      "id": "intake",
+      "label": "Collecting client details, forms and documents"
+    },
+    {
+      "id": "quotes",
+      "label": "Sending quotes, proposals and rate cards"
+    },
+    {
+      "id": "bookings",
+      "label": "Booking appointments and sending reminders"
+    },
+    {
+      "id": "updates",
+      "label": "Sending updates and reports to clients"
+    },
+    {
+      "id": "invoices",
+      "label": "Chasing invoices and payments"
+    },
+    {
+      "id": "content",
+      "label": "Writing captions and planning content"
+    },
+    {
+      "id": "video",
+      "label": "Editing videos"
+    },
+    {
+      "id": "money",
+      "label": "Tracking income and expenses"
+    },
+    {
+      "id": "other",
+      "label": "Something else"
+    }
+  ],
+  "setups": [
+    {
+      "id": "dfy",
+      "label": "Build it and connect it for me",
+      "interested_in": "Done-for-you"
+    },
+    {
+      "id": "diy",
+      "label": "Give me templates and guidance so I set it up myself",
+      "interested_in": "Starter Kit"
+    },
+    {
+      "id": "exploring",
+      "label": "I am still looking and want to see my options on the call",
+      "interested_in": "Not sure"
+    }
+  ]
+}
