@@ -251,6 +251,24 @@ function replayEntries({ site, drafts }) {
   ];
 }
 
+/**
+ * /masterclass/: ad clicks land here so the Meta Pixel can record them, then the page sends the visitor on
+ * to the live class page (masterclass_url in config/site.json). Not indexed, no Markdown copy.
+ */
+function masterclassBridgeEntries({ site }) {
+  if (!site.masterclass_url) return [];
+  return [
+    {
+      path: "/masterclass/",
+      template: "pages/masterclass-bridge.html",
+      layout: "base-bridge.html",
+      title: `Live masterclass | ${site.publisher_name}`,
+      description: "Taking you to the live masterclass page.",
+      noindex: true,
+    },
+  ];
+}
+
 /** The done-for-you application page (config/apply.json). */
 function readApplyConfig() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "apply.json"), "utf8"));
@@ -607,6 +625,7 @@ export function buildPages({ out, site, posts, drafts }) {
   const replayPages = replayEntries({ site, drafts });
   const pages = [
     ...replayPages,
+    ...masterclassBridgeEntries({ site }),
     ...applyEntries({ site, drafts }),
     ...bookEntries({ site, drafts }),
     ...quickClassEntries({ site, drafts }),

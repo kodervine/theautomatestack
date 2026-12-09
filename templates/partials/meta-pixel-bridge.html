@@ -1,0 +1,42 @@
+{{#if meta_pixel_id}}<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{{meta_pixel_id}}');
+fbq('track', 'PageView');
+// Someone clicked an ad for the live masterclass. Meta uses this to find more people like them.
+fbq('track', 'ViewContent', { content_name: 'Live masterclass', content_category: 'masterclass', content_type: 'product' });
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{meta_pixel_id}}&amp;ev=PageView&amp;noscript=1"></noscript>{{/if}}
+<script>
+// Send the visitor on to the class page once Meta has had a moment to record the visit.
+// Waits for Meta's script to load, then half a second more. Never longer than 2.5 seconds in total.
+(function () {
+  var link = null;
+  var started = Date.now();
+  var usePixel = Boolean('{{meta_pixel_id}}');
+  function target() {
+    link = link || document.getElementById('go');
+    var url = link ? link.getAttribute('href') : '{{masterclass_url}}';
+    try {
+      // Keep the ad's UTM tags so they carry over to the class page.
+      var from = new URLSearchParams(location.search);
+      var to = new URL(url);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (from.get(k) && !to.searchParams.has(k)) to.searchParams.set(k, from.get(k)); });
+      url = to.toString();
+    } catch (x) {}
+    return url;
+  }
+  function go() { location.replace(target()); }
+  document.addEventListener('DOMContentLoaded', function () {
+    var a = document.getElementById('go');
+    if (a) a.setAttribute('href', target());
+  });
+  if (!usePixel) { document.addEventListener('DOMContentLoaded', go); return; }
+  var loadedAt = 0;
+  (function wait() {
+    var waited = Date.now() - started;
+    if (window.fbq && window.fbq.callMethod && !loadedAt) loadedAt = Date.now();
+    if ((loadedAt && Date.now() - loadedAt >= 500) || waited >= 2500) return go();
+    setTimeout(wait, 100);
+  })();
+})();
+</script>

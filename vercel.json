@@ -79,16 +79,6 @@
       "permanent": false
     },
     {
-      "source": "/masterclass",
-      "destination": "https://luma.com/qeo9xyak",
-      "permanent": false
-    },
-    {
-      "source": "/masterclass/",
-      "destination": "https://luma.com/qeo9xyak",
-      "permanent": false
-    },
-    {
       "source": "/apple-touch-icon.png",
       "destination": "/assets/img/apple-touch-icon.png",
       "permanent": false

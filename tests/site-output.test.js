@@ -58,3 +58,18 @@ test("vercel.json sets Vary: Accept on every page", () => {
   const rule = v.headers.find((h) => h.source === "/(.*)");
   assert.ok(rule.headers.some((h) => h.key === "Vary" && /Accept/.test(h.value)));
 });
+
+test("/masterclass/ is a bridge page: Meta Pixel fires, then it forwards to the Luma link from config, not indexed", () => {
+  const html = read("masterclass/index.html");
+  assert.ok(site.masterclass_url, "config/site.json needs masterclass_url");
+  assert.ok(html.includes(site.masterclass_url), "the page links to masterclass_url");
+  assert.match(html, /name="robots" content="noindex, nofollow"/);
+  assert.ok(html.includes(`fbq('init', '${site.meta_pixel_id}')`), "the Pixel starts");
+  assert.match(html, /fbq\('track', 'PageView'\)/);
+  assert.match(html, /fbq\('track', 'ViewContent'/);
+  assert.match(html, /location\.replace\(/, "the page forwards the visitor");
+  assert.match(html, /<noscript><meta http-equiv="refresh"/, "it still works with scripts off");
+  assert.doesNotMatch(read("sitemap.xml"), /\/masterclass\//, "not in the sitemap");
+  const vercel = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "vercel.json"), "utf8"));
+  assert.ok(!vercel.redirects.some((r) => /^\/masterclass/.test(r.source)), "a server redirect would skip the page and the Pixel");
+});
