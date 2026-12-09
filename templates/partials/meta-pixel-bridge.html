@@ -1,9 +1,10 @@
 {{#if meta_pixel_id}}<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+// Not on a local copy of the site, so testing never reaches the real Pixel.
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq = function () {}; } else { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
 fbq('init', '{{meta_pixel_id}}');
 fbq('track', 'PageView');
-// Someone clicked an ad for the live masterclass. Meta uses this to find more people like them.
-fbq('track', 'ViewContent', { content_name: 'Live masterclass', content_category: 'masterclass', content_type: 'product' });
+// Someone clicked through to the live masterclass. Its own event name, so ads can optimise for it without mixing in product page views.
+fbq('trackCustom', 'MasterclassClick', { content_name: 'Live masterclass', content_category: 'masterclass' });
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={{meta_pixel_id}}&amp;ev=PageView&amp;noscript=1"></noscript>{{/if}}
 <script>
@@ -12,7 +13,7 @@ fbq('track', 'ViewContent', { content_name: 'Live masterclass', content_category
 (function () {
   var link = null;
   var started = Date.now();
-  var usePixel = Boolean('{{meta_pixel_id}}');
+  var usePixel = Boolean('{{meta_pixel_id}}') && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   function target() {
     link = link || document.getElementById('go');
     var url = link ? link.getAttribute('href') : '{{masterclass_url}}';

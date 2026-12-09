@@ -337,7 +337,7 @@ function bookEntries({ site, drafts }) {
       min_setup_html: minSetupHtml(readApplyConfig()),
       book_setups: cfg.setups,
       call_url: call_url || "#",
-      pixel_json: JSON.stringify({ content_name: "Book a call", content_type: "service" }),
+      pixel_json: JSON.stringify({ custom_event: "BookPageView", content_name: "Book a call", content_type: "service" }),
     },
   }];
 }
@@ -384,7 +384,7 @@ function applyEntries({ site, drafts }) {
       calc_note: "Use your own numbers below.",
       calc_close: "",
       calc_compare: false,
-      pixel_json: JSON.stringify({ content_name: "Done-for-you application", content_type: "service" }),
+      pixel_json: JSON.stringify({ custom_event: "ApplyPageView", content_name: "Done-for-you application", content_type: "service" }),
     },
   }];
 }

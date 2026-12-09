@@ -66,10 +66,29 @@ test("/masterclass/ is a bridge page: Meta Pixel fires, then it forwards to the 
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.ok(html.includes(`fbq('init', '${site.meta_pixel_id}')`), "the Pixel starts");
   assert.match(html, /fbq\('track', 'PageView'\)/);
-  assert.match(html, /fbq\('track', 'ViewContent'/);
+  assert.match(html, /fbq\('trackCustom', 'MasterclassClick'/, "its own event, not ViewContent, which the product pages also send");
+  assert.doesNotMatch(html, /fbq\('track', 'ViewContent'/);
   assert.match(html, /location\.replace\(/, "the page forwards the visitor");
   assert.match(html, /<noscript><meta http-equiv="refresh"/, "it still works with scripts off");
   assert.doesNotMatch(read("sitemap.xml"), /\/masterclass\//, "not in the sitemap");
   const vercel = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "vercel.json"), "utf8"));
   assert.ok(!vercel.redirects.some((r) => /^\/masterclass/.test(r.source)), "a server redirect would skip the page and the Pixel");
+});
+
+test("the Meta Pixel does nothing on localhost, so local testing never reaches the real Pixel", () => {
+  const pages = ["index.html", "masterclass/index.html", "watch/index.html", "starter-kit/index.html"];
+  for (const f of pages) {
+    const html = read(f);
+    const guard = html.indexOf("location.hostname)) { window.fbq = function () {}; } else {");
+    const loader = html.indexOf("connect.facebook.net/en_US/fbevents.js");
+    assert.ok(guard > -1 && guard < loader, `${f}: the localhost guard comes before the Pixel loader`);
+  }
+});
+
+test("/book/ and /apply/ send their own Pixel event on arrival, and the Pixel partial turns it into a custom event", () => {
+  for (const [f, name] of [["book/index.html", "BookPageView"], ["apply/index.html", "ApplyPageView"]]) {
+    const html = read(f);
+    assert.ok(html.includes(`"custom_event":"${name}"`), `${f} names its event ${name}`);
+    assert.match(html, /fbq\('trackCustom', customEvent, data\)/, `${f} fires it as a custom event`);
+  }
 });

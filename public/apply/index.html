@@ -69,11 +69,16 @@
 }
   </script>
   <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+// Not on a local copy of the site, so testing never reaches the real Pixel.
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq = function () {}; } else { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
 fbq('init', '1067023309651592');
 fbq('track', 'PageView');
 (function () {
-  var data = {"content_name":"Done-for-you application","content_type":"service"};
+  var data = {"custom_event":"ApplyPageView","content_name":"Done-for-you application","content_type":"service"};
+  // A page with its own event name (the call and application pages), so ads can optimise for it without mixing in other pages.
+  var customEvent = data.custom_event;
+  delete data.custom_event;
+  if (customEvent) fbq('trackCustom', customEvent, data);
   // A setup page: tell Meta which product is being viewed.
   if (data.content_ids) fbq('track', 'ViewContent', data);
   // Someone presses a buy button, on their way to Selar.
