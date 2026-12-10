@@ -252,19 +252,45 @@ function replayEntries({ site, drafts }) {
 }
 
 /**
- * /masterclass/: ad clicks land here so the Meta Pixel can record them, then the page sends the visitor on
- * to the live class page (masterclass_url in config/site.json). Not indexed, no Markdown copy.
+ * /masterclass/ (config/masterclass.json). Ad clicks land here.
+ * draft: the quick bridge page. It records the click with the Meta Pixel, then sends the visitor on to Luma (masterclass_url in config/site.json).
+ * ready: a landing page that shows the offer and the starting price (min_setup_ngn in config/apply.json), with a register button to Luma.
+ * The landing page also shows in the draft preview. Not indexed, no Markdown copy.
  */
-function masterclassBridgeEntries({ site }) {
+function masterclassEntries({ site, drafts }) {
   if (!site.masterclass_url) return [];
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "masterclass.json"), "utf8"));
+  const applyCfg = readApplyConfig();
+  if (cfg.status === "ready" && !(Number(applyCfg.min_setup_ngn) > 0)) {
+    throw new Error("The /masterclass page is marked ready but config/apply.json has no min_setup_ngn, so it will not build.");
+  }
+  if (cfg.status !== "ready" && !drafts) {
+    return [
+      {
+        path: "/masterclass/",
+        template: "pages/masterclass-bridge.html",
+        layout: "base-bridge.html",
+        title: `Live masterclass | ${site.publisher_name}`,
+        description: "Taking you to the live masterclass page.",
+        noindex: true,
+      },
+    ];
+  }
   return [
     {
       path: "/masterclass/",
-      template: "pages/masterclass-bridge.html",
-      layout: "base-bridge.html",
-      title: `Live masterclass | ${site.publisher_name}`,
-      description: "Taking you to the live masterclass page.",
+      template: "pages/masterclass-landing.html",
+      layout: "base-sales.html",
+      title: `${cfg.class_name} | ${site.publisher_name}`,
+      description: "A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.",
       noindex: true,
+      extra: {
+        header_note: "Free live masterclass",
+        class_name: cfg.class_name,
+        class_when: cfg.class_when,
+        min_setup_price_html: dualMoney(applyCfg.min_setup_ngn, kitRate(readStarterKit())),
+        pixel_json: JSON.stringify({ custom_event: "MasterclassPageView", content_name: "Live masterclass", content_category: "masterclass" }).replace(/</g, "\\u003c"),
+      },
     },
   ];
 }
@@ -625,7 +651,7 @@ export function buildPages({ out, site, posts, drafts }) {
   const replayPages = replayEntries({ site, drafts });
   const pages = [
     ...replayPages,
-    ...masterclassBridgeEntries({ site }),
+    ...masterclassEntries({ site, drafts }),
     ...applyEntries({ site, drafts }),
     ...bookEntries({ site, drafts }),
     ...quickClassEntries({ site, drafts }),

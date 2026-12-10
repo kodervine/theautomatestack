@@ -81,6 +81,17 @@ fbq('track', 'PageView');
   if (customEvent) fbq('trackCustom', customEvent, data);
   // A setup page: tell Meta which product is being viewed.
   if (data.content_ids) fbq('track', 'ViewContent', data);
+  // A button that names its own event (data-pixel-event), such as the masterclass register button. The page waits a moment so the event is sent before it moves on.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-pixel-event]');
+    if (!el) return;
+    fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    var href = el.tagName === 'A' && el.href;
+    if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      setTimeout(function () { location.href = href; }, 250);
+    }
+  });
   // Someone presses a buy button, on their way to Selar.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.btn--big');

@@ -1,0 +1,6 @@
+{
+  "_help": "The /masterclass page that ad clicks land on. status: draft = the live site keeps the quick bridge page (it records the click and jumps straight to Luma); the landing page shows only in the draft preview (npm run dev -- --drafts). ready = the landing page is live. The setup price shown on it comes from min_setup_ngn in config/apply.json, so it is typed in one place only. The Luma link is masterclass_url in config/site.json. For a new volume, change class_name and class_when here.",
+  "status": "ready",
+  "class_name": "AI Literacy for Non-technical Business Owners, Vol. 1",
+  "class_when": "Sunday 27 December, 8 PM Lagos time"
+}

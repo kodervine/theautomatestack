@@ -1,0 +1,62 @@
+<section class="hero sales-hero hero--stack">
+  <div class="wrap hero-stack">
+    <p class="callout">Free live masterclass</p>
+    <h1>Do not go into the new year using AI only for captions and images</h1>
+    <p class="lead">{{class_name}}. {{class_when}}. I am a software engineer, and I will show you live what AI can do for your Instagram business. We build the setup together. No coding.</p>
+    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="{{masterclass_url}}" rel="noopener">Register free</a></p>
+  </div>
+</section>
+
+<section class="section" id="inside">
+  <div class="wrap read-wide prose reveal">
+    <h2>What I will show you</h2>
+    <p>If you promote your business on Instagram, this is what we cover:</p>
+    <ul class="tick-list">
+      <li><strong>Your posts.</strong> Which ones are working, so you can repeat them.</li>
+      <li><strong>Your ads.</strong> How AI creates them, then pulls the results and shows which ones are performing.</li>
+      <li><strong>Your income and expenses.</strong> Sorted for you, automatically.</li>
+    </ul>
+    <p>We build the setup together, live. Zero coding is required.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="offer">
+  <div class="wrap read-wide prose reveal">
+    <h2>What happens at the end</h2>
+    <p>At the end of the class, I will also show you my done-for-you setup. I connect the apps you already use, so you see what each person finished, which ads sell, and your real profit without asking on WhatsApp.</p>
+    <p><strong>Pricing:</strong> setups start from {{{min_setup_price_html}}}.</p>
+    <p>Spots are limited. It is built for business owners who pay a team. If you work alone, the class is still for you.</p>
+    <p><strong>You do not have to buy anything to join.</strong></p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap band">
+    <h2>Register for {{class_when}}</h2>
+    <p>It is free.</p>
+    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="{{masterclass_url}}" rel="noopener">Register free</a></p>
+  </div>
+</section>
+
+<script>
+// Keep the ad's UTM tags on the way to Luma.
+(function () {
+  // Naira in Nigeria, dollars elsewhere, the same way /book does it.
+  var show = function (cur) { document.querySelectorAll('.money[data-ngn]').forEach(function (el) { el.textContent = cur === 'USD' ? el.dataset.usd : el.dataset.ngn; }); };
+  var saved = null;
+  try { saved = localStorage.getItem('tas_currency'); } catch (x) {}
+  var pick = saved || (new URLSearchParams(location.search).get('currency') || '').toUpperCase();
+  if (pick) show(pick);
+  else fetch('/api/geo').then(function (r) { return r.json(); }).then(function (d) { if (d.country && d.country !== 'NG') show('USD'); }).catch(function () {});
+})();
+(function () {
+  try {
+    var from = new URLSearchParams(location.search);
+    document.querySelectorAll('a[data-register]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'));
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (from.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, from.get(k)); });
+      a.setAttribute('href', u.toString());
+    });
+  } catch (x) {}
+})();
+</script>

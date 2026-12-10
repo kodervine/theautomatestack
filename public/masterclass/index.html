@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live masterclass | The Automate Stack</title>
-  <meta name="description" content="Taking you to the live masterclass page.">
+  <title>AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack</title>
+  <meta name="description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
   <link rel="canonical" href="https://www.theautomatestack.com/masterclass/">
   <meta name="robots" content="noindex, nofollow">
   
@@ -14,14 +14,14 @@
 
   <meta property="og:site_name" content="The Automate Stack">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Live masterclass | The Automate Stack">
-  <meta property="og:description" content="Taking you to the live masterclass page.">
+  <meta property="og:title" content="AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack">
+  <meta property="og:description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
   <meta property="og:url" content="https://www.theautomatestack.com/masterclass/">
   <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
   
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Live masterclass | The Automate Stack">
-  <meta name="twitter:description" content="Taking you to the live masterclass page.">
+  <meta name="twitter:title" content="AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack">
+  <meta name="twitter:description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
   <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,49 +30,74 @@
   <link rel="stylesheet" href="/assets/css/brand.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   
-  <noscript><meta http-equiv="refresh" content="1;url=https://luma.com/qeo9xyak"></noscript>
   <script>
 // Not on a local copy of the site, so testing never reaches the real Pixel.
 if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq = function () {}; } else { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
 fbq('init', '1067023309651592');
 fbq('track', 'PageView');
-// Someone clicked through to the live masterclass. Its own event name, so ads can optimise for it without mixing in product page views.
-fbq('trackCustom', 'MasterclassClick', { content_name: 'Live masterclass', content_category: 'masterclass' });
+(function () {
+  var data = {"custom_event":"MasterclassPageView","content_name":"Live masterclass","content_category":"masterclass"};
+  // A page with its own event name (the call and application pages), so ads can optimise for it without mixing in other pages.
+  var customEvent = data.custom_event;
+  delete data.custom_event;
+  if (customEvent) fbq('trackCustom', customEvent, data);
+  // A setup page: tell Meta which product is being viewed.
+  if (data.content_ids) fbq('track', 'ViewContent', data);
+  // A button that names its own event (data-pixel-event), such as the masterclass register button. The page waits a moment so the event is sent before it moves on.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-pixel-event]');
+    if (!el) return;
+    fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    var href = el.tagName === 'A' && el.href;
+    if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      setTimeout(function () { location.href = href; }, 250);
+    }
+  });
+  // Someone presses a buy button, on their way to Selar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn--big');
+    if (a && data.content_ids) fbq('track', 'InitiateCheckout', data);
+  }, { passive: true });
+  // The free-resource form: someone leaves their details to be contacted. Meta calls that a Lead.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('lead-form') || form.__leadSent) return;
+    form.__leadSent = true;
+    e.preventDefault();
+    fbq('track', 'Lead', { content_name: form.elements.freebie ? form.elements.freebie.value : '', content_category: 'free resource' });
+    setTimeout(function () { form.submit(); }, 250); // a moment for the browser to send the event before the page moves on
+  });
+  // The page Selar sends buyers back to after paying. Counted once per visit, and only when a setup is named in the link.
+  var m = /^\/before-you-go\/?$/.test(location.pathname) && new URLSearchParams(location.search).get('setup');
+  if (m) {
+    try { if (sessionStorage.getItem('px-purchase-' + m)) return; sessionStorage.setItem('px-purchase-' + m, '1'); } catch (x) {}
+    fbq('track', 'Purchase', { content_ids: [m], currency: 'NGN', value: 5000 });
+  }
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1067023309651592&amp;ev=PageView&amp;noscript=1"></noscript>
-<script>
-// Send the visitor on to the class page once Meta has had a moment to record the visit.
-// Waits for Meta's script to load, then half a second more. Never longer than 2.5 seconds in total.
-(function () {
-  var link = null;
-  var started = Date.now();
-  var usePixel = Boolean('1067023309651592') && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  function target() {
-    link = link || document.getElementById('go');
-    var url = link ? link.getAttribute('href') : 'https://luma.com/qeo9xyak';
-    try {
-      // Keep the ad's UTM tags so they carry over to the class page.
-      var from = new URLSearchParams(location.search);
-      var to = new URL(url);
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (from.get(k) && !to.searchParams.has(k)) to.searchParams.set(k, from.get(k)); });
-      url = to.toString();
-    } catch (x) {}
-    return url;
-  }
-  function go() { location.replace(target()); }
-  document.addEventListener('DOMContentLoaded', function () {
-    var a = document.getElementById('go');
-    if (a) a.setAttribute('href', target());
-  });
-  if (!usePixel) { document.addEventListener('DOMContentLoaded', go); return; }
-  var loadedAt = 0;
-  (function wait() {
-    var waited = Date.now() - started;
-    if (window.fbq && window.fbq.callMethod && !loadedAt) loadedAt = Date.now();
-    if ((loadedAt && Date.now() - loadedAt >= 500) || waited >= 2500) return go();
-    setTimeout(wait, 100);
-  })();
-})();
+
+  <script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCAIB7JC77U3QQ2A0ITG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
+  <script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Sales pages only. No names, emails or phone numbers are sent: session replay hides everything typed into the form.
+posthog.init('phc_i338oEj20c8rZIjqCCyi2LSSF4m1mJHGs0szgLBUspe', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true, session_recording: { maskAllInputs: true } });
+// Named clicks that leave the site, so the funnel shows them: the buy button (to Selar) and the booking link.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  if (a.href.indexOf('selar.com') !== -1) posthog.capture('kit_buy_click', { page: location.pathname });
+  else if (a.id === 'apply-call-btn') posthog.capture('apply_call_click');
+  else if (a.id === 'apply-whatsapp') posthog.capture('apply_whatsapp_click');
+}, { passive: true });
 </script>
 
 </head>
@@ -85,18 +110,74 @@ fbq('trackCustom', 'MasterclassClick', { content_name: 'Live masterclass', conte
       <img src="/assets/img/logo.png" alt="The Automate Stack logo" width="36" height="36">
       <span>theautomatestack</span>
     </span>
+    <p class="header-price">Free live masterclass</p>
   </div>
+  <div class="price-band">Free live masterclass</div>
 </header>
 
   <main id="main">
 <section class="hero sales-hero hero--stack">
   <div class="wrap hero-stack">
-    <p class="callout">Live masterclass</p>
-    <h1>Taking you to the class page</h1>
-    <p class="lead">One moment. If nothing happens, press the button.</p>
-    <p class="actions"><a id="go" class="btn btn--big" href="https://luma.com/qeo9xyak" rel="noopener">Continue to the class page</a></p>
+    <p class="callout">Free live masterclass</p>
+    <h1>Do not go into the new year using AI only for captions and images</h1>
+    <p class="lead">AI Literacy for Non-technical Business Owners, Vol. 1. Sunday 27 December, 8 PM Lagos time. I am a software engineer, and I will show you live what AI can do for your Instagram business. We build the setup together. No coding.</p>
+    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="https://luma.com/qeo9xyak" rel="noopener">Register free</a></p>
   </div>
 </section>
+
+<section class="section" id="inside">
+  <div class="wrap read-wide prose reveal">
+    <h2>What I will show you</h2>
+    <p>If you promote your business on Instagram, this is what we cover:</p>
+    <ul class="tick-list">
+      <li><strong>Your posts.</strong> Which ones are working, so you can repeat them.</li>
+      <li><strong>Your ads.</strong> How AI creates them, then pulls the results and shows which ones are performing.</li>
+      <li><strong>Your income and expenses.</strong> Sorted for you, automatically.</li>
+    </ul>
+    <p>We build the setup together, live. Zero coding is required.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="offer">
+  <div class="wrap read-wide prose reveal">
+    <h2>What happens at the end</h2>
+    <p>At the end of the class, I will also show you my done-for-you setup. I connect the apps you already use, so you see what each person finished, which ads sell, and your real profit without asking on WhatsApp.</p>
+    <p><strong>Pricing:</strong> setups start from <span class="money" data-ngn="₦200,000" data-usd="$200">₦200,000</span>.</p>
+    <p>Spots are limited. It is built for business owners who pay a team. If you work alone, the class is still for you.</p>
+    <p><strong>You do not have to buy anything to join.</strong></p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap band">
+    <h2>Register for Sunday 27 December, 8 PM Lagos time</h2>
+    <p>It is free.</p>
+    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="https://luma.com/qeo9xyak" rel="noopener">Register free</a></p>
+  </div>
+</section>
+
+<script>
+// Keep the ad's UTM tags on the way to Luma.
+(function () {
+  // Naira in Nigeria, dollars elsewhere, the same way /book does it.
+  var show = function (cur) { document.querySelectorAll('.money[data-ngn]').forEach(function (el) { el.textContent = cur === 'USD' ? el.dataset.usd : el.dataset.ngn; }); };
+  var saved = null;
+  try { saved = localStorage.getItem('tas_currency'); } catch (x) {}
+  var pick = saved || (new URLSearchParams(location.search).get('currency') || '').toUpperCase();
+  if (pick) show(pick);
+  else fetch('/api/geo').then(function (r) { return r.json(); }).then(function (d) { if (d.country && d.country !== 'NG') show('USD'); }).catch(function () {});
+})();
+(function () {
+  try {
+    var from = new URLSearchParams(location.search);
+    document.querySelectorAll('a[data-register]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'));
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (from.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, from.get(k)); });
+      a.setAttribute('href', u.toString());
+    });
+  } catch (x) {}
+})();
+</script>
 
   </main>
   <footer class="sales-footer">

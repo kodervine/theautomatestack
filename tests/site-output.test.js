@@ -59,17 +59,22 @@ test("vercel.json sets Vary: Accept on every page", () => {
   assert.ok(rule.headers.some((h) => h.key === "Vary" && /Accept/.test(h.value)));
 });
 
-test("/masterclass/ is a bridge page: Meta Pixel fires, then it forwards to the Luma link from config, not indexed", () => {
+test("/masterclass/ (bridge or landing): points to the Luma link from config, Meta Pixel on it, not indexed, no server redirect", () => {
   const html = read("masterclass/index.html");
+  const mc = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "config", "masterclass.json"), "utf8"));
   assert.ok(site.masterclass_url, "config/site.json needs masterclass_url");
   assert.ok(html.includes(site.masterclass_url), "the page links to masterclass_url");
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.ok(html.includes(`fbq('init', '${site.meta_pixel_id}')`), "the Pixel starts");
   assert.match(html, /fbq\('track', 'PageView'\)/);
-  assert.match(html, /fbq\('trackCustom', 'MasterclassClick'/, "its own event, not ViewContent, which the product pages also send");
-  assert.doesNotMatch(html, /fbq\('track', 'ViewContent'/);
-  assert.match(html, /location\.replace\(/, "the page forwards the visitor");
-  assert.match(html, /<noscript><meta http-equiv="refresh"/, "it still works with scripts off");
+  assert.doesNotMatch(html, /"content_ids"/, "no product ids, so the shared Pixel code does not send ViewContent, which the product pages also send");
+  if (mc.status === "ready") {
+    assert.match(html, /"custom_event":"MasterclassPageView"/, "the landing page names its arrival event");
+  } else {
+    assert.match(html, /fbq\('trackCustom', 'MasterclassClick'/, "the bridge sends its own event");
+    assert.match(html, /location\.replace\(/, "the page forwards the visitor");
+    assert.match(html, /<noscript><meta http-equiv="refresh"/, "it still works with scripts off");
+  }
   assert.doesNotMatch(read("sitemap.xml"), /\/masterclass\//, "not in the sitemap");
   const vercel = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "vercel.json"), "utf8"));
   assert.ok(!vercel.redirects.some((r) => /^\/masterclass/.test(r.source)), "a server redirect would skip the page and the Pixel");
@@ -91,4 +96,21 @@ test("/book/ and /apply/ send their own Pixel event on arrival, and the Pixel pa
     assert.ok(html.includes(`"custom_event":"${name}"`), `${f} names its event ${name}`);
     assert.match(html, /fbq\('trackCustom', customEvent, data\)/, `${f} fires it as a custom event`);
   }
+});
+
+test("/masterclass/ follows config/masterclass.json: draft keeps the bridge page, ready shows the landing page with the setup price from apply.json", () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "config", "masterclass.json"), "utf8"));
+  const apply = JSON.parse(fs.readFileSync(path.join(PUBLIC, "..", "config", "apply.json"), "utf8"));
+  const html = read("masterclass/index.html");
+  if (cfg.status === "ready") {
+    assert.ok(Number(apply.min_setup_ngn) > 0, "a ready page needs min_setup_ngn in config/apply.json");
+    assert.ok(html.includes("\u20a6" + Number(apply.min_setup_ngn).toLocaleString("en-US")), "the starting price from config is on the page");
+    assert.match(html, /data-pixel-event="MasterclassClick"/, "the register button sends its own event");
+    assert.doesNotMatch(html, /location\.replace\(/, "the landing page does not jump away on its own");
+    assert.doesNotMatch(html, /\[CHINENYE/, "no placeholder is left on the live page");
+  } else {
+    assert.match(html, /location\.replace\(/, "while draft, the quick bridge page stays live");
+    assert.doesNotMatch(html, /Pricing:/, "no price on the page until it is ready");
+  }
+  assert.match(read("index.html"), /\[data-pixel-event\]/, "the Pixel partial handles buttons that name an event");
 });
