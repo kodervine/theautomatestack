@@ -287,7 +287,9 @@ function masterclassEntries({ site, drafts }) {
       extra: {
         header_note: "Free live masterclass",
         class_name: cfg.class_name,
-        class_when: cfg.class_when,
+        class_date: cfg.class_date,
+        class_time: cfg.class_time,
+        class_when: `${cfg.class_date}, ${cfg.class_time}`,
         min_setup_price_html: dualMoney(applyCfg.min_setup_ngn, kitRate(readStarterKit())),
         pixel_json: JSON.stringify({ custom_event: "MasterclassPageView", content_name: "Live masterclass", content_category: "masterclass" }).replace(/</g, "\\u003c"),
       },
