@@ -1,7 +1,7 @@
 <section class="hero sales-hero apply-hero">
   <div class="wrap hero-stack">
     <h1 class="h1-long">You <span class="h1-mark h1-accent">pay a team</span> and still <span class="h1-mark h1-accent">chase them for updates.</span> See how much money that costs you <span class="h1-mark h1-accent">every year.</span></h1>
-    <p class="lead">I connect the apps you already use, so you see what each person finished, which ads sell, and your real profit without asking on WhatsApp.</p>
+    <p class="lead">I build the dashboard that shows which of your ads work, which posts get attention and your real profit. You also get a daily recap of what each staff member finished, so you stop asking on WhatsApp. It all sits in your own Google Drive and Notion, and I train your team to run it.</p>
     <p class="actions"><a class="btn btn--big" href="#cost">{{calc_cta}}</a></p>
   </div>
 </section>
@@ -29,15 +29,17 @@
 
 <section class="section">
   <div class="wrap read-wide prose reveal">
-    <h2>What changes after the setup</h2>
+    <h2>What you get</h2>
+    <p>Built inside the apps you already use:</p>
     <ul class="tick-list">
-      <li><strong>You stop chasing.</strong> A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.</li>
-      <li><strong>You know which ads to keep.</strong> Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.</li>
-      <li><strong>You know which posts work.</strong> Your post numbers land in the same dashboard, so you see which posts bring engagement and customers, and your team makes more of them.</li>
-      <li><strong>You know your real profit any day.</strong> Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.</li>
-      <li><strong>Your setup stays when staff leave.</strong> Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.</li>
-      <li><strong>Your team runs it, not you.</strong> I train your staff to use every part of it, so the work moves while you step back.</li>
+      <li><strong>A daily staff recap.</strong> Every evening one message lists what each person finished and what is stuck, so you stop asking on WhatsApp.</li>
+      <li><strong>An ads dashboard.</strong> Your Meta ad results land in a sheet every week: spend, clicks and cost per click for each ad. You see which ads to keep and which to switch off.</li>
+      <li><strong>A posts dashboard.</strong> Views, reach and reactions for each channel, in one place. You see which posts people respond to, and your team makes more of those.</li>
+      <li><strong>An income dashboard.</strong> Bank alerts and expenses sort themselves into one sheet as they arrive. You can read your profit on any day, not only at month-end.</li>
+      <li><strong>Instructions that stay.</strong> Your processes and trackers live in your own Google Drive and Notion. When a staff member leaves, the next hire picks up from the same files.</li>
+      <li><strong>A team that can run it.</strong> Your staff are trained on every part, so the work keeps moving without you.</li>
     </ul>
+    {{{dashboards_html}}}
     <p class="actions apply-cta"><a class="btn btn--big" href="#application">{{apply_start_cta}}</a></p>
   </div>
 </section>
@@ -108,8 +110,8 @@
       </div>
 
       <div class="apply-step" data-step="2" id="apply-step2" hidden>
-      <h3 class="apply-step-title">One last step before you book a call</h3>
-      <p class="apply-step-label">This helps me understand where you are at and how I can help you once we jump on a call.</p>
+      <h3 class="apply-step-title">Three quick questions before you book a call</h3>
+      <p class="apply-step-label">These show whether a call is worth your time. The next page is your calendar.</p>
       <fieldset>
         <legend>1. How many staff or VAs work in your business?</legend>
         <label class="pill"><input type="radio" name="staff" value="none" required> None, I work alone</label>
@@ -121,37 +123,13 @@
       </fieldset>
 
       <fieldset>
-        <legend>Which weekly tasks are slowing you down most? Pick all that apply.</legend>
-        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="money"> Tracking money and bank alerts</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="reports"> Getting updates and reports from staff</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="instructions"> Repeating the same instructions</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="replies"> Client replies and follow-ups</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="invoices"> Chasing unpaid invoices</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="content"> Content and posting</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="video"> Video editing</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="ads"> Running ads and tracking the results</label>
-        <label class="pill"><input type="checkbox" name="tasks" value="other"> Something else</label>
-        <label class="tasks-other" hidden>What else is slowing you down?
-          <input type="text" name="tasks_other" maxlength="200">
-        </label>
-        <span class="field-error" data-error="tasks" hidden></span>
-      </fieldset>
-
-      <fieldset class="levels">
-        <legend>2. Where is your business today? Pick 1 to 5 on the scale.</legend>
-{{#each levels_today}}        <label class="level"><input type="radio" name="today" value="{{n}}" required> <span><strong>{{n}}.</strong> {{text}}</span></label>
-{{/each}}        <span class="field-error" data-error="today" hidden></span>
-      </fieldset>
-
-      <fieldset>
-        <legend>3. How much revenue does your business make a month?</legend>
+        <legend>2. How much revenue does your business make a month?</legend>
 {{#each revenue_options}}        <label class="pill"><input type="radio" name="revenue" value="{{id}}" required> {{{html}}}</label>
 {{/each}}        <span class="field-error" data-error="revenue" hidden></span>
       </fieldset>
 
       <fieldset>
-        <legend>4. The investment for the setup starts from {{{min_setup_html}}}. Is this something you are ready to start now?</legend>
+        <legend>3. The investment for the setup starts from {{{min_setup_html}}}. Is this something you are ready to start now?</legend>
         <p class="field-note">Every setup is custom built for your business, so the exact scope and price are agreed on the call.</p>
         <label class="pill"><input type="radio" name="budget" value="ready" required> Yes, I can start now</label>
         <label class="pill"><input type="radio" name="budget" value="no"> I am interested, but I do not have the budget yet</label>

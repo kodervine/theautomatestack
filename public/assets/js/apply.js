@@ -66,8 +66,6 @@ if (fileVideo) initFileVideo(fileVideo);
 // ---------------------------------------------------------------- the form
 const status = document.getElementById("apply-status");
 const button = form.querySelector('button[type="submit"]');
-const tasksOtherBox = form.querySelector(".tasks-other");
-form.querySelector('input[name="tasks"][value="other"]').addEventListener("change", (e) => { tasksOtherBox.hidden = !e.target.checked; });
 
 /** Marks each answer the server sent back. Returns the messages that have no place on the form, so they can be shown in the status line. */
 function showErrors(errors) {
@@ -114,8 +112,8 @@ form.addEventListener("change", clearError);
 function values() {
   const fd = new FormData(form);
   return {
-    name: fd.get("name"), email: fd.get("email"), whatsapp: fd.get("whatsapp"), staff: fd.get("staff"), tasks: fd.getAll("tasks"), tasks_other: fd.get("tasks_other"),
-    today: fd.get("today"), revenue: fd.get("revenue"), budget: fd.get("budget"),
+    name: fd.get("name"), email: fd.get("email"), whatsapp: fd.get("whatsapp"), staff: fd.get("staff"),
+    revenue: fd.get("revenue"), budget: fd.get("budget"),
     website: fd.get("website"),
     watched_seconds: Math.floor(state.maxWatched), cost: readCost(),
   };
@@ -190,6 +188,8 @@ continueBtn.addEventListener("click", async () => {
     pixel("Lead");
     tiktok("SubmitForm");
     track("apply_step1_done");
+    // The before-your-call page fills in the email from here, so nothing personal goes in a link.
+    try { sessionStorage.setItem("apply_email", String(v.email || "").trim().toLowerCase()); sessionStorage.setItem("apply_name", String(v.name || "").trim()); } catch { /* private mode: they type it */ }
     log("step 1 done");
     step1.querySelectorAll("input").forEach((i) => { i.readOnly = true; });
     continueBtn.hidden = true;

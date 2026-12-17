@@ -1,0 +1,47 @@
+<section class="hero sales-hero apply-hero">
+  <div class="wrap hero-stack">
+    <h1>Two quick questions before your call</h1>
+    <p class="lead">It takes about a minute. Your answers mean the call goes straight to your business.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="prepare">
+  <div class="wrap read-wide">
+    <form class="apply-form" id="prepare-form" method="post" action="/api/apply-details" novalidate>
+      <label id="prepare-email-label">Email address you booked with
+        <input type="email" name="email" required maxlength="200" autocomplete="email">
+        <span class="field-error" data-error="email" hidden></span>
+      </label>
+
+      <fieldset>
+        <legend>1. Which weekly tasks are slowing you down most? Pick all that apply.</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
+{{#each prepare_tasks}}        <label class="pill"><input type="checkbox" name="tasks" value="{{id}}"> {{label}}</label>
+{{/each}}        <label class="tasks-other" hidden>What else is slowing you down?
+          <input type="text" name="tasks_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tasks" hidden></span>
+      </fieldset>
+
+      <fieldset class="levels">
+        <legend>2. Where is your business today? Pick 1 to 5 on the scale.</legend>
+{{#each levels_today}}        <label class="level"><input type="radio" name="today" value="{{n}}" required> <span><strong>{{n}}.</strong> {{text}}</span></label>
+{{/each}}        <span class="field-error" data-error="today" hidden></span>
+      </fieldset>
+
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button class="btn btn--big" type="submit">Send my answers</button>
+      <p class="form-status" id="prepare-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="prepare-done" hidden tabindex="-1">
+      <p>Thank you<span data-name-wrap hidden>, <span data-name></span></span>. I will read your answers before we talk.</p>
+      <p class="actions"><a class="btn btn--big" href="{{call_url}}" target="_blank" rel="noopener">Book or change your call time<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="/assets/js/apply-prepare.js"></script>

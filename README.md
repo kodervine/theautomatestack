@@ -73,6 +73,8 @@ When someone submits the form, `api/lead.js` adds a row to your Notion **Leads**
 2. Open the **Leads** database in Notion, click `...` > Connections, and add that integration. Do not give it access to anything else.
 3. In Vercel, add `NOTION_LEADS_TOKEN` with that token. Redeploy.
 
+**Before-your-call link (optional):** add `PREPARE_SECRET` in Vercel, any long random string. The emailed link to `/apply/prepare/` then carries a code instead of the email, and the page finds the person in Notion by it. In Resend, put `{{{prepareUrl}}}` in the email. Without the secret the link has no code and people type their email.
+
 The Leads database now has an **Email** column, which the form fills. If a save ever fails the visitor still gets their download, and the error shows in Vercel's function logs.
 
 ## The blog

@@ -1,0 +1,29 @@
+{
+  "_help": "The dashboard pictures on /apply: short scrolling GIFs cut from real screen recordings in public/assets/img/dashboards/. Names and other personal details are not shown in any of them (the clips stop before the tables that list people). To change one, cut a new GIF and replace the file.",
+  "shots": [
+    {
+      "file": "income-dashboard.gif",
+      "title": "Income dashboard running right now",
+      "alt": "Scrolling view of an income dashboard showing money in, money out, what is left over, the share kept, a day-by-day chart and where the money went.",
+      "caption": "Know your profit for any date range without manually calculating. Also know the best performing orders."
+    },
+    {
+      "file": "ads-dashboard.gif",
+      "title": "Ad dashboard running right now",
+      "alt": "Scrolling view of a Meta ads dashboard showing spend, impressions, link clicks, landing page views, checkouts, purchases and spend per ad.",
+      "caption": "Know which ad creatives are performing better, so you can recreate them."
+    },
+    {
+      "file": "social-dashboard.gif",
+      "title": "Social media dashboard running right now",
+      "alt": "Scrolling view of a social media dashboard showing views, engagement, posts, views by day, results by channel and the top posts.",
+      "caption": "Know what performed and what to recreate."
+    },
+    {
+      "file": "ads-setup.gif",
+      "title": "AI sets up your Meta ads for you",
+      "alt": "Screen recording of Meta Ads Manager with Claude beside it, filling in an ad's text and creative settings while the owner only types 'Yes please'.",
+      "caption": "Running ads, or thinking of it? Claude sets up your Meta ads inside Ads Manager, so you never type the settings yourself."
+    }
+  ]
+}

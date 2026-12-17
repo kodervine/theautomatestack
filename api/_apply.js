@@ -1,8 +1,25 @@
 // Shared logic for the /apply form. Files starting with _ are not routes.
 // Pure functions, so tests can check validation and routing without Notion.
+import { createHmac } from "node:crypto";
 import applyCfg from "../config/apply.json" with { type: "json" };
 import site from "../config/site.json" with { type: "json" };
 import kit from "../config/starter-kit.json" with { type: "json" };
+
+/**
+ * The random-looking code in the before-your-call link, made from the email and PREPARE_SECRET (set in Vercel).
+ * It keeps the email out of the link. With no secret set it is empty and the link has no code.
+ */
+export function prepKey(email, secret = process.env.PREPARE_SECRET) {
+  if (!secret || !email) return "";
+  return createHmac("sha256", secret).update(String(email).trim().toLowerCase()).digest("hex").slice(0, 24);
+}
+export const PREP_KEY_LABEL = "Prep key: ";
+/** The /apply/prepare/ link for one person. */
+export function prepareUrl(email) {
+  const key = prepKey(email);
+  return `${site.site_url}/apply/prepare/${key ? `?k=${key}` : ""}`;
+}
+const keyLine = (email) => (prepKey(email) ? `\n${PREP_KEY_LABEL}${prepKey(email)}` : "");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const STAFF = { none: "None, works alone", "1": "1", "2": "2", "3-4": "3 to 4", "5+": "5 or more" };
@@ -77,13 +94,39 @@ export function validateApplication(body = {}) {
   if (!EMAIL_RE.test(email)) errors.email = "Please check your email address.";
   if (!/^\+?[0-9 ()-]{7,30}$/.test(whatsapp)) errors.whatsapp = "Please add your WhatsApp number, starting with + and your country code.";
   if (!Object.hasOwn(STAFF, staff)) errors.staff = "Please pick how many staff you have.";
-  if (!tasks.length) errors.tasks = "Please pick at least one task.";
-  if (![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";
+  // The tasks and the 1 to 5 scale are asked after booking, on /apply/prepare/, so they are optional here.
+  if (body.today != null && body.today !== "" && ![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";
   if (!Object.hasOwn(REVENUES, revenue)) errors.revenue = "Please pick your monthly revenue.";
   if (!Object.hasOwn(BUDGETS, budget)) errors.budget = "Please pick one answer.";
 
   const ok = Object.keys(errors).length === 0;
-  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today, revenue, budget, watched, cost } : null };
+  return { ok, errors, value: ok ? { name, email, whatsapp, staff, tasks, tasksOther, today: today || 0, revenue, budget, watched, cost } : null };
+}
+
+/** The before-your-call page (/apply/prepare/): the questions that used to sit before the calendar. Returns { ok, errors, value }. */
+export function validateDetails(body = {}) {
+  const errors = {};
+  const name = clean(body.name, 100);
+  const email = clean(body.email, 200).toLowerCase();
+  const tasks = (Array.isArray(body.tasks) ? body.tasks : [body.tasks]).filter((t) => Object.hasOwn(TASKS, t));
+  const tasksOther = clean(body.tasks_other, 200);
+  const today = Number(body.today);
+  const key = /^[a-f0-9]{24}$/.test(String(body.key || "")) ? String(body.key) : "";
+  if (!key && !EMAIL_RE.test(email)) errors.email = "Please check your email address.";
+  if (!tasks.length) errors.tasks = "Please pick at least one task.";
+  if (![1, 2, 3, 4, 5].includes(today)) errors.today = "Please pick where your business is today.";
+  const ok = Object.keys(errors).length === 0;
+  return { ok, errors, value: ok ? { name, email, key, tasks, tasksOther, today } : null };
+}
+
+/** The Notion text added to the person's row when they answer the before-your-call questions. */
+export function detailsNotes(v) {
+  const level = (n) => `${n}. ${applyCfg.levels[n - 1]}`;
+  return [
+    "Before-your-call answers:",
+    `Slowing them down: ${v.tasks.map((t) => (t === "other" && v.tasksOther ? `Something else (${v.tasksOther})` : TASKS[t])).join(", ")}`,
+    `Today: ${level(v.today)}`,
+  ].join("\n");
 }
 
 /** Step 1 of the form: just name, email and WhatsApp. Returns { ok, errors, value }. */
@@ -119,13 +162,13 @@ export function applicationNotes(v, { tag }) {
     `Done-for-you application. Route: ${tag}.`,
     `WhatsApp: ${v.whatsapp}`,
     `Staff or VAs: ${STAFF[v.staff]}`,
-    `Slowing them down: ${v.tasks.map((t) => (t === "other" && v.tasksOther ? `Something else (${v.tasksOther})` : TASKS[t])).join(", ")}`,
-    `Today: ${level(v.today)}`,
+    v.tasks.length ? `Slowing them down: ${v.tasks.map((t) => (t === "other" && v.tasksOther ? `Something else (${v.tasksOther})` : TASKS[t])).join(", ")}` : "Slowing them down: not answered yet, asked on /apply/prepare/ after booking",
+    v.today ? `Today: ${level(v.today)}` : "Today: not answered yet",
     `Monthly revenue: ${REVENUES[v.revenue]}`,
     `Setup minimum (${minSetupLabel()}): ${BUDGETS[v.budget]}`,
     v.cost && v.cost.yearly ? `Their calculator: ${money(v.cost.monthly, v.cost.currency)} a month, ${money(v.cost.yearly, v.cost.currency)} a year` : "Calculator: not used",
     `Video watched: ${v.watched} seconds`,
-  ].join("\n");
+  ].join("\n") + keyLine(v.email);
 }
 
 /**
@@ -144,6 +187,7 @@ export function applyEventPayload(v, { tag, month, nextMonth }) {
     costLine,
     callUrl: applyCfg.call_url || "",
     kitUrl: site.site_url + applyCfg.kit_path,
+    prepareUrl: prepareUrl(v.email),
     whatsappUrl: site.whatsapp_url || "",
     guaranteeDays: String(kit.guarantee_days || ""),
     month,
@@ -156,6 +200,7 @@ export function applyStartedPayload(v) {
   return {
     firstName: v.name.split(" ")[0],
     applyUrl: `${site.site_url}/apply/#application`,
+    prepareUrl: prepareUrl(v.email),
     kitUrl: site.site_url + applyCfg.kit_path,
     whatsappUrl: site.whatsapp_url || "",
   };

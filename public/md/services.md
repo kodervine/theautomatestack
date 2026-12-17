@@ -45,7 +45,7 @@ On the form you pick where your business is today. These are the five stages.
 3.  If we are a fit, I walk you through the exact scope on the call and how we can work together.
 4.  I build the workflows myself and train your staff directly, so nothing breaks after handoff.
 
-## Real systems running right now
+## Don't take it from me. Hear from others.
 
 A WhatsApp chat. The student writes: It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I'm lazy. For it to even read my dashboard and the charts too. I'm super impressed. Chinenye replies: Yesss, it's the intelligence for me oo. It knew you already had formulars and it updated accordingly.
 

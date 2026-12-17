@@ -78,3 +78,46 @@ export async function upsertApplyLead({ name, email, source, interestedIn, notes
   await saveLead({ name, email, source, interestedIn, notes });
   return "created";
 }
+
+/**
+ * Adds text to the Notes of a person's most recent Leads row (the before-your-call answers).
+ * If there is no row for that email, a new one is made so the answers are never lost.
+ */
+export async function appendLeadNotes({ name, email, text, source = "Apply page", interestedIn = "Done-for-you" }) {
+  const dataSourceId = process.env.NOTION_LEADS_DATA_SOURCE_ID || LEADS_DATA_SOURCE_ID;
+  const found = await notion(`data_sources/${dataSourceId}/query`, {
+    filter: { property: "Email", email: { equals: email } },
+    sorts: [{ timestamp: "created_time", direction: "descending" }],
+    page_size: 1,
+  });
+  const row = found.results[0];
+  if (!row) {
+    await saveLead({ name: name || "Applicant", email, source, interestedIn, notes: text });
+    return "created";
+  }
+  const old = row.properties?.Notes?.rich_text?.map((t) => t.plain_text).join("") || "";
+  const room = 1900 - text.length - 2;
+  const kept = old.length > room ? old.slice(0, Math.max(0, room)) : old;
+  await notion(`pages/${row.id}`, { properties: { Notes: { rich_text: [{ text: { content: `${kept}\n\n${text}`.trim().slice(0, 1900) } }] } } }, "PATCH");
+  return "updated";
+}
+
+/**
+ * Adds text to the Notes of the Leads row that holds this "Prep key: <code>" line (see prepKey in _apply.js).
+ * Returns "updated", or "missing" when no row has the code, so the caller can ask for the email instead.
+ */
+export async function appendLeadNotesByKey({ key, text }) {
+  const dataSourceId = process.env.NOTION_LEADS_DATA_SOURCE_ID || LEADS_DATA_SOURCE_ID;
+  const found = await notion(`data_sources/${dataSourceId}/query`, {
+    filter: { property: "Notes", rich_text: { contains: `Prep key: ${key}` } },
+    sorts: [{ timestamp: "created_time", direction: "descending" }],
+    page_size: 1,
+  });
+  const row = found.results[0];
+  if (!row) return "missing";
+  const old = row.properties?.Notes?.rich_text?.map((t) => t.plain_text).join("") || "";
+  const room = 1900 - text.length - 2;
+  const kept = old.length > room ? old.slice(0, Math.max(0, room)) : old;
+  await notion(`pages/${row.id}`, { properties: { Notes: { rich_text: [{ text: { content: `${kept}\n\n${text}`.trim().slice(0, 1900) } }] } } }, "PATCH");
+  return "updated";
+}

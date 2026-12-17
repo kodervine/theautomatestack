@@ -3,7 +3,7 @@
 // tells Resend, so someone who stops here still gets the reminder emails. The rest of the form goes to /api/apply.
 import { upsertApplyLead, STARTED_PREFIX } from "./_notion.js";
 import { rateLimited, sendJson, readBody } from "./_quickclass.js";
-import { validateContact, applyStartedPayload } from "./_apply.js";
+import { validateContact, applyStartedPayload, prepKey, PREP_KEY_LABEL } from "./_apply.js";
 import { sendResendEvent } from "./_resend.js";
 
 export default async function handler(req, res) {
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
       source: "Apply page",
       interestedIn: "Done-for-you",
       notes: `${STARTED_PREFIX}. Step 1 only, the questions are not answered yet.
-WhatsApp: ${value.whatsapp}`,
+WhatsApp: ${value.whatsapp}${prepKey(value.email) ? `\n${PREP_KEY_LABEL}${prepKey(value.email)}` : ""}`,
     });
   } catch (err) {
     // The visitor still moves on to step 2. The error shows in Vercel's function logs.

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before your call | The Automate Stack</title>
+  <meta name="description" content="Two quick questions so the call goes straight to your business.">
+  <link rel="canonical" href="https://www.theautomatestack.com/apply/prepare/">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="The Automate Stack Blog" href="https://www.theautomatestack.com/blog/rss.xml">
+
+  <meta property="og:site_name" content="The Automate Stack">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Before your call | The Automate Stack">
+  <meta property="og:description" content="Two quick questions so the call goes straight to your business.">
+  <meta property="og:url" content="https://www.theautomatestack.com/apply/prepare/">
+  <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Before your call | The Automate Stack">
+  <meta name="twitter:description" content="Two quick questions so the call goes straight to your business.">
+  <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Lato:wght@400;700&amp;family=Poppins:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/brand.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  
+  <script>
+// Not on a local copy of the site, so testing never reaches the real Pixel.
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq = function () {}; } else { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
+fbq('init', '1067023309651592');
+fbq('track', 'PageView');
+(function () {
+  var data = {};
+  // A page with its own event name (the call and application pages), so ads can optimise for it without mixing in other pages.
+  var customEvent = data.custom_event;
+  delete data.custom_event;
+  if (customEvent) fbq('trackCustom', customEvent, data);
+  // A setup page: tell Meta which product is being viewed.
+  if (data.content_ids) fbq('track', 'ViewContent', data);
+  // A button that names its own event (data-pixel-event), such as the masterclass register button. The page waits a moment so the event is sent before it moves on.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-pixel-event]');
+    if (!el) return;
+    fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    var href = el.tagName === 'A' && el.href;
+    if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      setTimeout(function () { location.href = href; }, 250);
+    }
+  });
+  // Someone presses a buy button, on their way to Selar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn--big');
+    if (a && data.content_ids) fbq('track', 'InitiateCheckout', data);
+  }, { passive: true });
+  // The free-resource form: someone leaves their details to be contacted. Meta calls that a Lead.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('lead-form') || form.__leadSent) return;
+    form.__leadSent = true;
+    e.preventDefault();
+    fbq('track', 'Lead', { content_name: form.elements.freebie ? form.elements.freebie.value : '', content_category: 'free resource' });
+    setTimeout(function () { form.submit(); }, 250); // a moment for the browser to send the event before the page moves on
+  });
+  // The page Selar sends buyers back to after paying. Counted once per visit, and only when a setup is named in the link.
+  var m = /^\/before-you-go\/?$/.test(location.pathname) && new URLSearchParams(location.search).get('setup');
+  if (m) {
+    try { if (sessionStorage.getItem('px-purchase-' + m)) return; sessionStorage.setItem('px-purchase-' + m, '1'); } catch (x) {}
+    fbq('track', 'Purchase', { content_ids: [m], currency: 'NGN', value: 5000 });
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1067023309651592&amp;ev=PageView&amp;noscript=1"></noscript>
+
+  <script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCAIB7JC77U3QQ2A0ITG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
+  <script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Sales pages only. No names, emails or phone numbers are sent: session replay hides everything typed into the form.
+posthog.init('phc_i338oEj20c8rZIjqCCyi2LSSF4m1mJHGs0szgLBUspe', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only', capture_pageview: true, capture_pageleave: true, session_recording: { maskAllInputs: true } });
+// Named clicks that leave the site, so the funnel shows them: the buy button (to Selar) and the booking link.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  if (a.href.indexOf('selar.com') !== -1) posthog.capture('kit_buy_click', { page: location.pathname });
+  else if (a.id === 'apply-call-btn') posthog.capture('apply_call_click');
+  else if (a.id === 'apply-whatsapp') posthog.capture('apply_whatsapp_click');
+}, { passive: true });
+</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <header class="site-header site-header--sales">
+  <div class="wrap">
+    <span class="brand">
+      <img src="/assets/img/logo.png" alt="The Automate Stack logo" width="36" height="36">
+      <span>theautomatestack</span>
+    </span>
+    <p class="header-price">Before your call</p>
+  </div>
+  <div class="price-band">Before your call</div>
+</header>
+
+  <main id="main">
+<section class="hero sales-hero apply-hero">
+  <div class="wrap hero-stack">
+    <h1>Two quick questions before your call</h1>
+    <p class="lead">It takes about a minute. Your answers mean the call goes straight to your business.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="prepare">
+  <div class="wrap read-wide">
+    <form class="apply-form" id="prepare-form" method="post" action="/api/apply-details" novalidate>
+      <label id="prepare-email-label">Email address you booked with
+        <input type="email" name="email" required maxlength="200" autocomplete="email">
+        <span class="field-error" data-error="email" hidden></span>
+      </label>
+
+      <fieldset>
+        <legend>1. Which weekly tasks are slowing you down most? Pick all that apply.</legend>
+        <label class="pill pill--all"><input type="checkbox" data-select-all="tasks"> Select all</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="money"> Tracking money and bank alerts</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="reports"> Getting updates and reports from staff</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="instructions"> Repeating the same instructions</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="replies"> Client replies and follow-ups</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="invoices"> Chasing unpaid invoices</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="content"> Content and posting</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="video"> Video editing</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="ads"> Running ads and tracking the results</label>
+        <label class="pill"><input type="checkbox" name="tasks" value="other"> Something else</label>
+        <label class="tasks-other" hidden>What else is slowing you down?
+          <input type="text" name="tasks_other" maxlength="200">
+        </label>
+        <span class="field-error" data-error="tasks" hidden></span>
+      </fieldset>
+
+      <fieldset class="levels">
+        <legend>2. Where is your business today? Pick 1 to 5 on the scale.</legend>
+        <label class="level"><input type="radio" name="today" value="1" required> <span><strong>1.</strong> Everything is in my head and in chats. Staff wait for me. I chase updates.</span></label>
+        <label class="level"><input type="radio" name="today" value="2" required> <span><strong>2.</strong> We have tools, but my staff or I move data by hand: spreadsheets, copy and paste.</span></label>
+        <label class="level"><input type="radio" name="today" value="3" required> <span><strong>3.</strong> Staff use AI on their own. Everyone does it differently and nothing is shared.</span></label>
+        <label class="level"><input type="radio" name="today" value="4" required> <span><strong>4.</strong> One shared AI workspace holds my business context and SOPs. Staff run tasks from it. I review.</span></label>
+        <label class="level"><input type="radio" name="today" value="5" required> <span><strong>5.</strong> Apps are connected. Reports and follow-ups arrive without chasing. A new staff member can take over without retraining.</span></label>
+        <span class="field-error" data-error="today" hidden></span>
+      </fieldset>
+
+
+      <div class="visually-hidden" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button class="btn btn--big" type="submit">Send my answers</button>
+      <p class="form-status" id="prepare-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="prepare-done" hidden tabindex="-1">
+      <p>Thank you<span data-name-wrap hidden>, <span data-name></span></span>. I will read your answers before we talk.</p>
+      <p class="actions"><a class="btn btn--big" href="https://calendar.app.google/VTmUQAoJ5g2kgMSQ7" target="_blank" rel="noopener">Book or change your call time<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="/assets/js/apply-prepare.js"></script>
+
+  </main>
+  <footer class="sales-footer">
+  <p>Questions? <a href="mailto:support@theautomatestack.com">support@theautomatestack.com</a></p>
+  <p>&copy; 2026 The Automate Stack. All rights reserved. <a href="/privacy/">Privacy note</a></p>
+  <p>Registered with the Corporate Affairs Commission of Nigeria. Business Name No. 9841634.</p>
+  <div class="sales-disclaimer">
+    <p>Any examples of time or money on this page are only illustrations, not promises or estimates of what you will earn or save. Individual results will always vary and depend on your own situation, effort and skills.</p>
+    <p>Product names and logos belong to their owners. This page is not affiliated with or endorsed by them.</p>
+    <p>This site is not a part of the Facebook website or Meta Platforms, Inc. This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>
+    <p>This page uses the Meta Pixel to measure my ads. It saves cookies on your device. See the <a href="/privacy/">privacy note</a> for what it records and how to opt out.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>

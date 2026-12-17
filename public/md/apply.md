@@ -4,7 +4,7 @@
 
 # You pay a team and still chase them for updates. See how much money that costs you every year.
 
-I connect the apps you already use, so you see what each person finished, which ads sell, and your real profit without asking on WhatsApp.
+I build the dashboard that shows which of your ads work, which posts get attention and your real profit. You also get a daily recap of what each staff member finished, so you stop asking on WhatsApp. It all sits in your own Google Drive and Notion, and I train your team to run it.
 
 Calculate my cost
 
@@ -37,18 +37,44 @@ Total annual cost to your business: **—** per year
 -   Your team posts every day and nobody can tell you which posts bring customers.
 -   Payments land in the bank and nobody updates the records until month-end.
 
-## What changes after the setup
+## What you get
 
--   **You stop chasing.** A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.
--   **You know which ads to keep.** Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.
--   **You know which posts work.** Your post numbers land in the same dashboard, so you see which posts bring engagement and customers, and your team makes more of them.
--   **You know your real profit any day.** Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.
--   **Your setup stays when staff leave.** Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
--   **Your team runs it, not you.** I train your staff to use every part of it, so the work moves while you step back.
+Built inside the apps you already use:
+
+-   **A daily staff recap.** Every evening one message lists what each person finished and what is stuck, so you stop asking on WhatsApp.
+-   **An ads dashboard.** Your Meta ad results land in a sheet every week: spend, clicks and cost per click for each ad. You see which ads to keep and which to switch off.
+-   **A posts dashboard.** Views, reach and reactions for each channel, in one place. You see which posts people respond to, and your team makes more of those.
+-   **An income dashboard.** Bank alerts and expenses sort themselves into one sheet as they arrive. You can read your profit on any day, not only at month-end.
+-   **Instructions that stay.** Your processes and trackers live in your own Google Drive and Notion. When a staff member leaves, the next hire picks up from the same files.
+-   **A team that can run it.** Your staff are trained on every part, so the work keeps moving without you.
+
+**Income dashboard running right now**
+
+Scrolling view of an income dashboard showing money in, money out, what is left over, the share kept, a day-by-day chart and where the money went.
+
+Know your profit for any date range without manually calculating. Also know the best performing orders.
+
+**Ad dashboard running right now**
+
+Scrolling view of a Meta ads dashboard showing spend, impressions, link clicks, landing page views, checkouts, purchases and spend per ad.
+
+Know which ad creatives are performing better, so you can recreate them.
+
+**Social media dashboard running right now**
+
+Scrolling view of a social media dashboard showing views, engagement, posts, views by day, results by channel and the top posts.
+
+Know what performed and what to recreate.
+
+**AI sets up your Meta ads for you**
+
+Screen recording of Meta Ads Manager with Claude beside it, filling in an ad's text and creative settings while the owner only types 'Yes please'.
+
+Running ads, or thinking of it? Claude sets up your Meta ads inside Ads Manager, so you never type the settings yourself.
 
 Request my spot
 
-## Real systems running right now
+## Don't take it from me. Hear from others.
 
 A WhatsApp chat. The student writes: It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I'm lazy. For it to even read my dashboard and the charts too. I'm super impressed. Chinenye replies: Yesss, it's the intelligence for me oo. It knew you already had formulars and it updated accordingly.
 

@@ -1,7 +1,7 @@
 // /apply: validation, routing and the cost calculator maths.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload, revenueOptions, minSetupLabel, minSetupHtml, REVENUES } from "../api/_apply.js";
+import { validateApplication, routeApplication, applicationNotes, applyEventPayload, validateContact, applyStartedPayload, validateDetails, detailsNotes, prepKey, prepareUrl, revenueOptions, minSetupLabel, minSetupHtml, REVENUES } from "../api/_apply.js";
 import { sendResendEvent } from "../api/_resend.js";
 import { costOf, WEEKS_PER_MONTH, hourlyRate } from "../public/assets/js/cost-math.js";
 import geo from "../api/geo.js";
@@ -41,9 +41,28 @@ test("routing: someone who works alone can still book the call", () => {
   assert.equal(routeApplication({ budget: "ready", staff: "none" }, { spotsOpen: true }).route, "call");
 });
 
-test("unknown tasks are dropped and at least one is needed", () => {
+test("unknown tasks are dropped, and the tasks and the 1 to 5 scale are not needed before booking", () => {
   assert.deepEqual(validateApplication({ ...good, tasks: ["money", "hack"] }).value.tasks, ["money"]);
-  assert.ok(validateApplication({ ...good, tasks: [] }).errors.tasks);
+  const { ok, value } = validateApplication({ ...good, tasks: [], today: undefined });
+  assert.equal(ok, true);
+  assert.deepEqual(value.tasks, []);
+  assert.equal(value.today, 0);
+  assert.match(applicationNotes(value, { tag: "Ready" }), /not answered yet/);
+});
+
+test("before-your-call answers: email, at least one task and a 1 to 5 pick are needed", () => {
+  const ok = validateDetails({ email: "Ada@Example.com", tasks: ["money", "hack"], today: "3" });
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.value.tasks, ["money"]);
+  assert.equal(ok.value.email, "ada@example.com");
+  assert.deepEqual(Object.keys(validateDetails({ email: "x", tasks: [], today: "9" }).errors).sort(), ["email", "tasks", "today"]);
+  assert.match(detailsNotes(ok.value), /Before-your-call answers/);
+});
+
+test("email events carry the before-your-call link from config", () => {
+  const { value } = validateApplication(good);
+  assert.match(applyEventPayload(value, { tag: "Ready", month: "December", nextMonth: "January" }).prepareUrl, /\/apply\/prepare\/$/);
+  assert.match(applyStartedPayload(value).prepareUrl, /\/apply\/prepare\/$/);
 });
 
 test("routing: willing to start and a spot gets the call, tagged Ready, whatever the revenue", () => {
@@ -197,4 +216,35 @@ test("on the page the amounts switch between naira and dollars with the visitor'
   assert.match(first.html, /<span class="money" data-ngn="₦1m" data-usd="\$1,000">₦1m<\/span>/);
   assert.equal(minSetupHtml({ min_setup_ngn: 200000 }, 1000), '<span class="money" data-ngn="₦200,000" data-usd="$200">₦200,000</span>');
   assert.equal(minSetupHtml({ min_setup_ngn: 200000 }, 0), "₦200,000");
+});
+
+test("the before-your-call link carries a code, not the email, and only when PREPARE_SECRET is set", () => {
+  assert.equal(prepKey("ada@example.com", ""), "");
+  const a = prepKey("Ada@Example.com", "s3cret");
+  assert.match(a, /^[a-f0-9]{24}$/);
+  assert.equal(a, prepKey("ada@example.com", "s3cret"), "same person, same code");
+  assert.notEqual(a, prepKey("bo@example.com", "s3cret"));
+  const saved = process.env.PREPARE_SECRET;
+  process.env.PREPARE_SECRET = "s3cret";
+  try {
+    const url = prepareUrl("ada@example.com");
+    assert.match(url, /\/apply\/prepare\/\?k=[a-f0-9]{24}$/);
+    assert.ok(!url.includes("ada"), "the email is not in the link");
+    assert.equal(validateDetails({ key: a, tasks: ["money"], today: "2" }).ok, true, "a code stands in for the email");
+    assert.ok(validateDetails({ key: "nope", tasks: ["money"], today: "2" }).errors.email, "a bad code needs the email");
+  } finally {
+    if (saved === undefined) delete process.env.PREPARE_SECRET; else process.env.PREPARE_SECRET = saved;
+  }
+});
+
+test("the /apply endpoints load and refuse an empty form", async () => {
+  for (const f of ["apply-start", "apply", "apply-details"]) {
+    const handler = (await import(`../api/${f}.js`)).default;
+    let status = 0;
+    let body = "";
+    const res = { setHeader() {}, end(b) { body = String(b || ""); }, set statusCode(c) { status = c; }, get statusCode() { return status; } };
+    await handler({ method: "POST", headers: {}, body: { name: "", email: "x" }, socket: {} }, res);
+    assert.equal(status, 400, f);
+    assert.match(body, /"ok":false/, f);
+  }
 });

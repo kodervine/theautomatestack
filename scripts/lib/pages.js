@@ -43,7 +43,7 @@ export function dualMoney(naira, rate) {
   return `<span class="money" data-ngn="${ngn}" data-usd="${usd}">${ngn}</span>`;
 }
 import { ctaItems, navMarkup, headerCta, setSetupNav, socialLinks, jsonLdScripts } from "./render.js";
-import { revenueOptions, minSetupHtml } from "../../api/_apply.js";
+import { revenueOptions, minSetupHtml, TASKS } from "../../api/_apply.js";
 
 export function readFreebies() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "freebies.json"), "utf8")).freebies;
@@ -370,6 +370,33 @@ function bookEntries({ site, drafts }) {
   }];
 }
 
+/** The dashboard pictures on /apply: scrolling GIFs cut from real screen recordings (config/dashboards.json). */
+function dashboardsHtml() {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "dashboards.json"), "utf8"));
+  const figs = cfg.shots.map((x) => `<figure class="dash"><div class="dash-head"><strong>${esc(x.title)}</strong></div><img src="/assets/img/dashboards/${esc(x.file)}" alt="${esc(x.alt)}" width="760" loading="lazy" decoding="async"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("\n");
+  return `<div class="dash-grid">\n${figs}\n</div>`;
+}
+
+/** /apply/prepare/: the two questions asked after booking (weekly tasks and the 1 to 5 scale). Built when /apply is built. Hidden from search. */
+function applyPrepareEntries({ site, drafts }) {
+  const cfg = readApplyConfig();
+  if (cfg.status !== "ready" && !drafts) return [];
+  return [{
+    path: "/apply/prepare/",
+    template: "pages/apply-prepare.html",
+    layout: "base-sales.html",
+    title: `Before your call | ${site.publisher_name}`,
+    description: "Two quick questions so the call goes straight to your business.",
+    noindex: true,
+    extra: {
+      header_note: "Before your call",
+      prepare_tasks: Object.entries(TASKS).map(([id, label]) => ({ id, label })),
+      levels_today: cfg.levels.map((text, i) => ({ n: i + 1, text })),
+      call_url: cfg.call_url || "#",
+    },
+  }];
+}
+
 function applyEntries({ site, drafts }) {
   const cfg = readApplyConfig();
   if (cfg.status !== "ready" && !drafts) return [];
@@ -396,6 +423,7 @@ function applyEntries({ site, drafts }) {
       proof_title: readReviews().apply_title || "",
       proof_html: applyProofHtml(),
       video_html,
+      dashboards_html: dashboardsHtml(),
       apply_json,
       revenue_options: revenueOptions(cfg),
       min_setup_html: minSetupHtml(cfg),
@@ -655,6 +683,7 @@ export function buildPages({ out, site, posts, drafts }) {
     ...replayPages,
     ...masterclassEntries({ site, drafts }),
     ...applyEntries({ site, drafts }),
+    ...applyPrepareEntries({ site, drafts }),
     ...bookEntries({ site, drafts }),
     ...quickClassEntries({ site, drafts }),
     {
