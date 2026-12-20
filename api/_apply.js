@@ -37,22 +37,29 @@ const nairaShort = (n) => (n >= 1e6 ? "₦" + +(n / 1e6).toFixed(1) + "m" : nair
 const dollars = (n, rate) => "$" + Math.round(n / rate).toLocaleString("en-US");
 
 // One amount that shows in naira or dollars to match the visitor's currency (the calculator's switch and their country change it on the page).
-const moneySpan = (n, rate, short) => {
+const moneySpan = (n, rate, short, usd) => {
   const ngn = short ? nairaShort(n) : naira(n);
-  return rate ? `<span class="money" data-ngn="${ngn}" data-usd="${dollars(n, rate)}">${ngn}</span>` : ngn;
+  const usdText = usd ? "$" + Math.round(usd).toLocaleString("en-US") : rate ? dollars(n, rate) : "";
+  return usdText ? `<span class="money" data-ngn="${ngn}" data-usd="${usdText}">${ngn}</span>` : ngn;
 };
+
+/** The setup minimum in dollars. min_setup_usd in config/apply.json wins; otherwise it is worked out from the naira price and the site rate. */
+export const minSetupUsd = (cfg = applyCfg) => Number(cfg.min_setup_usd) || 0;
 
 /**
  * The monthly revenue choices: [{ id, label, html }].
  * label is plain text with both currencies, for the Notion note. html shows one currency at a time on the page.
  */
 export function revenueOptions(cfg = applyCfg, rate = nairaPerDollar()) {
-  return (cfg.revenue_ranges || []).map(({ id, from, to }) => {
+  return (cfg.revenue_ranges || []).map(({ id, from, to, from_usd, to_usd }) => {
     const up = to == null;
     const ngn = !from ? `Less than ${nairaShort(to)}` : up ? `${nairaShort(from)} and above` : `${nairaShort(from)} to ${nairaShort(to)}`;
-    const usd = !rate ? "" : !from ? ` (about ${dollars(to, rate)})` : up ? ` (about ${dollars(from, rate)} and above)` : ` (about ${dollars(from, rate)} to ${dollars(to, rate)})`;
-    const m = (n) => moneySpan(n, rate, true);
-    const html = !from ? `Less than ${m(to)} a month` : up ? `${m(from)} and above a month` : `${m(from)} to ${m(to)} a month`;
+    // Dollar figures: from_usd and to_usd in the config win, otherwise they are worked out from the site rate.
+    const hasUsd = from_usd != null || to_usd != null;
+    const d = (n, u) => (u != null ? "$" + Number(u).toLocaleString("en-US") : dollars(n, rate));
+    const usd = !rate && !hasUsd ? "" : !from ? ` (about ${d(to, to_usd)})` : up ? ` (about ${d(from, from_usd)} and above)` : ` (about ${d(from, from_usd)} to ${d(to, to_usd)})`;
+    const m = (n, u) => moneySpan(n, rate || (hasUsd ? 1 : 0), true, u);
+    const html = !from ? `Less than ${m(to, to_usd)} a month` : up ? `${m(from, from_usd)} and above a month` : `${m(from, from_usd)} to ${m(to, to_usd)} a month`;
     return { id, label: `${ngn} a month${usd}`, html };
   });
 }
@@ -61,12 +68,14 @@ export const REVENUES = Object.fromEntries(revenueOptions().map((o) => [o.id, o.
 /** "₦200,000 (about $200)": the minimum a setup starts from. */
 export function minSetupLabel(cfg = applyCfg, rate = nairaPerDollar()) {
   const n = Number(cfg.min_setup_ngn) || 0;
+  const usd = minSetupUsd(cfg);
+  if (usd) return `${naira(n)} (about $${usd.toLocaleString("en-US")})`;
   return rate ? `${naira(n)} (about ${dollars(n, rate)})` : naira(n);
 }
 
 /** The same minimum for the page: shows in naira or dollars to match the visitor's currency. */
 export function minSetupHtml(cfg = applyCfg, rate = nairaPerDollar()) {
-  return moneySpan(Number(cfg.min_setup_ngn) || 0, rate, false);
+  return moneySpan(Number(cfg.min_setup_ngn) || 0, rate, false, minSetupUsd(cfg));
 }
 
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").replace(/[ \t]+/g, " ").trim().slice(0, max);
