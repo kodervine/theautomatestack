@@ -97,6 +97,13 @@ h3 { font-size: 1.25rem; margin: var(--space-8) 0 var(--space-3); }
 .card p { margin: 0; color: var(--stone); font-size: .95rem; }
 .card .meta { margin-top: var(--space-3); font-size: .8rem; }
 
+/* Class replays on /freebies/ */
+#replays { scroll-margin-top: 6rem; }
+.replay + .replay { margin-top: var(--space-8); }
+.replay h3 { margin: 0 0 var(--space-3); font-size: 1.2rem; }
+.replay-frame { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #1A1110; }
+.replay-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 .page-head { padding: var(--space-12) 0 var(--space-8); }
 .page-head p { color: var(--stone); max-width: 40rem; margin: 0; }
 .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: var(--space-6) 0 0; }

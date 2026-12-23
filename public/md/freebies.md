@@ -6,7 +6,7 @@ Start here
 
 # Free resources
 
-Pick what you need, add your name and email, and you go straight to the download.
+Here are the links to my free resources. Catch the replay of previous live masterclasses below.
 
 -   Free
 
@@ -17,6 +17,10 @@ Pick what you need, add your name and email, and you go straight to the download
     A free worksheet to help you see where your hours are going and get them back.
 
 More guides will be added here as I make them. Your details are saved so I can follow up about the resource you asked for. You can ask me to remove them any time at [support@theautomatestack.com](mailto:support@theautomatestack.com). Read the [privacy note](https://www.theautomatestack.com/privacy/).
+
+## Class replays
+
+### How to Track Every Naira/Dollar Coming In & Going Out on Autopilot
 
 ## Want the full setups?
 

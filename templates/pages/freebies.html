@@ -2,7 +2,7 @@
   <div class="wrap hero-inner">
     <p class="eyebrow">Start here</p>
     <h1>Free resources</h1>
-    <p class="lead">Pick what you need, add your name and email, and you go straight to the download.</p>
+    <p class="lead">Here are the links to my free resources.{{#if has_replays}} Catch the replay of previous live masterclasses <a href="#replays">below</a>.{{/if}}</p>
   </div>
 </section>
 
@@ -37,7 +37,17 @@
   </div>
 </section>
 
-<section class="section section--dark">
+{{#if has_replays}}<section class="section section--tint" id="replays">
+  <div class="wrap read-wide">
+    <h2>Class replays</h2>
+{{#each replays}}    <article class="replay" id="{{id}}">
+      <h3>{{title}}</h3>
+      <div class="replay-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{youtube_id}}?rel=0&amp;playsinline=1" title="{{title}}, class replay" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    </article>
+{{/each}}  </div>
+</section>
+
+{{/if}}<section class="section section--dark">
   <div class="wrap band">
     <h2>Want the full setups?</h2>
     <p>The Starter Kit has 36 of them, ready to run.</p>

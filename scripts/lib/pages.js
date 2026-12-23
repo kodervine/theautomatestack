@@ -49,6 +49,14 @@ export function readFreebies() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "config", "freebies.json"), "utf8")).freebies;
 }
 
+export function readReplays() {
+  const replays = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "freebies.json"), "utf8")).replays || [];
+  for (const r of replays) {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(r.youtube_id)) throw new Error(`config/freebies.json: youtube_id for replay "${r.id}" is not a valid YouTube ID.`);
+  }
+  return replays;
+}
+
 export function readStarterKit() {
   const kit = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "starter-kit.json"), "utf8"));
   // Double your money back: the extra is the price itself, so it changes with the price.
@@ -572,6 +580,7 @@ function quickClassEntries({ site, drafts }) {
 
 export function buildPages({ out, site, posts, drafts }) {
   const freebies = readFreebies();
+  const replays = readReplays();
   const ogImage = `${site.site_url}${site.default_og_image}`;
   const base = {
     ...site,
@@ -706,7 +715,7 @@ export function buildPages({ out, site, posts, drafts }) {
       template: "pages/freebies.html",
       title: `Free resources | ${site.publisher_name}`,
       description: "Free resources from The Automate Stack. Start with the AutoStack Checklist and get your lost hours back.",
-      extra: { freebies },
+      extra: { freebies, replays, has_replays: replays.length > 0 },
     },
     {
       path: "/starter-kit/",

@@ -10,5 +10,13 @@
       "source": "Checklist",
       "button": "Send me the Checklist"
     }
+  ],
+  "_replaysHelp": "Class replays shown on /freebies/ (/resources goes there). To add one, copy an entry, put the newest first, and use the YouTube video ID (the part after /live/ or watch?v=). Then run npm run build.",
+  "replays": [
+    {
+      "id": "income-and-spending",
+      "title": "How to Track Every Naira/Dollar Coming In & Going Out on Autopilot",
+      "youtube_id": "HbNhOH3J7zo"
+    }
   ]
 }
