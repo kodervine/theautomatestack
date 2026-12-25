@@ -1,19 +1,21 @@
-<section class="hero hero--short">
+<section class="hero hero--short cream-hero">
   <div class="wrap hero-inner">
     <p class="eyebrow">Start here</p>
-    <h1>Free resources</h1>
+    <h1><span class="mark">Free resources</span></h1>
     <p class="lead">Here are the links to my free resources.{{#if has_replays}} Catch the replay of previous live masterclasses <a href="#replays">below</a>.{{/if}}</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <ul class="cards cards--2">
-{{#each freebies}}      <li class="card" id="{{id}}">
+    <ul class="h-gifts">
+{{#each freebies}}      <li class="h-gift" id="{{id}}">
+        <div>
         <p class="label">Free</p>
         <h2>{{title}}</h2>
         <p class="tagline">{{tagline}}</p>
         <p>{{description}}</p>
+        </div>
         <form class="lead-form" method="post" action="/api/lead">
           <input type="hidden" name="freebie" value="{{id}}">
           <label>First name
@@ -39,7 +41,7 @@
 
 {{#if has_replays}}<section class="section section--tint" id="replays">
   <div class="wrap read-wide">
-    <h2>Class replays</h2>
+    <h2 class="h-title">Class <span class="mark">replays</span></h2>
 {{#each replays}}    <article class="replay" id="{{id}}">
       <h3>{{title}}</h3>
       <div class="replay-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{youtube_id}}?rel=0&amp;playsinline=1" title="{{title}}, class replay" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
@@ -49,7 +51,7 @@
 
 {{/if}}<section class="section section--dark">
   <div class="wrap band">
-    <h2>Want the full setups?</h2>
+    <h2 class="h-title" style="margin-inline:auto">Want the <span class="mark">full setups?</span></h2>
     <p>The Starter Kit has 36 of them, ready to run.</p>
     <p class="actions"><a class="btn" href="/starter-kit/">See the Starter Kit</a></p>
   </div>

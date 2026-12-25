@@ -4,118 +4,297 @@
 
 # You pay a team and still chase them for updates. See how much money that costs you every year.
 
-I build the dashboard that shows which of your ads work, which posts get attention and your real profit. You also get a daily recap of what each staff member finished, so you stop asking on WhatsApp. It all sits in your own Google Drive and Notion, and I train your team to run it.
+You hired people to help run your business. Yet, you're still spending time checking whether work was completed, asking for updates, tracking payments and trying to understand what's happening.
 
-Calculate my cost
+I build connected systems that help you manage your business without constantly chasing people or handling repetitive tasks yourself.
+
+From tracking daily work and monitoring your finances to managing customer enquiries, automating follow-ups and understanding your marketing performance, everything works together using the tools your business already uses.
+
+I also train your team to run the systems.
+
+Calculate my cost Request my spot
+
+Only 3 new projects accepted each month.
 
 Request my spot
 
-## Calculate what the chasing costs you every year
+## How much is chasing updates costing you?
 
-Use your own numbers below.
+You might not see the cost immediately.
+
+It shows up in the hours spent checking whether work was completed, following up with people, correcting mistakes and moving information between different applications.
+
+Let's estimate how much these processes are taking from your business.
+
+### Calculate your cost
 
 Show in  |
 
-How many hours a week do you spend checking, chasing, or redoing your staff's work?  How much is one hour of your time worth? ₦ Not sure? Click the plus sign here to find out what your hour is worth What do you earn in a month? ₦
+1\. How many hours do you spend each week checking work, chasing updates or correcting mistakes?  2\. What is your approximate monthly income as the business owner? ₦ 3\. How much do you spend on monthly salaries? ₦
 
-Your hour is worth about **—**. It's populated above for you.
+4\. Approximately what percentage of your team's paid working time goes into repetitive tasks, manual reporting, checking or redoing work?  10%  25%  50%  75%
 
-What is your total monthly payroll for your team? ₦
+5\. How many hours do you spend each week manually responding to enquiries, following up with customers, sending reminders or updating records?
 
-How much of their work do you still have to check, chase or redo?  A little (10%)  A quarter (25%)  Half (50%)  Most of it (75%)
+### Your results
 
-Your time spent chasing: **—** per month
+Estimated time spent chasing and checking work each month: **—**
 
-Payroll spent on work you check, chase or redo: **—** per month
+Estimated monthly payroll associated with repetitive work: **—**
 
-Total annual cost to your business: **—** per year
+Estimated annual cost of these processes: **—**
 
-## You pay a VA, a social media manager or an admin. And still:
+These figures are estimates based on the information you provide. They are not an accounting statement or a guarantee of savings. The estimates help you understand where manual processes may be taking up time and resources.
 
--   You spend your evenings checking updates, repeating instructions and fixing half-done work.
--   You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.
--   Your team posts every day and nobody can tell you which posts bring customers.
--   Payments land in the bank and nobody updates the records until month-end.
+## You didn't start a business to spend your day chasing updates.
+
+You hired a virtual assistant, an administrator or a social media manager to help you get things done.
+
+But somehow, you're still the one checking whether tasks are completed.
+
+You still need to:
+
+-   Ask employees for updates across different WhatsApp conversations.
+-   Check whether customer enquiries have received responses.
+-   Find out which advertisements are bringing results.
+-   Check whether payments have been received and recorded.
+-   Spend time organising information that should already be available.
+-   Follow up on tasks that people should not need to be reminded about repeatedly.
+
+And the problem doesn't stop with your team.
+
+Your customers still need attention. Your leads still need follow-ups. Your finances still need tracking. Your marketing still needs monitoring.
+
+You see, the issue isn't always that you need more people.
+
+**Sometimes, you need better systems for the people and processes already running your business.**
+
+## Here's what I can build for your business.
+
+I build connected systems across five important areas of your business.
+
+1.  ### Attract
+
+    Organise how potential customers find you.
+
+    What is included
+
+    -   Lead capture from your website, landing pages and social media.
+    -   Lead magnet delivery and subscriber collection.
+    -   Cold outreach tracking and follow-up reminders.
+    -   Enquiry collection and organisation.
+    -   Marketing campaign workflows.
+
+2.  ### Convert
+
+    Stop letting potential customers slip through the cracks.
+
+    What is included
+
+    -   Lead management and sales pipelines.
+    -   Automatic enquiry responses and follow-ups.
+    -   Email sequences and lead nurturing.
+    -   Appointment booking and reminders.
+    -   Sales activity tracking.
+
+3.  ### Serve
+
+    Make customer delivery easier to manage.
+
+    What is included
+
+    -   Customer onboarding and welcome emails.
+    -   Payment confirmations and notifications.
+    -   Customer records and information management.
+    -   Service delivery workflows.
+    -   Internal notifications when action is required.
+
+4.  ### Retain
+
+    Stay connected with existing customers.
+
+    What is included
+
+    -   Customer check-ins and follow-up emails.
+    -   Email marketing campaigns.
+    -   Repeat purchase reminders.
+    -   Customer re-engagement workflows.
+    -   Post-purchase communication.
+
+5.  ### Manage
+
+    Understand what's happening behind the scenes.
+
+    What is included
+
+    -   Daily staff activity reports.
+    -   Task and workflow tracking.
+    -   Income and expense tracking.
+    -   Marketing performance dashboards.
+    -   Customer and business reporting.
+    -   Repetitive administrative processes.
+
+**One business. Connected systems. Less manual work.**
+
+You don't have to automate everything at once. We'll identify the processes that make the most sense to improve first.
 
 ## What you get
 
-Built inside the apps you already use:
+Your implementation is based on the processes we agree to automate. Depending on your project, this can include:
 
--   **A daily staff recap.** Every evening one message lists what each person finished and what is stuck, so you stop asking on WhatsApp.
--   **An ads dashboard.** Your Meta ad results land in a sheet every week: spend, clicks and cost per click for each ad. You see which ads to keep and which to switch off.
--   **A posts dashboard.** Views, reach and reactions for each channel, in one place. You see which posts people respond to, and your team makes more of those.
--   **An income dashboard.** Bank alerts and expenses sort themselves into one sheet as they arrive. You can read your profit on any day, not only at month-end.
--   **Instructions that stay.** Your processes and trackers live in your own Google Drive and Notion. When a staff member leaves, the next hire picks up from the same files.
--   **A team that can run it.** Your staff are trained on every part, so the work keeps moving without you.
+### Daily business reporting
 
-**Income dashboard running right now**
+**Know what your team has completed without asking everyone for updates individually.**
+
+Receive structured reports showing completed activities, outstanding tasks and important updates.
+
+### Income and expense tracking
+
+**Know where your money is going.**
+
+Organise incoming payment notifications and recorded expenses in one place. Review your recorded income, spending and what is left over. Identify your strongest sales days and understand which orders contribute most to revenue.
 
 Scrolling view of an income dashboard showing money in, money out, what is left over, the share kept, a day-by-day chart and where the money went.
 
-Know your profit for any date range without manually calculating. Also know the best performing orders.
+### Marketing performance dashboards
 
-**Ad dashboard running right now**
+**Know which ads deserve more attention.**
+
+Compare your ad creatives, track campaign performance and see where your advertising budget is going. Review important metrics such as spend, clicks, purchases and cost per result.
+
+Use the information to decide what to keep testing and what needs attention.
 
 Scrolling view of a Meta ads dashboard showing spend, impressions, link clicks, landing page views, checkouts, purchases and spend per ad.
 
-Know which ad creatives are performing better, so you can recreate them.
+### Social media performance tracking
 
-**Social media dashboard running right now**
+**Know what your audience responds to.**
+
+See your top-performing posts, monitor engagement and track content performance across your social media channels.
+
+Identify the content worth creating more of.
 
 Scrolling view of a social media dashboard showing views, engagement, posts, views by day, results by channel and the top posts.
 
-Know what performed and what to recreate.
+### Lead management and follow-ups
 
-**AI sets up your Meta ads for you**
+**Keep potential customers from getting lost in your inbox.**
+
+When someone sends an enquiry, their details can be captured and organised automatically.
+
+Their information can enter a lead tracker, their conversation history can be recorded, and follow-up reminders can be created so enquiries don't depend entirely on someone remembering to respond.
+
+### AI-assisted Meta Ads setup
+
+**Prepare your advertising work with AI assistance.**
+
+See how Claude can help prepare your Meta ad setup inside Ads Manager, from ad copy to campaign settings.
+
+You provide the necessary business and campaign information, review the suggestions and make the final decisions before publishing.
 
 Screen recording of Meta Ads Manager with Claude beside it, filling in an ad's text and creative settings while the owner only types 'Yes please'.
 
-Running ads, or thinking of it? Claude sets up your Meta ads inside Ads Manager, so you never type the settings yourself.
+### Documentation and team training
+
+You won't just receive a collection of workflows and be left to figure things out.
+
+You'll receive instructions on how to use the systems and training for the people responsible for running them.
+
+Everything is organised around your business accounts and the applications you use, wherever possible.
 
 Request my spot
 
-## Don't take it from me. Hear from others.
+## Real messages from people in my community
+
+Here are some messages from people who have used the systems and workflows I've shared through my community.
 
 A WhatsApp chat. The student writes: It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I'm lazy. For it to even read my dashboard and the charts too. I'm super impressed. Chinenye replies: Yesss, it's the intelligence for me oo. It knew you already had formulars and it updated accordingly.
 
 It automated the 70 receipts I got from my client. This is something that usually takes me 3 days...
 
-A WhatsApp chat. A community member says it now runs automatically every 9 pm, pulls all the receipts for the day and sends a notification that it is done. She adds a phone notification from the AI and writes: This is what AI automation can do. I scheduled with ChatGPT, and it updated my client's tracker from email to sheets. I only go through to ensure things are in order.
+Two WhatsApp messages from my community. One says: Seeing the scheduled posts without opening Instagram. I was wowed. The other says: The fact that I can plan, draft, design and schedule posts all by prompting Claude after connecting the apps was mind blowing for me. To think that I have battled inconsistent content creation in years due to my demanding job, I found a solution today.
 
-I scheduled with ChatGPT, and it updated my client's tracker from email to sheets. I only go through to ensure things are in order.
+Seeing the scheduled posts without opening Instagram. I was wowed.From my community
 
-A WhatsApp chat. A community member writes: It worked. It updated the sheet and my sheet dashboard too. Thank you so much, you are the best. See how I'm getting first-hand premium treatment. Chinenye replies: I know right. Perks of being founding member.
+Chinenye, founder of The Automate Stack
 
-It worked. It updated the sheet and my sheet dashboard too.
+## Built by a software engineer
+
+I'm Chinenye, a software engineer.
+
+I personally design, build and test every system.
+
+Before building anything, I want to understand how your business currently operates, where information goes, which tasks are repetitive and what needs to happen differently.
+
+Then I design the workflows, connect the relevant applications and build around your existing processes wherever possible.
+
+You work directly with me throughout the project. I don't hand your project to an unknown freelancer after the initial conversation.
+
+Once everything is ready, I provide documentation and train the people responsible for using the systems.
+
+The goal isn't to give you something you don't understand. It's to build something your business can actually use.
 
 ## How it works
 
-1.  Watch the short video above.
-2.  Fill in the short form below. It takes two minutes.
-3.  Book a free 15-minute call. We review where your operations stand today and work out what to fix first.
-4.  If we're a fit, I walk you through the exact scope on the call and how we can work together.
+1.  ### Watch the introduction and complete the form
 
-## Only 3 spots open in December
+    Tell me about your business and the processes you'd like to improve.
 
-I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly so nothing breaks after handoff. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.
+2.  ### Book a free 15-minute call
 
-Spots go to qualified people in the order they book. Once all 3 slots are taken, intake closes immediately and the next opening moves to the next month.
+    If your application looks like a good fit, you'll receive an opportunity to book a call. We'll discuss how your business currently operates, what you're trying to achieve and whether automation is the right solution.
 
-Every month you wait is another 30 days of paying full salaries and losing /month while chasing for updates at 10 PM.
+3.  ### Get your project scope
+
+    I'll outline the proposed workflows, applications, deliverables, implementation cost and expected timeline. You'll know what's included before we begin.
+
+4.  ### I build and test your systems
+
+    I'll work through the agreed scope, connect your applications and test the workflows.
+
+5.  ### Get trained and take over
+
+    You'll receive the necessary documentation and training so you know how to use the systems and manage the day-to-day processes.
+
+## Only 3 new projects accepted each month.
+
+I personally handle the design, development, testing and handover of every project.
+
+That means I cannot take on an unlimited number of businesses at once without affecting the quality of the work.
+
+I accept a maximum of 3 new projects each month so I can give each business the attention its implementation requires.
+
+If you're ready to improve how your business operates, submit an application.
 
 Request my spot
 
-## Who should skip this
+Submitting an application does not automatically reserve a project slot. Projects are confirmed after the consultation and agreement on scope.
 
-Not sure if this is for you? Here is who is not a good fit.
+## This may not be for you if...
 
-Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
+-   ### You prefer to build everything yourself.
 
-Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.
+    That's perfectly fine. The [Starter Kit](https://www.theautomatestack.com/team-starter-kit/) is a better place to begin if you want to learn and set up workflows independently.
 
-Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.
+-   ### Your main problem is a people or trust issue.
 
-## Request your spot
+    Automation can help organise work, reduce repetitive tasks and make information easier to track. It cannot fix dishonesty, poor attitude or a lack of accountability.
+
+-   ### You expect automation to fix every broken process.
+
+    Sometimes a business process needs to be clarified or improved before it can be automated. I'll work with you to understand the process first.
+
+-   ### You're not ready to participate in the implementation.
+
+    I'll handle the technical work, but I still need your input, access to the relevant applications and feedback during the project.
+
+## Let's talk about your business.
+
+If you're spending too much time chasing updates, managing repetitive tasks or trying to find information that should already be available, let's explore what can be improved.
+
+Complete the form below. I'll review your application and, if it looks like a good fit, you'll be able to book a free 15-minute call.
+
+### Request your project spot
 
 Thank you, . Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.
 
@@ -127,19 +306,89 @@ All 3 December spots are filled. You are on the January waitlist, and I will ema
 
 [See the Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/)
 
-## Questions you may be asking
+Only 3 new projects accepted each month.
 
-Do I have to learn AI tools myself?
+## Frequently asked questions
 
-No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job.
+What kind of businesses do you work with?
 
-Who owns the setup if a staff member resigns?
+I work with businesses that have repetitive processes they want to organise, improve or automate.
 
-You do. Everything lives inside your own Google Drive, Gmail, and Notion. When someone leaves, the system stays in your business and the next hire works from the same files.
+This can include service businesses, consulting agencies, online businesses and other companies that need better ways to manage customers, sales, marketing or daily operations.
 
-How long does the setup take?
+The best way to know whether I can help is to explain your current process during the application.
 
-That depends on how many apps and steps your team uses. We map out the exact scope and timeline on our call before you pay anything.
+Can you automate my entire business?
+
+I can build connected systems across different areas of your business, including lead capture, sales follow-ups, customer onboarding, email marketing, financial tracking and internal operations.
+
+However, the exact scope depends on your business, existing processes, applications and budget. We'll identify what makes sense to automate first.
+
+Can you help with getting and following up with leads?
+
+Yes. I can build systems that capture enquiries, organise potential customers, track their progress and automate relevant follow-ups.
+
+I can also connect landing pages, forms and email platforms to create a more organised lead management process.
+
+Do I need to change the applications my business already uses?
+
+Not necessarily.
+
+Where possible, I'll build around your existing applications and connect them to the workflows.
+
+If a new application or subscription is required, I'll explain why and discuss the cost with you before implementation.
+
+Will the systems belong to my business?
+
+Yes. The systems are built around your business accounts and agreed ownership arrangements.
+
+Where possible, applications and workflows will be set up under accounts you control, rather than leaving your business dependent on my personal accounts.
+
+What happens if a staff member leaves?
+
+The workflows should not depend on one person remembering every repetitive task.
+
+I'll provide documentation and training so the relevant people can understand how the systems work. Where access or permissions need to change after someone leaves, your business can manage those changes through its accounts.
+
+How long does implementation take?
+
+It depends on the number of workflows, the applications involved and the complexity of your existing processes.
+
+You'll receive an estimated timeline after we've discussed the scope of your project.
+
+Will I receive support after implementation?
+
+Yes. Your project includes a defined handover and post-implementation support period. The duration and what it covers will be stated in your project agreement before work begins.
+
+Ongoing maintenance or additional changes outside the agreed scope can be discussed separately.
+
+Do I need to understand AI or automation?
+
+No.
+
+You don't need a technical background. I'll handle the technical setup and explain how to use the systems during training.
+
+How much does it cost?
+
+Done-for-you projects start from ₦200,000.
+
+The final cost depends on the number of workflows, applications, integrations and the complexity of the implementation.
+
+Any additional software subscriptions will be discussed separately before the project begins.
+
+## Ready to stop chasing updates?
+
+You don't have to keep managing every repetitive task manually.
+
+Let's identify what can be improved and build systems that help your business keep moving.
+
+Request my spot
+
+Only 3 new projects accepted each month.
+
+Disclaimer: Automation examples and demonstrations are illustrative. Actual functionality depends on the applications, integrations, account permissions and processes involved. No specific financial, revenue or productivity results are guaranteed.
+
+Meta disclaimer: This website is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. Meta and its associated products are trademarks of their respective owners.
 
 ---
 

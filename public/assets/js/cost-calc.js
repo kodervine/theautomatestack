@@ -1,7 +1,7 @@
 // The "what the chasing costs you" calculator and the naira/dollar switch. No libraries.
 // The visitor's own numbers only: nothing is assumed and nothing is sent anywhere from here.
 // Currency: a saved choice wins, then ?currency=usd|ngn, then the visitor's country (Nigeria = naira, elsewhere = dollars).
-import { costOf, hourlyRate } from "./cost-math.js";
+import { costOf, hourlyRate, WEEKS_PER_MONTH } from "./cost-math.js";
 
 const KEY = "tas_currency";
 const store = {
@@ -19,7 +19,13 @@ export function initCalc(root) {
   const compare = root.querySelector(".calc-compare");
 
   function render() {
-    const c = costOf({ hours: num("calc_hours"), rate: num("calc_rate"), payroll: num("calc_payroll"), share: share() });
+    // /apply asks for monthly income instead of an hourly rate, and counts admin hours as well.
+    const rate = root.querySelector('[name="calc_rate"]') ? num("calc_rate") : hourlyRate(num("calc_income"));
+    const base = costOf({ hours: num("calc_hours"), rate, payroll: num("calc_payroll"), share: share() });
+    const admin = costOf({ hours: num("calc_admin"), rate }).chasing;
+    const c = { chasing: base.chasing + admin, payroll: base.payroll, yearly: base.yearly + admin * 12 };
+    const hours = Math.round(num("calc_hours") * WEEKS_PER_MONTH);
+    out("hours").textContent = hours > 0 ? `${hours.toLocaleString("en-US")} hours` : "\u2014";
     const any = c.yearly > 0;
     out("chasing").textContent = any ? fmt(c.chasing, currency) : "\u2014";
     out("payroll").textContent = any ? fmt(c.payroll, currency) : "\u2014";
@@ -73,6 +79,10 @@ export function initCalc(root) {
   }
 
   root.querySelectorAll("[data-currency]").forEach((b) => b.addEventListener("click", () => setCurrency(b.dataset.currency, true)));
+  // /apply keeps the results closed until the button is pressed.
+  const result = root.querySelector(".calc-result");
+  root.querySelector("[data-calc-go]")?.addEventListener("click", () => { render(); result.hidden = false; result.scrollIntoView({ block: "nearest" }); });
+
   root.addEventListener("input", render);
   root.addEventListener("change", render);
 

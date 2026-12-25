@@ -330,12 +330,18 @@ function lagosMonth(offset, now = new Date()) {
   return new Date(Date.UTC(y, m - 1 + offset, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
 }
 
-/** The three real screenshots shown on /apply, reused on /services/. */
-function applyProofHtml() {
+/** /apply shows one GIF under each matching heading, so each is its own token: dash_income, dash_ads, dash_social, dash_setup. */
+function dashboardFigures() {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "dashboards.json"), "utf8"));
+  return Object.fromEntries(cfg.shots.map((x) => [`dash_${x.id}`, `<figure class="dash"><img src="/assets/img/dashboards/${esc(x.file)}" alt="${esc(x.alt)}" width="760" loading="lazy" decoding="async"></figure>`]));
+}
+
+/** Real screenshots from the community. /services/ uses the "apply" list, /apply its own "apply_page" list. */
+function applyProofHtml(list = "apply") {
   const rc = readReviews();
   const labels = rc.apply_labels || {};
   const items = Object.fromEntries(Object.entries(rc.items).map(([k, v]) => [k, k in labels ? { ...v, who: labels[k] } : v]));
-  return reviewsHtml({ ...rc, items }, rc.apply || []);
+  return reviewsHtml({ ...rc, items }, rc[list] || []);
 }
 
 /** What the home and services pages need to show the application button, the spots and the consultation link. */
@@ -378,11 +384,11 @@ function bookEntries({ site, drafts }) {
   }];
 }
 
-/** The dashboard pictures on /apply: scrolling GIFs cut from real screen recordings (config/dashboards.json). */
+/** The dashboard pictures on the home page: scrolling GIFs cut from real screen recordings (config/dashboards.json). */
 function dashboardsHtml() {
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "dashboards.json"), "utf8"));
-  const figs = cfg.shots.map((x) => `<figure class="dash"><div class="dash-head"><strong>${esc(x.title)}</strong></div><img src="/assets/img/dashboards/${esc(x.file)}" alt="${esc(x.alt)}" width="760" loading="lazy" decoding="async"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("\n");
-  return `<div class="dash-grid">\n${figs}\n</div>`;
+  const slides = cfg.shots.filter((x) => x.home_caption).map((x) => `<li class="card dash" data-label="${esc(x.tab)}"><figure><img src="/assets/img/dashboards/${esc(x.file)}" alt="${esc(x.alt)}" width="760" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><figcaption><strong>${esc(x.home_heading)}</strong> ${esc(x.home_caption)}</figcaption></figure></li>`).join("\n");
+  return `<div class="carousel" data-carousel>\n<ul class="carousel-track">\n${slides}\n</ul>\n</div>`;
 }
 
 /** /apply/prepare/: the two questions asked after booking (weekly tasks and the 1 to 5 scale). Built when /apply is built. Hidden from search. */
@@ -428,10 +434,10 @@ function applyEntries({ site, drafts }) {
     description: "For business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.",
     extra: {
       header_note: "Done-for-you setup, Limited Spots available",
-      proof_title: readReviews().apply_title || "",
-      proof_html: applyProofHtml(),
+      proof_html: applyProofHtml("apply_page"),
       video_html,
-      dashboards_html: dashboardsHtml(),
+      ...dashboardFigures(),
+      calc_cta: site.calc_cta,
       apply_json,
       revenue_options: revenueOptions(cfg),
       min_setup_html: minSetupHtml(cfg),
@@ -443,11 +449,6 @@ function applyEntries({ site, drafts }) {
       month_full: !cfg.spots_open,
       call_url: cfg.call_url || "#",
       kit_path: cfg.kit_path,
-      ...CALC_TEAM,
-      calc_class: " section--tint",
-      calc_note: "Use your own numbers below.",
-      calc_close: "",
-      calc_compare: false,
       pixel_json: JSON.stringify({ custom_event: "ApplyPageView", content_name: "Done-for-you application", content_type: "service" }),
     },
   }];
@@ -698,10 +699,10 @@ export function buildPages({ out, site, posts, drafts }) {
     {
       path: "/",
       template: "pages/home.html",
-      title: `${site.publisher_name} | Done-for-you AI automation for business owners with staff`,
+      title: "AI Automation Agency | Done-for-you AI Automation + Staff Training",
       description: pos.meta_description,
       jsonld: jsonLdScripts(org, { "@context": "https://schema.org", "@type": "WebSite", name: site.publisher_name, url: `${site.site_url}/` }, homeFaqSchema),
-      extra: { latest, ...applyCtaCtx(site), home_reviews_title: reviewsCfg.home_title, home_reviews_intro: reviewsCfg.home_intro, home_reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.home), entity_statement: pos.entity_statement, faq_title: pos.faq_title, home_faqs: homeFaqs },
+      extra: { latest, ...applyCtaCtx(site), home_reviews_title: reviewsCfg.home_title, home_reviews_intro: reviewsCfg.home_intro, home_reviews_html: reviewsHtml(reviewsCfg, reviewsCfg.home), entity_statement: pos.entity_statement, faq_title: pos.faq_title, home_faqs: homeFaqs, dashboards_html: dashboardsHtml(), min_setup_html: minSetupHtml(readApplyConfig()) },
     },
     {
       path: "/services/",

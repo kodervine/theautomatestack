@@ -240,16 +240,19 @@
     "receipts",
     "wowed",
     "apps-existed",
-    "all-needed",
     "half-baked"
   ],
   "home_title": "What people say",
-  "home_intro": "Real WhatsApp messages from people in my community, as they sent them.",
+  "home_intro": "Real WhatsApp messages from people in my community, shared as they sent them.",
   "apply_title": "Don't take it from me. Hear from others.",
   "apply": [
     "receipts",
     "daily-9pm",
     "founding-member"
+  ],
+  "apply_page": [
+    "receipts",
+    "wowed"
   ],
   "apply_labels": {
     "receipts": "",

@@ -1,89 +1,219 @@
-<section class="hero sales-hero">
-  <div class="wrap hero-split">
-    <div class="hero-copy">
-      <p class="eyebrow">For business owners who pay a team</p>
-      <h1 class="h1-long">You hired help to buy back your time. Now you <span class="h1-accent">pay salaries</span> and still <span class="h1-accent">chase every task.</span></h1>
-      <p class="lead">I am Chinenye, a software engineer. I build the systems inside the apps you already use, with a dashboard that shows what is working, and train your staff to run them. No coding required.</p>
+<section class="hero h-hero h-dark">
+  <div class="wrap h-wide h-hero__grid">
+    <div>
+      <p class="eyebrow">AI automation and business systems</p>
+      <h1>Know what got done and what sold, <span class="mark">without asking anyone.</span></h1>
+      <p class="lead">From capturing new leads and following up with potential customers to managing payments, marketing and daily operations, I build systems that help your business run with less manual work.</p>
+      <p>I connect the apps you already use, automate repetitive processes and build dashboards that show you what's happening. Everything is personally built by me, with guidance on how to run your new systems.</p>
       <div class="actions">
         <a class="btn" href="/apply/">{{apply_cta_label}}</a>
-        <a class="btn btn--ghost" href="/services/">See what is included</a>
+        <a class="btn btn--ghost" href="#what-i-build">See what I can build</a>
       </div>
-      <p class="hero-note">{{#if spots_open}}Only {{spots_per_month}} new clients/month.{{/if}}{{#if month_full}}All {{spots_per_month}} <span data-month>{{month}}</span> spots are filled.{{/if}} Not ready yet? <a href="/freebies/">Start with the free Checklist</a>.</p>
+      <p class="hero-note">{{#if spots_open}}Only {{spots_per_month}} new done-for-you projects each month.{{/if}}{{#if month_full}}All {{spots_per_month}} <span data-month>{{month}}</span> spots are filled.{{/if}} Not ready yet? <a href="/freebies/">Start with the free Checklist</a>.</p>
     </div>
-    <div class="hero-media">
-      <div class="portrait">
-        <img src="/assets/img/chinenye_image.jpg" width="1040" height="1024" alt="Chinenye, founder of The Automate Stack" fetchpriority="high">
+    <div class="h-shot">
+      <img src="/assets/img/dashboards/income-dashboard.gif" width="760" height="282" alt="An income dashboard showing money in, money out and what is left over" fetchpriority="high">
+      <div class="h-recap">
+        <p class="h-recap__head">9 pm recap <span>Example</span></p>
+        <dl>
+          <dt>Done</dt><dd>Client invoices sent</dd>
+          <dt>Stuck</dt><dd>One delivery waiting for a reply</dd>
+          <dt>Money in</dt><dd>Today's payments recorded</dd>
+        </dl>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section section--tint h-proof">
+  <div class="wrap h-wide reveal">
+    <h2 class="h-title">See what your business could look like with <span class="mark">better systems</span></h2>
+    <p class="section-intro">These are examples of the dashboards and systems I build.</p>
+    {{{dashboards_html}}}
+    <ul class="h-asks">
+      <li>
+        <h3>Customer lead pipeline</h3>
+        <p><strong>Know where your potential customers are in the sales process.</strong></p>
+        <p>Capture new enquiries, organise leads by status, track follow-ups and see which opportunities need attention.</p>
+      </li>
+      <li>
+        <h3>Email marketing and follow-up system</h3>
+        <p><strong>Keep the conversation going after someone shows interest.</strong></p>
+        <p>Set up email sequences that deliver lead magnets, nurture subscribers, follow up with potential customers and keep existing customers engaged.</p>
+      </li>
+    </ul>
+    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a> <a class="btn btn--ghost" href="/services/">See how it works</a></p>
+  </div>
+</section>
+
+<section class="section" id="what-i-build">
+  <div class="wrap h-wide reveal">
+    <h2 class="h-title">Your business has a lot going on. You shouldn't have to <span class="mark">manage every little thing</span> manually.</h2>
+    <div class="read-wide">
+    <p>A potential customer downloads your free guide. Someone needs a follow-up. Another customer books an appointment. A payment comes in. Your marketing campaign needs attention.</p>
+    <p>Each of these activities creates more work.</p>
+    <p>I build connected systems that handle the repetitive steps, keep information organised and make it easier to see what needs your attention.</p>
+    </div>
+    <h2 class="h-title" style="margin-top:var(--space-12)">From finding customers to <span class="mark">managing your business</span></h2>
+    <ol class="h-flow">
+      <li>
+        <h3>Attract and capture leads</h3>
+        <p>Make it easier for potential customers to find you and get into your sales pipeline.</p>
+        <details>
+          <summary>What is included</summary>
+          <ul class="tick-list">
+          <li>Lead magnet delivery after someone subscribes.</li>
+          <li>Landing page and enquiry form integrations.</li>
+          <li>Lead capture from your website and social media.</li>
+          <li>Cold outreach tracking and follow-up reminders.</li>
+          <li>New lead notifications and centralised lead records.</li>
+        </ul>
+        </details>
+      </li>
+      <li>
+        <h3>Follow up and convert</h3>
+        <p>Keep potential customers moving towards a purchase without manually tracking every conversation.</p>
+        <details>
+          <summary>What is included</summary>
+          <ul class="tick-list">
+          <li>Automated email follow-up sequences.</li>
+          <li>Lead nurturing and email marketing.</li>
+          <li>Enquiry acknowledgement and follow-up reminders.</li>
+          <li>Appointment booking confirmations and reminders.</li>
+          <li>Sales pipeline tracking and lead status updates.</li>
+        </ul>
+        </details>
+      </li>
+      <li>
+        <h3>Serve and retain customers</h3>
+        <p>Keep the customer experience organised after someone makes a purchase.</p>
+        <details>
+          <summary>What is included</summary>
+          <ul class="tick-list">
+          <li>Automated customer onboarding.</li>
+          <li>Payment confirmations and notifications.</li>
+          <li>Appointment reminders and rescheduling workflows.</li>
+          <li>Customer check-ins and follow-up messages.</li>
+          <li>Email campaigns for repeat purchases and re-engagement.</li>
+        </ul>
+        </details>
+      </li>
+      <li>
+        <h3>Manage daily business operations</h3>
+        <p>Know what is happening across your business without gathering information from different places.</p>
+        <details>
+          <summary>What is included</summary>
+          <ul class="tick-list">
+          <li>Daily activity and task completion reports.</li>
+          <li>Financial tracking and expense organisation.</li>
+          <li>Business performance dashboards.</li>
+          <li>Marketing and advertising reports.</li>
+          <li>Internal notifications and workflow management.</li>
+        </ul>
+        </details>
+      </li>
+    </ol>
+    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a></p>
   </div>
 </section>
 
 <section class="section section--tint">
-  <div class="wrap read-wide reveal">
-    <p class="eyebrow">Does this sound like your week?</p>
-    <h2>You pay a VA, a social media manager or an admin. And still:</h2>
-    <ul class="cross-list">
-      <li>You spend your evenings checking updates, repeating instructions and fixing half-done work.</li>
-      <li>You pay for ads every week and still have to check Ads Manager yourself to know which one is selling.</li>
-      <li>Your team posts every day and nobody can tell you which posts bring customers.</li>
-      <li>Payments land in the bank and nobody updates the records until month-end.</li>
+  <div class="wrap h-wide reveal">
+    <h2 class="h-title">Four questions you can <span class="mark">stop asking</span></h2>
+    <ul class="h-asks">
+      <li>
+        <h3>Did it get done?</h3>
+        <p>A recap every evening shows what was completed, what is pending and what needs attention.</p>
+      </li>
+      <li>
+        <h3>How much did we make?</h3>
+        <p>Bank alerts and expenses are organised in one sheet as they arrive, giving you a clearer picture of your income, spending and what is left.</p>
+      </li>
+      <li>
+        <h3>Which ad is performing better?</h3>
+        <p>Your advertising results land in a dashboard every week. Compare campaigns, track purchases and see which creatives deserve more attention.</p>
+      </li>
+      <li>
+        <h3>Which posts are people responding to?</h3>
+        <p>Your post performance lands in one dashboard, so you can see what gets attention and which content is worth creating more of.</p>
+      </li>
     </ul>
+    <p class="more">It all lives inside your own accounts, and I show you how to run the systems.</p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap read-wide prose reveal">
-    <p class="eyebrow">After the setup</p>
-    <h2>What changes in your week</h2>
-    <ul class="tick-list">
-      <li><strong>You stop chasing.</strong> A daily recap shows what each person finished and what stalled, so you know without asking on WhatsApp.</li>
-      <li><strong>You know which ads to keep.</strong> Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.</li>
-      <li><strong>You know which posts work.</strong> Your post numbers land in the same dashboard, so you see which posts bring engagement and customers, and your team makes more of them.</li>
-      <li><strong>You know your real profit any day.</strong> Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.</li>
-      <li><strong>Your setup stays when staff leave.</strong> Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.</li>
-      <li><strong>Your team runs it, not you.</strong> I train your staff to use every part of it, so the work moves while you step back.</li>
-    </ul>
-    <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a> <a class="btn btn--ghost btn--dark" href="/services/">How it works</a></p>
-  </div>
-</section>
-
-<section class="section section--tint" id="reviews">
+<section class="section" id="reviews">
   <div class="wrap reveal">
-    <p class="eyebrow">Proof</p>
-    <h2>{{home_reviews_title}}</h2>
+    <h2 class="h-title"><span class="mark">{{home_reviews_title}}</span></h2>
     <p class="section-intro">{{home_reviews_intro}}</p>
     {{{home_reviews_html}}}
   </div>
 </section>
 
+<section class="section section--tint">
+  <div class="wrap h-wide h-split reveal">
+    <figure class="h-photo"><img src="/assets/img/chinenye_image.jpg" width="1040" height="1024" alt="Chinenye, founder of The Automate Stack" loading="lazy"></figure>
+    <div>
+      <h2 class="h-title">Built by an engineer. Designed around <span class="mark">how your business works.</span></h2>
+      <p>I'm Chinenye, a software engineer and the founder of The Automate Stack.</p>
+    <p>I build every setup myself, from the workflow design and app integrations to the dashboards and final testing.</p>
+    <p>I work with business owners worldwide to identify repetitive processes, connect the tools they already use and build systems that make daily business operations easier to manage.</p>
+    <p>I don't just hand over a collection of workflows. I show you how everything works, where to find the information and how to run your new systems.</p>
+    <p><strong>Your business gets the system. You learn how to use it.</strong></p>
+      </div>
+  </div>
+</section>
+
 <section class="section">
-  <div class="wrap reveal">
-    <p class="eyebrow">Ways to start</p>
-    <h2>Pick the one that fits where you are</h2>
-    <ul class="cards cards--3">
+  <div class="wrap read-wide prose reveal">
+    <h2>Your existing tools can do more when they <span class="mark">work together.</span></h2>
+    <p>I build around the applications your business already uses, rather than making you move everything into another platform.</p>
+    <ul class="h-chips">
+      <li>Google Drive</li>
+      <li>Gmail</li>
+      <li>Google Sheets</li>
+      <li>Notion</li>
+      <li>Claude</li>
+      <li>n8n</li>
+      <li>Other business applications</li>
+    </ul>
+    <p>The tools depend on your processes and what the system needs to achieve.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap h-wide reveal">
+    <h2 class="h-title">Pick the one that <span class="mark">fits where you are</span></h2>
+    <ul class="cards cards--3 h-ways">
       <li class="card">
         <h3>I want it built for me</h3>
-        <p>I build the systems, add the dashboard and train your staff. {{#if spots_open}}I take {{spots_per_month}} new clients/month only.{{/if}}{{#if month_full}}This month is full, so you join the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
+        <p><strong>Done-for-you automation</strong></p>
+        <p>I handle the planning, workflow design, integrations, automation and dashboard setup. You get systems built around your business processes, plus guidance on how to run them.</p>
+        <p>Starting from <strong>{{{min_setup_html}}}</strong>.</p>
+        <p>{{#if spots_open}}Only {{spots_per_month}} new projects accepted each month.{{/if}}{{#if month_full}}This month is full, so you join the <span data-month="next">{{next_month}}</span> waitlist.{{/if}}</p>
         <p class="card-link"><a href="/apply/">{{apply_cta_label}}</a></p>
       </li>
       <li class="card">
-        <h3>My team will set it up</h3>
-        <p>The Starter Kit walks your staff through ready-made setups inside the apps you already use, backed by the Connect-It Guarantee.</p>
-        <p class="card-link"><a href="{{kit_path}}">See the Starter Kit</a></p>
+        <h3>I want to set it up myself</h3>
+        <p><strong>The Starter Kit</strong></p>
+        <p>Get ready-made automation setups and practical instructions to help you connect your apps and build useful systems yourself.</p>
+        <p>Backed by the Connect-It Guarantee. If a workflow will not connect, send me a screen recording and I'll help you troubleshoot it. If we still cannot get it working under the guarantee terms, you get your money back.</p>
+        <p class="card-link"><a href="{{kit_path}}">Explore the Starter Kit</a></p>
       </li>
       <li class="card">
         <h3>I want to talk it through first</h3>
-        <p>Talk through your business with me and leave knowing what to fix first and what to automate.</p>
+        <p><strong>One-on-one consultation</strong></p>
+        <p>Not sure what to automate or where to start?</p>
+        <p>Talk through your business processes with me. We'll identify what is taking too much time, what can be improved and which systems make sense for your business.</p>
         <p class="card-link"><a href="{{process_consultation_url}}" rel="noopener">{{consultation_cta}}</a></p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="section section--tint" id="buyer-questions">
+<section class="section" id="buyer-questions">
   <div class="wrap reveal">
-    <p class="eyebrow">Straight answers</p>
-    <h2>{{faq_title}}</h2>
+    <h2 class="h-title"><span class="mark">{{faq_title}}</span></h2>
     <div class="faq-list">
 {{#each home_faqs}}      <details{{open}}>
         <summary>{{question}}</summary>
@@ -95,8 +225,7 @@
 
 {{#if latest}}<section class="section">
   <div class="wrap reveal">
-    <p class="eyebrow">From the blog</p>
-    <h2>Short reads for busy owners</h2>
+    <h2 class="h-title">Short reads for <span class="mark">busy business owners</span></h2>
     <ul class="cards cards--3">
 {{#each latest}}      <li class="card">
         <h3><a href="{{url}}">{{title}}</a></h3>
@@ -107,10 +236,25 @@
   </div>
 </section>{{/if}}
 
-<section class="section section--dark">
+<section class="section section--dark h-band">
   <div class="wrap band">
-    <h2>Stop chasing your team</h2>
-    <p>{{#if spots_open}}Request your spot, then book a free 15-minute call. Only {{spots_per_month}} new clients/month, so spots go in the order people book.{{/if}}{{#if month_full}}This month is full. Join the waitlist and I will email you first when a spot opens.{{/if}}</p>
+    <h2 class="h-title" style="margin-inline:auto">Stop asking. <span class="mark">Start seeing.</span></h2>
+    <p>Your business already has processes that can work better.</p>
+    <p>Let's identify where automation can help, connect the right tools and build systems that make your business easier to manage.</p>
+    <p>{{#if spots_open}}Request a spot, then book a free 15-minute call to discuss your requirements. I accept only {{spots_per_month}} new done-for-you projects each month.{{/if}}{{#if month_full}}This month is full. Join the waitlist and I will email you first when a spot opens.{{/if}}</p>
     <p class="actions"><a class="btn" href="/apply/">{{apply_cta_label}}</a></p>
   </div>
 </section>
+
+<script>
+// Naira in Nigeria, dollars elsewhere, the same way /book does it.
+(function () {
+  var show = function (cur) { document.querySelectorAll('.money[data-ngn]').forEach(function (el) { el.textContent = cur === 'USD' ? el.dataset.usd : el.dataset.ngn; }); };
+  var saved = null;
+  try { saved = localStorage.getItem('tas_currency'); } catch (x) {}
+  var pick = saved || (new URLSearchParams(location.search).get('currency') || '').toUpperCase();
+  if (pick) show(pick);
+  else fetch('/api/geo').then(function (r) { return r.json(); }).then(function (d) { if (d.country && d.country !== 'NG') show('USD'); }).catch(function () {});
+})();
+</script>
+<script src="/assets/js/carousel.js" defer></script>

@@ -1,6 +1,6 @@
 {
-  "entity_statement": "TheAutomateStack is a done-for-you AI automation service for business owners who pay staff and still chase every task. Chinenye, a software engineer, builds the systems inside the apps you already use, adds a dashboard that shows what is working, and trains your staff to run them. It also offers the AutoStack Starter Kit for teams who would rather set it up themselves, and one-on-one consultations.",
-  "meta_description": "Done-for-you AI automation for business owners who pay staff and still chase every task. I build the systems inside the apps you already use and train your staff to run them. 3 new clients a month.",
+  "entity_statement": "The Automate Stack is an AI Automation Agency offering done-for-you AI automation and staff training. Chinenye, a software engineer, builds automations and dashboards that bring daily operations, finances and marketing into one place, then trains your team to run them. It also offers the AutoStack Starter Kit for teams who would rather set it up themselves, and one-on-one consultations.",
+  "meta_description": "AI Automation Agency: Done-for-you AI Automation + Staff Training. Automations and dashboards that bring your operations, finances and marketing into one place.",
   "knows_about": [
     "Business process automation",
     "AI automation for small teams",
@@ -16,36 +16,52 @@
   "faq_title": "Quick answers before you request a spot",
   "faqs": [
     {
-      "question": "Do I have to learn AI tools myself?",
-      "answer": "No. I set up the workflows inside your workspace and train your existing staff to run them. You get clean daily summaries without picking up another job.",
-      "link": {
-        "label": "Request my spot",
-        "href": "/apply/"
-      }
+      "question": "What exactly do you automate?",
+      "answer": "I automate business processes across lead generation, customer acquisition, sales follow-ups, email marketing, customer onboarding, retention and daily business management. I also build dashboards that help you track what is happening across these processes."
     },
     {
-      "question": "Who owns the setup if a staff member resigns?",
-      "answer": "You do. Everything lives inside your own Google Drive, Gmail and Notion. When someone leaves, the system stays in your business and the next hire works from the same files."
+      "question": "Do I have to learn AI tools myself?",
+      "answer": "No. I build and configure the workflows inside your workspace, then show you how to use and manage them. You don't need to become a developer to run your systems."
+    },
+    {
+      "question": "Do I need to change the apps my business already uses?",
+      "answer": "Not necessarily. I work with your existing tools wherever possible. If a particular process requires another application or subscription, I'll explain why before we proceed."
+    },
+    {
+      "question": "Who owns the setup if someone leaves?",
+      "answer": "You do. The systems are built inside your own accounts wherever the applications allow it. When someone leaves, your business retains access to its records and workflows, subject to the relevant platform permissions and account ownership."
+    },
+    {
+      "question": "Can you automate my entire business?",
+      "answer": "The scope depends on how your business operates and which processes can be connected reliably. We start by understanding your current workflows, identifying priorities and agreeing on what will be included in the project."
     },
     {
       "question": "How long does the setup take?",
-      "answer": "That depends on how many apps and steps your team uses. We map out the exact scope and timeline on our call before you pay anything."
+      "answer": "That depends on the number of workflows, applications and steps involved. We agree on the scope and timeline before you pay anything."
     },
     {
-      "question": "Can my team set this up without you?",
-      "answer": "Yes. The Starter Kit walks your staff through ready-made setups inside the Google Drive, Gmail and Notion you already use. If a workflow will not connect, they send me a short screen recording and I help fix it. If we still cannot get it working, you get your money back.",
+      "question": "Can my team manage the systems after you build them?",
+      "answer": "Yes. I include a walkthrough so the people responsible for running the systems understand how they work and where to find the information they need."
+    },
+    {
+      "question": "Can my team set things up without you?",
+      "answer": "Yes. The Starter Kit walks you through ready-made setups inside the apps you already use. If a workflow will not connect, send me a short screen recording and I'll help fix it. If we still cannot get it working under the guarantee terms, you get your money back.",
       "link": {
-        "label": "See the Starter Kit",
+        "label": "Explore the Starter Kit",
         "href": "/team-starter-kit/"
       }
     },
     {
       "question": "What if I want to talk it through first?",
-      "answer": "Book a one-on-one consultation. You talk through your business with me and leave knowing what to fix first and what to automate.",
+      "answer": "Book a one-on-one consultation. We'll discuss your business processes and identify what to improve and automate first.",
       "link": {
         "label": "Book a one-on-one consultation",
         "href": "site:process_consultation_url"
       }
+    },
+    {
+      "question": "Do you work with businesses outside Nigeria?",
+      "answer": "Yes. I'm based in Nigeria and work remotely with business owners worldwide."
     }
   ],
   "agent_guidance": {

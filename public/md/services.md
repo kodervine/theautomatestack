@@ -21,12 +21,29 @@ I take 3 new clients a month.
 
 ## What you get
 
--   **A daily recap.** It shows what each person finished and what stalled, so you know without asking on WhatsApp.
--   **An ads dashboard.** Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.
--   **A posts dashboard.** Your post numbers land in the same place, so you see which posts bring engagement and customers.
--   **Your real profit, any day.** Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.
--   **Setups that stay.** Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
--   **A team that runs it.** I train your staff to use every part of it, so the work moves while you step back.
+-   ### A daily recap
+
+    It shows what each person finished and what stalled, so you know without asking on WhatsApp.
+
+-   ### An ads dashboard
+
+    Your ad results are pulled into a visual dashboard every week on their own, so you see which ads brought sales and switch off the rest.
+
+-   ### A posts dashboard
+
+    Your post numbers land in the same place, so you see which posts bring engagement and customers.
+
+-   ### Your real profit, any day
+
+    Bank alerts and expenses sort themselves into one sheet as they land, not at month-end.
+
+-   ### Setups that stay
+
+    Instructions, Claude skills and trackers live in your own Google Drive and Notion, so a new hire takes over without starting from zero.
+
+-   ### A team that runs it
+
+    I train your staff to use every part of it, so the work moves while you step back.
 
 ## Where your business is today
 
@@ -41,8 +58,11 @@ On the form you pick where your business is today. These are the five stages.
 ## How it works
 
 1.  Fill in the short form. It takes two minutes.
+
 2.  Book a free 15-minute call. We review where your operations stand today and work out what to fix first.
+
 3.  If we are a fit, I walk you through the exact scope on the call and how we can work together.
+
 4.  I build the workflows myself and train your staff directly, so nothing breaks after handoff.
 
 ## Don't take it from me. Hear from others.
@@ -59,6 +79,8 @@ A WhatsApp chat. A community member writes: It worked. It updated the sheet and 
 
 It worked. It updated the sheet and my sheet dashboard too.
 
+Chinenye, founder of The Automate Stack
+
 ## Who builds it
 
 I am a software engineer, and I have built workflows like this for six and seven figure (USD) businesses. I build every workflow myself and train your staff directly. Because I never outsource your setup to junior freelancers, I only accept 3 new clients each month.
@@ -69,11 +91,11 @@ Spots go to qualified people in the order they book.
 
 Not sure if this is for you? Here is who is not a good fit.
 
-Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
+-   Skip this if you want your staff to set it up themselves. The [Team Starter Kit](https://www.theautomatestack.com/team-starter-kit/) walks them through it step by step.
 
-Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.
+-   Skip this if the real problem is trust or attitude. A system fixes forgotten tasks and automates repetitive processes so you get your time back. It cannot make the wrong person right for the role, and that is a hiring decision.
 
-Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.
+-   Skip this if you are not ready to start soon. I only take 3 new clients a month, so spots go to people who can begin now.
 
 ## Questions you may be asking
 

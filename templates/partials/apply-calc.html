@@ -1,0 +1,45 @@
+<section class="section h-ledger" id="cost">
+  <div class="wrap read-wide reveal">
+    <h2 class="h-title">How much is <span class="mark">chasing updates</span> costing you?</h2>
+    <p>You might not see the cost immediately.</p>
+    <p>It shows up in the hours spent checking whether work was completed, following up with people, correcting mistakes and moving information between different applications.</p>
+    <p>Let's estimate how much these processes are taking from your business.</p>
+    <div class="calc" data-calc>
+      <h3>Calculate your cost</h3>
+      <p class="currency-switch" role="group" aria-label="Currency">Show in
+        <button type="button" class="currency-btn" data-currency="NGN" aria-pressed="true">&#8358; (NGN)</button> |
+        <button type="button" class="currency-btn" data-currency="USD" aria-pressed="false">$ (USD)</button>
+      </p>
+      <div class="calc-fields">
+        <label>1. How many hours do you spend each week checking work, chasing updates or correcting mistakes?
+          <input type="number" inputmode="decimal" min="0" max="100" step="0.5" name="calc_hours" placeholder="Hours per week">
+        </label>
+        <label>2. What is your approximate monthly income as the business owner?
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_income" placeholder="Monthly income"></span>
+        </label>
+        <label>3. How much do you spend on monthly salaries?
+          <span class="money-input"><span class="cur-sym" aria-hidden="true">&#8358;</span><input type="number" inputmode="decimal" min="0" step="any" name="calc_payroll" placeholder="Monthly payroll"></span>
+        </label>
+        <fieldset>
+          <legend>4. Approximately what percentage of your team's paid working time goes into repetitive tasks, manual reporting, checking or redoing work?</legend>
+          <label class="pill"><input type="radio" name="calc_share" value="0.1"> 10%</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.25"> 25%</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.5"> 50%</label>
+          <label class="pill"><input type="radio" name="calc_share" value="0.75"> 75%</label>
+        </fieldset>
+        <label>5. How many hours do you spend each week manually responding to enquiries, following up with customers, sending reminders or updating records?
+          <input type="number" inputmode="decimal" min="0" max="100" step="0.5" name="calc_admin" placeholder="Hours per week">
+        </label>
+      </div>
+      <p class="actions"><button class="btn btn--big" type="button" data-calc-go>{{calc_cta}}</button></p>
+      <div class="calc-result" aria-live="polite" hidden>
+        <h3>Your results</h3>
+        <p>Estimated time spent chasing and checking work each month: <strong data-out="hours">&mdash;</strong></p>
+        <p>Estimated monthly payroll associated with repetitive work: <strong data-out="payroll">&mdash;</strong></p>
+        <p class="calc-total">Estimated annual cost of these processes: <strong data-out="yearly">&mdash;</strong></p>
+        <p class="field-note">These figures are estimates based on the information you provide. They are not an accounting statement or a guarantee of savings. The estimates help you understand where manual processes may be taking up time and resources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/assets/js/cost-calc.js"></script>
