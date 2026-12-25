@@ -6,13 +6,7 @@
 
 You hired people to help run your business. Yet, you're still spending time checking whether work was completed, asking for updates, tracking payments and trying to understand what's happening.
 
-I build connected systems that help you manage your business without constantly chasing people or handling repetitive tasks yourself.
-
-From tracking daily work and monitoring your finances to managing customer enquiries, automating follow-ups and understanding your marketing performance, everything works together using the tools your business already uses.
-
-I also train your team to run the systems.
-
-Calculate my cost Request my spot
+Calculate what this costs you Request my spot
 
 Only 3 new projects accepted each month.
 
@@ -385,10 +379,6 @@ Let's identify what can be improved and build systems that help your business ke
 Request my spot
 
 Only 3 new projects accepted each month.
-
-Disclaimer: Automation examples and demonstrations are illustrative. Actual functionality depends on the applications, integrations, account permissions and processes involved. No specific financial, revenue or productivity results are guaranteed.
-
-Meta disclaimer: This website is not affiliated with, endorsed by or sponsored by Meta Platforms, Inc. Meta and its associated products are trademarks of their respective owners.
 
 ---
 
