@@ -4,7 +4,7 @@
 
 # You pay a team and still chase them for updates. See how much money that costs you every year.
 
-You hired people to help run your business. Yet, you're still spending time checking whether work was completed, asking for updates, tracking payments and trying to understand what's happening.
+You hired people to help with your business. But you still spend time checking their work, asking for updates, recording payments and keeping track of what is happening.
 
 Calculate what this costs you Request my spot
 
@@ -14,11 +14,11 @@ Request my spot
 
 ## How much is chasing updates costing you?
 
-You might not see the cost immediately.
+Think about the time you spend checking work, asking for updates, correcting mistakes and putting information together.
 
-It shows up in the hours spent checking whether work was completed, following up with people, correcting mistakes and moving information between different applications.
+It all adds up.
 
-Let's estimate how much these processes are taking from your business.
+Let's work out what it could be costing your business.
 
 ### Calculate your cost
 
@@ -26,9 +26,9 @@ Show in  |
 
 1\. How many hours do you spend each week checking work, chasing updates or correcting mistakes?  2\. What is your approximate monthly income as the business owner? ₦ 3\. How much do you spend on monthly salaries? ₦
 
-4\. Approximately what percentage of your team's paid working time goes into repetitive tasks, manual reporting, checking or redoing work?  10%  25%  50%  75%
+4\. What percentage of your team's working time goes into repetitive tasks, manual reporting, checking or redoing work?  10%  25%  50%  75%
 
-5\. How many hours do you spend each week manually responding to enquiries, following up with customers, sending reminders or updating records?
+5\. How many hours do you spend each week responding to enquiries, following up with customers, sending reminders or updating records?
 
 ### Your results
 
@@ -42,34 +42,34 @@ These figures are estimates based on the information you provide. They are not a
 
 ## You didn't start a business to spend your day chasing updates.
 
-You hired a virtual assistant, an administrator or a social media manager to help you get things done.
+You hired a virtual assistant, an administrator or a social media manager to help with the work.
 
-But somehow, you're still the one checking whether tasks are completed.
+But you still have to check whether things are getting done.
 
-You still need to:
+You may find yourself:
 
--   Ask employees for updates across different WhatsApp conversations.
--   Check whether customer enquiries have received responses.
--   Find out which advertisements are bringing results.
--   Check whether payments have been received and recorded.
--   Spend time organising information that should already be available.
--   Follow up on tasks that people should not need to be reminded about repeatedly.
+-   Asking people for updates on WhatsApp/Email.
+-   Checking whether customer enquiries have been answered.
+-   Looking through Ads Manager to see how your ads are doing.
+-   Checking whether payments have come in.
+-   Moving information from one app to another.
+-   Following up on tasks that are still pending.
 
-And the problem doesn't stop with your team.
+And that's only part of running the business.
 
-Your customers still need attention. Your leads still need follow-ups. Your finances still need tracking. Your marketing still needs monitoring.
+You also have customers to look after, new enquiries to respond to, payments to track and marketing to manage.
 
-You see, the issue isn't always that you need more people.
+**Some of this work can be handled by automated systems. That's what I help you set up.**
 
-**Sometimes, you need better systems for the people and processes already running your business.**
+## Here's what an automated business can look like.
 
-## Here's what I can build for your business.
+From getting new enquiries to keeping customers and managing daily work, important tasks have a clear place and don't have to be handled manually every time.
 
-I build connected systems across five important areas of your business.
+1.  ### Acquire
 
-1.  ### Attract
+    **Bring new enquiries into one place.**
 
-    Organise how potential customers find you.
+    Capture leads from your website, landing pages and social media. Organise contacts and send lead magnets automatically.
 
     What is included
 
@@ -81,7 +81,9 @@ I build connected systems across five important areas of your business.
 
 2.  ### Convert
 
-    Stop letting potential customers slip through the cracks.
+    **Keep up with potential customers.**
+
+    Track enquiries, send follow-up messages, manage your sales pipeline and remind people about appointments.
 
     What is included
 
@@ -93,7 +95,9 @@ I build connected systems across five important areas of your business.
 
 3.  ### Serve
 
-    Make customer delivery easier to manage.
+    **Make it easier to look after your customers.**
+
+    Organise customer information, send welcome messages, confirm payments and manage parts of your service delivery.
 
     What is included
 
@@ -105,7 +109,9 @@ I build connected systems across five important areas of your business.
 
 4.  ### Retain
 
-    Stay connected with existing customers.
+    **Stay in touch with existing customers.**
+
+    Send follow-up emails, check in with customers, remind them about repeat purchases and reach out to people who haven't bought in a while.
 
     What is included
 
@@ -117,7 +123,9 @@ I build connected systems across five important areas of your business.
 
 5.  ### Manage
 
-    Understand what's happening behind the scenes.
+    **Keep track of what's happening in your business.**
+
+    Track daily work, organise expenses, monitor marketing and bring important business information into one place.
 
     What is included
 
@@ -130,167 +138,157 @@ I build connected systems across five important areas of your business.
 
 **One business. Connected systems. Less manual work.**
 
-You don't have to automate everything at once. We'll identify the processes that make the most sense to improve first.
+You don't have to set up everything at once. We can start with the processes that take up the most time.
 
 Request my spot
 
 ## What you get
 
-Your implementation is based on the processes we agree to automate. Depending on your project, this can include:
+Every business works differently. So, what I build depends on what you need.
+
+Here are some examples of what automated setups you might need.
 
 ### Daily business reporting
 
-**Know what your team has completed without asking everyone for updates individually.**
+**Know what your team has worked on each day.**
 
-Receive structured reports showing completed activities, outstanding tasks and important updates.
+Instead of asking everyone for updates, you can receive a daily report showing completed tasks, pending work and other important updates.
 
 ### Income and expense tracking
 
-**Know where your money is going.**
+**See where your money is going.**
 
-Organise incoming payment notifications and recorded expenses in one place. Review your recorded income, spending and what is left over. Identify your strongest sales days and understand which orders contribute most to revenue.
+Incoming payment alerts and recorded expenses can be organised in one place.
+
+You can see your recorded income, expenses and what is left. You can also check your sales by day and see which orders bring in the most money.
 
 Scrolling view of an income dashboard showing money in, money out, what is left over, the share kept, a day-by-day chart and where the money went.
 
 ### Marketing performance dashboards
 
-**Know which ads deserve more attention.**
+**See how your ads are doing.**
 
-Compare your ad creatives, track campaign performance and see where your advertising budget is going. Review important metrics such as spend, clicks, purchases and cost per result.
+Compare your ads and track spending, impressions, clicks, purchases and cost per result.
 
-Use the information to decide what to keep testing and what needs attention.
+You can see which ads are getting better results and decide what to keep testing.
 
 Scrolling view of a Meta ads dashboard showing spend, impressions, link clicks, landing page views, checkouts, purchases and spend per ad.
 
 ### Social media performance tracking
 
-**Know what your audience responds to.**
+**See which posts get the most attention.**
 
-See your top-performing posts, monitor engagement and track content performance across your social media channels.
+Track views, engagement and your posts across different channels.
 
-Identify the content worth creating more of.
+You can see your top posts and get a better idea of what your audience enjoys.
 
 Scrolling view of a social media dashboard showing views, engagement, posts, views by day, results by channel and the top posts.
 
 ### Lead management and follow-ups
 
-**Keep potential customers from getting lost in your inbox.**
+**Keep track of people who show interest in your business.**
 
-When someone sends an enquiry, their details can be captured and organised automatically.
+When someone sends an enquiry, their details can be added to a lead tracker automatically.
 
-Their information can enter a lead tracker, their conversation history can be recorded, and follow-up reminders can be created so enquiries don't depend entirely on someone remembering to respond.
+You can keep their contact details and conversation history in one place. The system can also remind you when it's time to follow up.
+
+That way, you have a record of your enquiries and know who still needs a response.
 
 ### AI-assisted Meta Ads setup
 
-**Prepare your advertising work with AI assistance.**
+**Get help preparing your ads with AI.**
 
-See how Claude can help prepare your Meta ad setup inside Ads Manager, from ad copy to campaign settings.
+See how AI can help prepare your Meta ad setup inside Ads Manager.
 
-You provide the necessary business and campaign information, review the suggestions and make the final decisions before publishing.
+You can provide your campaign details, and AI can create the ad directly on Meta Ads Dashboard. You then review everything before publishing.
 
 Screen recording of Meta Ads Manager with Claude beside it, filling in an ad's text and creative settings while the owner only types 'Yes please'.
 
 ### Documentation and team training
 
-You won't just receive a collection of workflows and be left to figure things out.
+I'll provide instructions for the systems we build and show you and your team how to use them.
 
-You'll receive instructions on how to use the systems and training for the people responsible for running them.
-
-Everything is organised around your business accounts and the applications you use, wherever possible.
+The workflows will be set up around your business accounts and existing tools wherever possible.
 
 Request my spot
 
-## Real messages from people in my community
+## Don't take it from me. See other systems running
 
-Here are some messages from people who have used the systems and workflows I've shared through my community.
+Here are a few messages from people who have tried the workflows and tools I've set up.
 
-A WhatsApp chat. The student writes: It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I'm lazy. For it to even read my dashboard and the charts too. I'm super impressed. Chinenye replies: Yesss, it's the intelligence for me oo. It knew you already had formulars and it updated accordingly.
+-   A WhatsApp chat where a community member says it automated the 70 receipts from their client.
 
-It automated the 70 receipts I got from my client. This is something that usually takes me 3 days...
+    > "It automated the 70 receipts I got from my client. This is something that usually takes me 3 days if I'm lazy..."
 
-Two WhatsApp messages from my community. One says: Seeing the scheduled posts without opening Instagram. I was wowed. The other says: The fact that I can plan, draft, design and schedule posts all by prompting Claude after connecting the apps was mind blowing for me. To think that I have battled inconsistent content creation in years due to my demanding job, I found a solution today.
+-   Two WhatsApp messages from my community about seeing scheduled posts and planning, designing and scheduling posts with Claude.
 
-Seeing the scheduled posts without opening Instagram. I was wowed.From my community
+    > "Seeing the scheduled posts without opening Instagram. I was wowed."
+
+    > "The fact that I can plan, draft, design and schedule posts all by prompting Claude after connecting the apps was mind blowing for me."
 
 Chinenye, founder of The Automate Stack
 
-## Built by a software engineer
+## A little about me
 
-I'm Chinenye, a software engineer.
+### I'm Chinenye, a software engineer and the founder of The Automate Stack.
 
-I personally design, build and test every system.
+I design and build the systems myself.
 
-Before building anything, I want to understand how your business currently operates, where information goes, which tasks are repetitive and what needs to happen differently.
+First, I'll learn how your business works and what you'd like to improve. Then I'll put the workflows together, connect the tools you use and test everything.
 
-Then I design the workflows, connect the relevant applications and build around your existing processes wherever possible.
+You'll work with me throughout the project. I'll also provide instructions and show you how to use the systems once they're ready.
 
-You work directly with me throughout the project. I don't hand your project to an unknown freelancer after the initial conversation.
-
-Once everything is ready, I provide documentation and train the people responsible for using the systems.
-
-The goal isn't to give you something you don't understand. It's to build something your business can actually use.
+My aim is to make the work easier to manage, not give you another complicated tool to figure out.
 
 ## How it works
 
-1.  ### Watch the introduction and complete the form
+1.  ### Tell me about your business.
 
-    Tell me about your business and the processes you'd like to improve.
+    Fill in the short form below. Tell me what your business does and what you'd like to automate.
 
-2.  ### Book a free 15-minute call
+2.  ### Let's have a quick call.
 
-    If your application looks like a good fit, you'll receive an opportunity to book a call. We'll discuss how your business currently operates, what you're trying to achieve and whether automation is the right solution.
+    Book a free 15-minute call. We'll talk about your business, and if we're a good fit, we'll agree on the work and the price and get started.
 
-3.  ### Get your project scope
+3.  ### I build, test and train.
 
-    I'll outline the proposed workflows, applications, deliverables, implementation cost and expected timeline. You'll know what's included before we begin.
-
-4.  ### I build and test your systems
-
-    I'll work through the agreed scope, connect your applications and test the workflows.
-
-5.  ### Get trained and take over
-
-    You'll receive the necessary documentation and training so you know how to use the systems and manage the day-to-day processes.
+    I'll set up your systems, test them and show you and your team how to use them.
 
 ## Only 3 new projects accepted each month.
 
-I personally handle the design, development, testing and handover of every project.
+I work directly on every project, from the first conversation to the final setup and training.
 
-That means I cannot take on an unlimited number of businesses at once without affecting the quality of the work.
+I limit the number of new projects I take on each month so I have enough time to work on each one.
 
-I accept a maximum of 3 new projects each month so I can give each business the attention its implementation requires.
-
-If you're ready to improve how your business operates, submit an application.
+If you'd like to work together, send in your details below.
 
 Request my spot
 
-Submitting an application does not automatically reserve a project slot. Projects are confirmed after the consultation and agreement on scope.
+_Your project is confirmed after we've discussed the work and agreed on the price and scope._
 
 ## This may not be for you if...
 
--   ### You prefer to build everything yourself.
+-   ### You'd rather set things up yourself.
 
-    That's perfectly fine. The [Starter Kit](https://www.theautomatestack.com/team-starter-kit/) is a better place to begin if you want to learn and set up workflows independently.
+    That's fine. The [Starter Kit](https://www.theautomatestack.com/team-starter-kit/) is a good place to start if you want to build your own automations.
 
--   ### Your main problem is a people or trust issue.
+-   ### You're looking for a way to fix problems with your staff.
 
-    Automation can help organise work, reduce repetitive tasks and make information easier to track. It cannot fix dishonesty, poor attitude or a lack of accountability.
+    Automation can help you track work and reduce repetitive tasks. But it won't solve every people-related problem.
 
--   ### You expect automation to fix every broken process.
+-   ### You want to automate a process that isn't clear yet.
 
-    Sometimes a business process needs to be clarified or improved before it can be automated. I'll work with you to understand the process first.
+    Sometimes, we need to sort out how a task is done before we can automate it. I'll help you look at the process before we start building.
 
--   ### You're not ready to participate in the implementation.
+-   ### You aren't ready to be involved.
 
-    I'll handle the technical work, but I still need your input, access to the relevant applications and feedback during the project.
+    I'll handle the technical work, but I'll still need to understand how your business works. I'll also need your feedback and access to the tools involved.
 
 ## Let's talk about your business.
 
-If you're spending too much time chasing updates, managing repetitive tasks or trying to find information that should already be available, let's explore what can be improved.
+Tell me a little about what you do and what you'd like to make easier.
 
-Complete the form below. I'll review your application and, if it looks like a good fit, you'll be able to book a free 15-minute call.
-
-### Request your project spot
+### Request my spot
 
 Thank you, . Pick a time for your free 15-minute call below. I read your answers before we talk so we get straight to your bottleneck.
 
@@ -308,75 +306,63 @@ Only 3 new projects accepted each month.
 
 What kind of businesses do you work with?
 
-I work with businesses that have repetitive processes they want to organise, improve or automate.
+I work with businesses that spend time on repetitive tasks and want a better way to manage them.
 
-This can include service businesses, consulting agencies, online businesses and other companies that need better ways to manage customers, sales, marketing or daily operations.
-
-The best way to know whether I can help is to explain your current process during the application.
+This includes service businesses, consulting agencies, online businesses and other companies that want to improve how they manage customers, sales, marketing and daily work.
 
 Can you automate my entire business?
 
-I can build connected systems across different areas of your business, including lead capture, sales follow-ups, customer onboarding, email marketing, financial tracking and internal operations.
+I can build systems for different parts of your business, including lead capture, sales follow-ups, customer onboarding, email marketing, payment notifications and daily operations.
 
-However, the exact scope depends on your business, existing processes, applications and budget. We'll identify what makes sense to automate first.
+We'll first look at what you do and decide which processes make sense to automate.
 
-Can you help with getting and following up with leads?
+Can you help me get and follow up with leads?
 
-Yes. I can build systems that capture enquiries, organise potential customers, track their progress and automate relevant follow-ups.
+Yes. I can set up systems that collect enquiries, organise leads, track conversations and send follow-up messages.
 
-I can also connect landing pages, forms and email platforms to create a more organised lead management process.
+I can also connect your website forms, landing pages and email tools.
 
-Do I need to change the applications my business already uses?
+Do I need to change the apps I already use?
 
-Not necessarily.
+Not necessarily. I try to work with the tools you already have.
 
-Where possible, I'll build around your existing applications and connect them to the workflows.
-
-If a new application or subscription is required, I'll explain why and discuss the cost with you before implementation.
+If we need another app or paid subscription, I'll let you know before we start.
 
 Will the systems belong to my business?
 
-Yes. The systems are built around your business accounts and agreed ownership arrangements.
-
-Where possible, applications and workflows will be set up under accounts you control, rather than leaving your business dependent on my personal accounts.
+Yes. Where possible, I'll set everything up using accounts your business owns and controls.
 
 What happens if a staff member leaves?
 
-The workflows should not depend on one person remembering every repetitive task.
+Your workflows and business information won't have to depend on that one person.
 
-I'll provide documentation and training so the relevant people can understand how the systems work. Where access or permissions need to change after someone leaves, your business can manage those changes through its accounts.
+I'll provide instructions on how the systems work. You can also update user access when someone leaves.
 
-How long does implementation take?
+How long will it take?
 
-It depends on the number of workflows, the applications involved and the complexity of your existing processes.
+It depends on what we're building and how many tools need to be connected.
 
-You'll receive an estimated timeline after we've discussed the scope of your project.
+I'll give you an estimated timeline before we start.
 
-Will I receive support after implementation?
+Will I get support after the setup?
 
-Yes. Your project includes a defined handover and post-implementation support period. The duration and what it covers will be stated in your project agreement before work begins.
-
-Ongoing maintenance or additional changes outside the agreed scope can be discussed separately.
+Yes. Your project includes a support period after handover. I'll explain what it covers and how long it lasts before we begin.
 
 Do I need to understand AI or automation?
 
-No.
-
-You don't need a technical background. I'll handle the technical setup and explain how to use the systems during training.
+No. I'll handle the setup and show you how to use everything.
 
 How much does it cost?
 
 Done-for-you projects start from ₦200,000.
 
-The final cost depends on the number of workflows, applications, integrations and the complexity of the implementation.
+The final price depends on the work involved, the number of workflows and the tools we need to connect.
 
-Any additional software subscriptions will be discussed separately before the project begins.
+Any extra software costs will be discussed before we start.
 
-## Ready to stop chasing updates?
+## Ready to spend less time chasing updates?
 
-You don't have to keep managing every repetitive task manually.
-
-Let's identify what can be improved and build systems that help your business keep moving.
+Let's look at the work that takes up your time and see what we can automate.
 
 Request my spot
 

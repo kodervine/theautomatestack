@@ -977,3 +977,10 @@ label.pill, label.level { border-radius: .75rem; }
   .calc [data-calc-go] { padding: .95rem .75rem; font-size: .95rem; }
   .calc [data-calc-go]::after { content: none; }
 }
+
+/* Community screenshots on /apply, each with its words underneath */
+.h-quotes { list-style: none; margin: var(--space-6) 0; padding: 0; display: grid; gap: var(--space-8); align-items: start; }
+.h-quotes li { min-width: 0; background: var(--white); border-radius: 1rem; padding: var(--space-4); box-shadow: 0 10px 30px rgba(26,17,16,.08); }
+.h-quotes img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.h-quotes blockquote { margin: var(--space-4) 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.5; }
+@media (min-width: 48rem) { .h-quotes { grid-template-columns: 1fr 1fr; } }
