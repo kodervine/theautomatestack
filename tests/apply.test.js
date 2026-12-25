@@ -63,6 +63,7 @@ test("email events carry the before-your-call link from config", () => {
   const { value } = validateApplication(good);
   assert.match(applyEventPayload(value, { tag: "Ready", month: "December", nextMonth: "January" }).prepareUrl, /\/apply\/prepare\/$/);
   assert.match(applyStartedPayload(value).prepareUrl, /\/apply\/prepare\/$/);
+  assert.equal(applyStartedPayload(value).priceLine, `Done-for-you setups start at ${minSetupLabel()}.`);
 });
 
 test("routing: willing to start and a spot gets the call, tagged Ready, whatever the revenue", () => {

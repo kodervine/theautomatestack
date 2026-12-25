@@ -209,6 +209,7 @@ export function applyStartedPayload(v) {
   return {
     firstName: v.name.split(" ")[0],
     applyUrl: `${site.site_url}/apply/#application`,
+    priceLine: `Done-for-you setups start at ${minSetupLabel()}.`,
     prepareUrl: prepareUrl(v.email),
     kitUrl: site.site_url + applyCfg.kit_path,
     whatsappUrl: site.whatsapp_url || "",
