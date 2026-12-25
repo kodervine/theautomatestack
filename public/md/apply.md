@@ -132,6 +132,8 @@ I build connected systems across five important areas of your business.
 
 You don't have to automate everything at once. We'll identify the processes that make the most sense to improve first.
 
+Request my spot
+
 ## What you get
 
 Your implementation is based on the processes we agree to automate. Depending on your project, this can include:
@@ -379,6 +381,8 @@ Let's identify what can be improved and build systems that help your business ke
 Request my spot
 
 Only 3 new projects accepted each month.
+
+Request my spot
 
 ---
 

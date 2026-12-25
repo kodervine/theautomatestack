@@ -116,6 +116,7 @@
     </ol>
     <p><strong>One business. Connected systems. Less manual work.</strong></p>
     <p>You don't have to automate everything at once. We'll identify the processes that make the most sense to improve first.</p>
+    <p class="actions apply-cta"><a class="btn btn--big" href="#application">{{apply_start_cta}}</a></p>
   </div>
 </section>
 
@@ -423,3 +424,13 @@
 
 <script type="application/json" id="apply-data">{{{apply_json}}}</script>
 <script type="module" src="/assets/js/apply.js"></script>
+
+<div class="sticky-cta" id="apply-sticky"><a class="btn" href="#application">{{apply_start_cta}}</a></div>
+<script>
+// On phones the button stays at the bottom, and steps aside while the form itself is on screen.
+(function () {
+  var bar = document.getElementById("apply-sticky"), form = document.getElementById("application");
+  if (!bar || !form || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (e) { bar.hidden = e[0].isIntersecting; }).observe(form);
+})();
+</script>

@@ -969,3 +969,11 @@ label.pill, label.level { border-radius: .75rem; }
 .h-photo { border-radius: 47% 53% 46% 54% / 52% 47% 53% 48%; }
 .h-split .h-photo img { border-radius: 47% 53% 46% 54% / 52% 47% 53% 48%; }
 .h-photo::after { inset: -1.1rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c8996c' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M44 3C73 -1 99 20 98 49C99 77 77 99 49 97C22 99 1 78 3 50C2 26 18 9 40 4C46 2.5 53 2 59 3'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M66 3C87 11 101 32 97 57M36 98C17 92 3 77 2 58'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ---------- /apply buttons on phones ---------- */
+.calc [data-calc-go] { margin-top: var(--space-4); }
+.sticky-cta[hidden] { display: none; }
+@media (max-width: 36rem) {
+  .calc [data-calc-go] { padding: .95rem .75rem; font-size: .95rem; }
+  .calc [data-calc-go]::after { content: none; }
+}
