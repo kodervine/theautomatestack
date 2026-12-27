@@ -106,6 +106,7 @@ test("/masterclass/ follows config/masterclass.json: draft keeps the bridge page
     assert.ok(Number(apply.min_setup_ngn) > 0, "a ready page needs min_setup_ngn in config/apply.json");
     assert.ok(html.includes("\u20a6" + Number(apply.min_setup_ngn).toLocaleString("en-US")), "the starting price from config is on the page");
     assert.match(html, /data-pixel-event="MasterclassClick"/, "the register button sends its own event");
+    assert.match(html, /data-pixel-standard="Lead"/, "a click on register counts as a Lead");
     assert.doesNotMatch(html, /location\.replace\(/, "the landing page does not jump away on its own");
     assert.doesNotMatch(html, /\[CHINENYE/, "no placeholder is left on the live page");
   } else {

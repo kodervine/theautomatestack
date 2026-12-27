@@ -20,6 +20,8 @@ More guides will be added here as I make them. Your details are saved so I can f
 
 ## Class replays
 
+### AI Literacy for Non-technical Business Owners, Vol. 1
+
 ### How to Track Every Naira/Dollar Coming In & Going Out on Autopilot
 
 ## Want the full setups?

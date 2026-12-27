@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack</title>
-  <meta name="description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
+  <title>Claim and Verify Your Business on ChatGPT (AI Literacy Vol. 2) | The Automate Stack</title>
+  <meta name="description" content="A free live class on claiming and verifying your business profile in ChatGPT Business Hub. Step by step, no coding.">
   <link rel="canonical" href="https://www.theautomatestack.com/masterclass/">
   <meta name="robots" content="noindex, nofollow">
   
@@ -14,14 +14,14 @@
 
   <meta property="og:site_name" content="The Automate Stack">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack">
-  <meta property="og:description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
+  <meta property="og:title" content="Claim and Verify Your Business on ChatGPT (AI Literacy Vol. 2) | The Automate Stack">
+  <meta property="og:description" content="A free live class on claiming and verifying your business profile in ChatGPT Business Hub. Step by step, no coding.">
   <meta property="og:url" content="https://www.theautomatestack.com/masterclass/">
   <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
   
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AI Literacy for Non-technical Business Owners, Vol. 1 | The Automate Stack">
-  <meta name="twitter:description" content="A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.">
+  <meta name="twitter:title" content="Claim and Verify Your Business on ChatGPT (AI Literacy Vol. 2) | The Automate Stack">
+  <meta name="twitter:description" content="A free live class on claiming and verifying your business profile in ChatGPT Business Hub. Step by step, no coding.">
   <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq =
 fbq('init', '1067023309651592');
 fbq('track', 'PageView');
 (function () {
-  var data = {"custom_event":"MasterclassPageView","content_name":"Live masterclass","content_category":"masterclass"};
+  var data = {"custom_event":"MasterclassPageView","content_name":"Claim and Verify Your Business on ChatGPT (AI Literacy Vol. 2)","content_category":"masterclass"};
   // A page with its own event name (the call and application pages), so ads can optimise for it without mixing in other pages.
   var customEvent = data.custom_event;
   delete data.custom_event;
@@ -48,6 +48,9 @@ fbq('track', 'PageView');
     var el = e.target.closest && e.target.closest('[data-pixel-event]');
     if (!el) return;
     fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    // A button can also count as a standard event (data-pixel-standard="Lead"), so ads can optimise for it.
+    var standard = el.getAttribute('data-pixel-standard');
+    if (standard) fbq('track', standard, { content_name: data.content_name || '', content_category: 'masterclass' });
     var href = el.tagName === 'A' && el.href;
     if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
@@ -118,29 +121,33 @@ document.addEventListener('click', function (e) {
   <main id="main">
 <section class="hero sales-hero hero--stack h-ledger">
   <div class="wrap hero-stack">
-    <p class="callout">Free live class &bull; Sunday 27 December, 8 PM Lagos time</p>
-    <h1>Do not enter 2027 using AI only for <span class="mark">captions</span> and Image/Video Generation.</h1>
-    <p class="lead">Most business owners use only 5% of what AI can do. On Sunday 27 December at 8 PM Lagos time, I am building a working setup with you live on screen. Zero coding is required. Come with any questions you have about AI. We will be having a Q&amp;A session too.</p>
-    <p class="actions" style="margin-bottom:var(--space-6)"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="https://luma.com/qeo9xyak" rel="noopener">Click here to Register free</a></p>
+    <p class="callout">Free live class &bull; Sunday 10 January, 8 PM Lagos time</p>
+    <h1>People are now asking ChatGPT about businesses. Is your own information <span class="mark">correct</span>?</h1>
+    <p class="lead">OpenAI now lets eligible businesses claim their profile through ChatGPT Business Hub. On Sunday 10 January at 8 PM Lagos time, I will walk you through it live, step by step. No coding.</p>
+    <p class="actions" style="margin-bottom:var(--space-6)"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-pixel-standard="Lead" data-register href="https://luma.com/3nnx4fow" rel="noopener">Click here to Register free</a></p>
     <p class="lead">Have a team? I will also show you how I set this up for business owners and train your staff. Done-for-you setups start from <span class="money" data-ngn="₦200,000" data-usd="$500">₦200,000</span>.</p>
   </div>
 </section>
 
 <section class="section" id="inside">
   <div class="wrap h-wide reveal">
-    <h2 class="h-title">What I will <span class="mark">show you live</span></h2>
-    <ol class="h-flow h-flow--3">
+    <h2 class="h-title">What we will <span class="mark">cover</span></h2>
+    <ol class="h-flow">
       <li>
-        <h3>Your posts.</h3>
-        <p>See which ones are working, so you can repeat them.</p>
+        <h3>ChatGPT Business Hub.</h3>
+        <p>What it is, in plain English.</p>
       </li>
       <li>
-        <h3>Your ads.</h3>
-        <p>Watch AI create them, pull results, and show which ones sell.</p>
+        <h3>Your listing.</h3>
+        <p>How to find your business listing.</p>
       </li>
       <li>
-        <h3>Your income and expenses.</h3>
-        <p>Sorted for you, automatically.</p>
+        <h3>Proof.</h3>
+        <p>How to prove the business is yours.</p>
+      </li>
+      <li>
+        <h3>Your claim.</h3>
+        <p>How to send it for approval.</p>
       </li>
     </ol>
   </div>
@@ -148,8 +155,8 @@ document.addEventListener('click', function (e) {
 
 <section class="section section--dark h-band">
   <div class="wrap band">
-    <h2 class="h-title" style="margin-inline:auto">Sunday 27 December, 8 PM Lagos time. <span class="mark">Free to attend.</span></h2>
-    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-register href="https://luma.com/qeo9xyak" rel="noopener">Register free</a></p>
+    <h2 class="h-title" style="margin-inline:auto">Sunday 10 January, 8 PM Lagos time. <span class="mark">Free to attend.</span></h2>
+    <p class="actions"><a class="btn btn--big" data-pixel-event="MasterclassClick" data-pixel-standard="Lead" data-register href="https://luma.com/3nnx4fow" rel="noopener">Register free</a></p>
   </div>
 </section>
 

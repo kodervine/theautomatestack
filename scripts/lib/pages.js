@@ -290,7 +290,7 @@ function masterclassEntries({ site, drafts }) {
       template: "pages/masterclass-landing.html",
       layout: "base-sales.html",
       title: `${cfg.class_name} | ${site.publisher_name}`,
-      description: "A free live masterclass for business owners who promote on Instagram. See what AI can do beyond captions, and build the setup live.",
+      description: "A free live class on claiming and verifying your business profile in ChatGPT Business Hub. Step by step, no coding.",
       noindex: true,
       extra: {
         header_note: "Free live masterclass",
@@ -299,7 +299,7 @@ function masterclassEntries({ site, drafts }) {
         class_time: cfg.class_time,
         class_when: `${cfg.class_date}, ${cfg.class_time}`,
         min_setup_price_html: minSetupHtml(applyCfg, kitRate(readStarterKit())),
-        pixel_json: JSON.stringify({ custom_event: "MasterclassPageView", content_name: "Live masterclass", content_category: "masterclass" }).replace(/</g, "\\u003c"),
+        pixel_json: JSON.stringify({ custom_event: "MasterclassPageView", content_name: cfg.class_name, content_category: "masterclass" }).replace(/</g, "\\u003c"),
       },
     },
   ];

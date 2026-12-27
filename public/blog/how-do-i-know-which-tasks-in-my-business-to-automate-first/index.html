@@ -173,6 +173,9 @@ fbq('track', 'PageView');
     var el = e.target.closest && e.target.closest('[data-pixel-event]');
     if (!el) return;
     fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    // A button can also count as a standard event (data-pixel-standard="Lead"), so ads can optimise for it.
+    var standard = el.getAttribute('data-pixel-standard');
+    if (standard) fbq('track', standard, { content_name: data.content_name || '', content_category: 'masterclass' });
     var href = el.tagName === 'A' && el.href;
     if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();

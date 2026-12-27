@@ -86,6 +86,9 @@ fbq('track', 'PageView');
     var el = e.target.closest && e.target.closest('[data-pixel-event]');
     if (!el) return;
     fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    // A button can also count as a standard event (data-pixel-standard="Lead"), so ads can optimise for it.
+    var standard = el.getAttribute('data-pixel-standard');
+    if (standard) fbq('track', standard, { content_name: data.content_name || '', content_category: 'masterclass' });
     var href = el.tagName === 'A' && el.href;
     if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
       e.preventDefault();
@@ -200,6 +203,10 @@ fbq('track', 'PageView');
 <section class="section section--tint" id="replays">
   <div class="wrap read-wide">
     <h2 class="h-title">Class <span class="mark">replays</span></h2>
+    <article class="replay" id="ai-literacy-vol-1">
+      <h3>AI Literacy for Non-technical Business Owners, Vol. 1</h3>
+      <div class="replay-frame"><iframe src="https://www.youtube-nocookie.com/embed/19tHaYPs-BY?rel=0&amp;playsinline=1" title="AI Literacy for Non-technical Business Owners, Vol. 1, class replay" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    </article>
     <article class="replay" id="income-and-spending">
       <h3>How to Track Every Naira/Dollar Coming In &amp; Going Out on Autopilot</h3>
       <div class="replay-frame"><iframe src="https://www.youtube-nocookie.com/embed/HbNhOH3J7zo?rel=0&amp;playsinline=1" title="How to Track Every Naira/Dollar Coming In &amp; Going Out on Autopilot, class replay" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
