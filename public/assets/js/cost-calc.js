@@ -1,6 +1,7 @@
 // The "what the chasing costs you" calculator and the naira/dollar switch. No libraries.
 // The visitor's own numbers only: nothing is assumed and nothing is sent anywhere from here.
 // Currency: a saved choice wins, then ?currency=usd|ngn, then the visitor's country (Nigeria = naira, elsewhere = dollars).
+// A page whose calculator has no switch (/apply) uses the country only.
 import { costOf, hourlyRate, WEEKS_PER_MONTH } from "./cost-math.js";
 
 const KEY = "tas_currency";
@@ -78,7 +79,8 @@ export function initCalc(root) {
     render();
   }
 
-  root.querySelectorAll("[data-currency]").forEach((b) => b.addEventListener("click", () => setCurrency(b.dataset.currency, true)));
+  const buttons = root.querySelectorAll("[data-currency]");
+  buttons.forEach((b) => b.addEventListener("click", () => setCurrency(b.dataset.currency, true)));
   // /apply keeps the results closed until the button is pressed.
   const result = root.querySelector(".calc-result");
   root.querySelector("[data-calc-go]")?.addEventListener("click", () => { render(); result.hidden = false; result.scrollIntoView({ block: "nearest" }); });
@@ -86,14 +88,16 @@ export function initCalc(root) {
   root.addEventListener("input", render);
   root.addEventListener("change", render);
 
-  const saved = store.get();
-  const param = new URLSearchParams(location.search).get("currency");
+  // A calculator with no switch (/apply) goes by the country alone: no saved choice, no ?currency=.
+  const saved = buttons.length ? store.get() : null;
+  const param = buttons.length ? new URLSearchParams(location.search).get("currency") : null;
   if (saved) setCurrency(saved, false);
   else if (param) setCurrency(param.toUpperCase(), false);
   else {
     setCurrency("NGN", false);
     fetch("/api/geo").then((r) => r.json()).then((d) => {
-      if (!store.get() && d.country && d.country !== "NG") setCurrency("USD", false);
+      if (buttons.length && store.get()) return; // they pressed a switch while we were asking
+      if (d.country && d.country !== "NG") setCurrency("USD", false);
     }).catch(() => { /* unknown location: stay on naira */ });
   }
 

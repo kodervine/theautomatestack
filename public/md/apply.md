@@ -22,8 +22,6 @@ Let's work out what it could be costing your business.
 
 ### Calculate your cost
 
-Show in  |
-
 1\. How many hours do you spend each week checking work, chasing updates or correcting mistakes?  2\. What is your approximate monthly income as the business owner? ₦ 3\. How much do you spend on monthly salaries? ₦
 
 4\. What percentage of your team's working time goes into repetitive tasks, manual reporting, checking or redoing work?  10%  25%  50%  75%
