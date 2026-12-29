@@ -126,17 +126,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
--   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   ### [How do I price my product when costs keep rising?](https://www.theautomatestack.com/blog/how-do-i-price-my-product-when-costs-keep-rising/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+    Work out what each item really costs you, including delivery, packaging, data and your time, then add the profit you need. Review prices on a set schedule instead of reacting each time. Tell customers early and plainly when prices change. A simple cost sheet makes these decisions much easier and less stressful.
 
--   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
+-   ### [How much should a small business spend on ads before it sees a result?](https://www.theautomatestack.com/blog/how-much-should-a-small-business-spend-on-ads-before-it-sees-a-result/)
 
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
+    There is no fixed number. Decide an amount you can afford to lose, run one test with one offer for a set number of days, and judge it by payments, not likes. If it pays, spend a little more. If it does not, change the offer or the reply speed before spending again. Never use money you need for stock or rent.
 
--   ### [Why am I always tired and busy in my business without making real progress?](https://www.theautomatestack.com/blog/why-am-i-always-tired-and-busy-in-my-business-without-making-progress/)
+-   ### [What questions should my business answer on its website so customers find me?](https://www.theautomatestack.com/blog/what-questions-should-my-business-answer-on-its-website-so-customers-find-me/)
 
-    Because small chores add up. Answering five price questions, hunting for a receipt, sending a payment link and updating a sheet each take two minutes, so they feel harmless. Together they break your focus all day. Move the repeatable chores into simple automated flows and your head is free for the work that moves the business.
+    The ones your customers already ask you: price, how it works, delivery or location, how to pay, what happens if something goes wrong, and who it is for. Collect them from your DMs and calls, then answer each in a few plain sentences. These pages are what search and AI tools pull from when someone asks a similar question.
 
 ---
 

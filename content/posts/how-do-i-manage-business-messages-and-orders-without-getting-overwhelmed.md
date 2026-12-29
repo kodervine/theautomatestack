@@ -3,12 +3,12 @@ title: "How do I manage business messages and orders without getting overwhelmed
 slug: how-do-i-manage-business-messages-and-orders-without-getting-overwhelmed
 question: "How do I manage business messages and orders without getting overwhelmed?"
 summary: "Move orders and money out of your chat threads and into one structured place. Capture each order in a sheet or form with the customer, item, payment status and delivery, then use the chat only for conversation. You stop scrolling fifty unread messages trying to remember who paid and who needs delivery."
-date: 2026-12-05
-updated: 2026-12-05
+date: 2026-12-21
+updated: 2026-12-21
 tags:
   - automation
   - instagram dms
-status: draft
+status: ready
 image: /blog/images/how-do-i-manage-business-messages-and-orders-without-getting-overwhelmed/orders-out-of-chats.png
 source_post: ""
 medium_url: ""

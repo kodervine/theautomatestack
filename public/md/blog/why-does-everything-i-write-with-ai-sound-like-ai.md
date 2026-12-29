@@ -113,17 +113,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
+-   ### [How do I write ad copy that sells when I am not a writer?](https://www.theautomatestack.com/blog/how-do-i-write-ad-copy-that-sells-when-i-am-not-a-writer/)
+
+    Write to one person about one problem, say what you offer in plain words, and end with one clear action. Use AI to draft several versions, then pick one and make it sound like you. You do not need to be clever. You need to be clear, and clear copy beats clever copy for most small businesses.
+
 -   ### [How do I turn one idea into a week of posts?](https://www.theautomatestack.com/blog/how-do-i-turn-one-idea-into-a-week-of-posts/)
 
     Start with one lesson you already teach, in three to six sentences. Give it to an AI tool with your voice and a rule not to invent anything, and ask for one newsletter, three short captions and three hooks. Edit them, add one real example, and spread them across your week.
 
--   ### [How do solo founders stay consistent on Instagram, LinkedIn and email without burning out?](https://www.theautomatestack.com/blog/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/)
+-   ### [How do I keep track of content for several clients without missing anything?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-content-for-several-clients/)
 
-    Make one core idea, then let it turn into everything else. A single voice note or short idea becomes a caption, a LinkedIn post and a newsletter paragraph through a connected process. You create once and the pieces are drafted for you, so consistency stops depending on how much energy you have that day.
-
--   ### [Why does using ChatGPT still take me hours every week?](https://www.theautomatestack.com/blog/why-does-using-chatgpt-still-take-me-hours-every-week/)
-
-    Because you start from a blank chat every time and re-explain your business, your voice and your offers. The fix is a persistent workspace, such as a Claude Project, that already holds your brand voice, your offers and your rules. You stop briefing a stranger and start working with something that already knows you.
+    Keep every client's posts in one calendar, one row per post, with a status on each: idea, drafted, designed, approved or scheduled. Then you can answer is this week's content ready by looking, not by guessing. AI can draft the captions and designs, and you approve each one.
 
 ---
 

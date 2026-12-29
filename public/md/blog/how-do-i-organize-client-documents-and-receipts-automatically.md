@@ -86,17 +86,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
--   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   ### [What are the signs of business owner burnout and how do I fix it?](https://www.theautomatestack.com/blog/what-are-the-signs-of-business-owner-burnout-and-how-do-i-fix-it/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+    Common signs include waking up to messages, doing admin at midnight, never knowing your exact profit, and feeling dread when your phone buzzes. Each has a practical operational fix, such as automated replies, a profit sheet or a post-payment chain. These are not medical advice. If you feel unwell, speak to a professional.
 
--   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
+-   ### [How do I get customers to pay on time without chasing them?](https://www.theautomatestack.com/blog/how-do-i-get-customers-to-pay-on-time-without-chasing-them/)
 
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
+    Make payment the first step instead of the last. Ask for payment or a deposit up front where you can, send a clear invoice with a pay link the same day, and set automatic reminders before and after the due date. Clear terms stated early mean fewer awkward chases later.
 
--   ### [Why am I always tired and busy in my business without making real progress?](https://www.theautomatestack.com/blog/why-am-i-always-tired-and-busy-in-my-business-without-making-progress/)
+-   ### [What happens to my business when a staff member resigns?](https://www.theautomatestack.com/blog/what-happens-to-my-business-when-a-staff-member-resigns/)
 
-    Because small chores add up. Answering five price questions, hunting for a receipt, sending a payment link and updating a sheet each take two minutes, so they feel harmless. Together they break your focus all day. Move the repeatable chores into simple automated flows and your head is free for the work that moves the business.
+    If the work lives in their head and their personal accounts, you start from zero. If it lives in your own Google Drive, Notion and sheets, with written steps and a tracker, the next person opens the same files and carries on. Own the logins, write the instructions down, and keep every tracker where you can see it.
 
 ---
 

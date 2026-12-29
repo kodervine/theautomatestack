@@ -113,17 +113,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
--   ### [How do I remind clients to pay invoices or finish checkout without sounding desperate?](https://www.theautomatestack.com/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/)
+-   ### [How do I know if I'm actually making a profit or just moving money around?](https://www.theautomatestack.com/blog/how-do-i-know-if-i-am-actually-making-a-profit/)
 
-    Take yourself out of the awkward part. Write the reminders once in a calm tone, then let a timed sequence send them: a gentle nudge, a clear reminder, and a firm final notice. The same words go to everyone, so it never feels personal, and you stop chasing money while you are annoyed.
+    Put the money coming in and the money going out in the same sheet, then subtract. What is left at the end of the month is what you kept. If you only track what comes in, a busy month can look like a good month when it was not. This is a simple way to see your numbers, not accounting advice.
 
--   ### [How do I keep track of daily business expenses and profit without spending hours on spreadsheets?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-daily-expenses-and-profit-without-spreadsheet-hours/)
+-   ### [How do I keep a record of my income when customers pay by bank transfer?](https://www.theautomatestack.com/blog/how-do-i-keep-a-record-of-my-income-when-customers-pay-by-bank-transfer/)
 
-    Stop typing the numbers yourself. Send receipts and bank alerts to one place, let a simple setup read each one and add a row to a Google Sheet, and let one formula work out profit. You check the sheet once a week instead of building it every night. The setup does the typing, you do the checking.
+    Treat the bank alert as your receipt and put every alert into one sheet, in the same format, on a fixed day each week. You can do it by hand, or let an AI tool read your alert emails and fill the sheet. Check the total against your bank, which stays the source of truth.
 
--   ### [How do I chase unpaid invoices without sounding rude?](https://www.theautomatestack.com/blog/how-do-i-chase-unpaid-invoices-without-sounding-rude/)
+-   ### [What should I write down every time a customer pays me?](https://www.theautomatestack.com/blog/what-should-i-write-down-every-time-a-customer-pays-me/)
 
-    Write three reminders once: a friendly nudge, a clear reminder and a firm final notice. Then send the right one on the right day. The same calm words every time means you never chase money while you are annoyed. Let AI draft them in your voice, and read every message before it goes.
+    Write down five things: the date, the amount, who paid (a first name or an order number, never an account number), what it was for, and how it came in. That is enough to answer how much you made this month in a minute, without going back through your bank.
 
 ---
 

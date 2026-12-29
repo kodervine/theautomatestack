@@ -3,12 +3,12 @@ title: "How do I keep getting clients when I am burned out from creating content
 slug: how-do-i-keep-getting-clients-when-i-am-burned-out-from-creating-content
 question: "How do I keep getting clients when I am burned out from creating content?"
 summary: "Stop treating content as a daily treadmill and connect it to lead capture. Reuse what you already made, let a keyword or link in each post start a conversation, and have an automatic follow-up nurture the people who show interest. Quiet weeks then still bring enquiries, because old posts keep working for you."
-date: 2026-12-04
-updated: 2026-12-04
+date: 2026-12-19
+updated: 2026-12-19
 tags:
   - content
   - automation
-status: draft
+status: ready
 image: /blog/images/how-do-i-keep-getting-clients-when-i-am-burned-out-from-creating-content/posts-that-keep-working.png
 source_post: ""
 medium_url: ""

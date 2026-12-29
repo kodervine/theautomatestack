@@ -8,7 +8,7 @@ updated: 2026-12-14
 tags:
   - online selling
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-much-should-a-small-business-spend-on-ads-before-it-sees-a-result/test-budget.png
 source_post: ""
 medium_url: ""

@@ -8,7 +8,7 @@ updated: 2026-12-28
 tags:
   - aeo
   - getting started
-status: draft
+status: ready
 image: /blog/images/what-questions-should-my-business-answer-on-its-website-so-customers-find-me/questions-to-answer.png
 source_post: ""
 medium_url: ""

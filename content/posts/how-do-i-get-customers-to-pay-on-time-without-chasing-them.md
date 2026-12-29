@@ -8,7 +8,7 @@ updated: 2026-12-19
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-do-i-get-customers-to-pay-on-time-without-chasing-them/pay-on-time.png
 source_post: ""
 medium_url: ""

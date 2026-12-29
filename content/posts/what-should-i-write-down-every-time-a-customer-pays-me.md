@@ -3,12 +3,12 @@ title: "What should I write down every time a customer pays me?"
 slug: what-should-i-write-down-every-time-a-customer-pays-me
 question: "What should I write down every time a customer pays me?"
 summary: "Write down five things: the date, the amount, who paid (a first name or an order number, never an account number), what it was for, and how it came in. That is enough to answer how much you made this month in a minute, without going back through your bank."
-date: 2026-11-26
-updated: 2026-11-26
+date: 2026-12-08
+updated: 2026-12-08
 tags:
   - automation
   - ai tools
-status: draft
+status: ready
 image: /blog/images/what-should-i-write-down-every-time-a-customer-pays-me/five-things.png
 source_post: ""
 medium_url: ""

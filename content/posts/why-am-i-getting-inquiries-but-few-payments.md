@@ -8,7 +8,7 @@ updated: 2026-12-18
 tags:
   - online selling
   - automation
-status: draft
+status: ready
 image: /blog/images/why-am-i-getting-inquiries-but-few-payments/inquiry-to-payment.png
 source_post: ""
 medium_url: ""

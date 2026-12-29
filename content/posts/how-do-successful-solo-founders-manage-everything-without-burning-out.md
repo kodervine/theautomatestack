@@ -8,7 +8,7 @@ updated: 2026-12-07
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-do-successful-solo-founders-manage-everything-without-burning-out/calm-workday.png
 source_post: ""
 medium_url: ""

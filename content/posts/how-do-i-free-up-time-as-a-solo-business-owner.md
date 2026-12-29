@@ -3,12 +3,12 @@ title: "How do I free up time as a solo business owner?"
 slug: how-do-i-free-up-time-as-a-solo-business-owner
 question: "How do I free up time as a solo business owner?"
 summary: "Audit your last 48 hours and highlight every task where you copied, pasted, forwarded or typed the same sentence again. That is robot work. Pick the biggest one, write down its steps and automate it. You free up time by removing repeat tasks, not by working faster or hiring first."
-date: 2026-12-02
-updated: 2026-12-02
+date: 2026-12-11
+updated: 2026-12-11
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-do-i-free-up-time-as-a-solo-business-owner/48-hour-audit.png
 source_post: ""
 medium_url: ""

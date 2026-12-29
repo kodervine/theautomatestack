@@ -8,7 +8,7 @@ updated: 2026-12-16
 tags:
   - ai tools
   - online selling
-status: draft
+status: ready
 image: /blog/images/can-ai-run-my-ads-for-me-and-what-should-i-never-hand-over/ai-and-ads.png
 source_post: ""
 medium_url: ""

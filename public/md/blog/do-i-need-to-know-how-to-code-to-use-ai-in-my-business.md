@@ -106,17 +106,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
+-   ### [Is it worth paying someone to set up AI for my business, or should my team do it?](https://www.theautomatestack.com/blog/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/)
+
+    If someone on your team has the time and wants to learn, let them set it up with a guided kit. If nobody has the time, if you are the bottleneck, or if the setup touches several apps like ads, bank alerts and reports, pay someone to build it and train your team. Both work. The wrong choice is doing neither because you are busy.
+
 -   ### [What do I need to start using AI in my business?](https://www.theautomatestack.com/blog/what-do-i-need-to-start-using-ai-in-my-business/)
 
     Less than you think. One AI tool, one task you repeat every week, a few lines about your business and about 30 minutes. You do not need to code or buy anything first. Start with one job, get it working, then add the next.
 
--   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   ### [How do I check if AI tools are recommending my business?](https://www.theautomatestack.com/blog/how-do-i-check-if-ai-tools-are-recommending-my-business/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
-
--   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
-
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
+    Ask them the questions your customers would ask, using plain wording and your city or niche, and note whether you are named. Do it in more than one tool and repeat monthly. Write the answers in a simple sheet. Results change and vary between tools, so treat it as a rough guide, not a score.
 
 ---
 

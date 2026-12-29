@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Automate Stack Blog, page 5</title>
+  <meta name="description" content="Straight answers on using AI and automation to save time in your business, from The Automate Stack.">
+  <link rel="canonical" href="https://www.theautomatestack.com/blog/page/5/">
+  
+  <link rel="prev" href="https://www.theautomatestack.com/blog/page/4/">
+  <link rel="next" href="https://www.theautomatestack.com/blog/page/6/">
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="The Automate Stack Blog" href="https://www.theautomatestack.com/blog/rss.xml">
+
+  <meta property="og:site_name" content="The Automate Stack">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Automate Stack Blog">
+  <meta property="og:description" content="Straight answers on using AI and automation to save time in your business, from The Automate Stack.">
+  <meta property="og:url" content="https://www.theautomatestack.com/blog/page/5/">
+  <meta property="og:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Automate Stack Blog">
+  <meta name="twitter:description" content="Straight answers on using AI and automation to save time in your business, from The Automate Stack.">
+  <meta name="twitter:image" content="https://www.theautomatestack.com/assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Lato:wght@400;700&amp;family=Poppins:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/brand.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.theautomatestack.com/#organization",
+  "name": "The Automate Stack",
+  "url": "https://www.theautomatestack.com/",
+  "logo": "https://www.theautomatestack.com/assets/img/logo.png",
+  "description": "The Automate Stack is an AI Automation Agency offering done-for-you AI automation and staff training. Chinenye, a software engineer, builds automations and dashboards that bring daily operations, finances and marketing into one place, then trains your team to run them. It also offers the AutoStack Starter Kit for teams who would rather set it up themselves, and one-on-one consultations.",
+  "knowsAbout": [
+    "Business process automation",
+    "AI automation for small teams",
+    "Google Workspace automation",
+    "Notion",
+    "Claude Projects and Claude skills",
+    "Staff training on AI tools",
+    "Payment and bank alert tracking",
+    "Ad and social media reporting dashboards",
+    "AI automation training"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Chinenye Anikwenze"
+  },
+  "areaServed": [
+    "Nigeria",
+    "Africa",
+    "Worldwide"
+  ],
+  "sameAs": [
+    "https://www.instagram.com/kodervine/",
+    "https://www.tiktok.com/@theautomatestack",
+    "https://www.youtube.com/@the_automatestack",
+    "https://www.instagram.com/theautomatestack",
+    "https://theautomatestack.medium.com/",
+    "https://selar.com/m/theautomatestack"
+  ]
+}
+  </script>
+  <script>
+// Not on a local copy of the site, so testing never reaches the real Pixel.
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { window.fbq = function () {}; } else { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); }
+fbq('init', '1067023309651592');
+fbq('track', 'PageView');
+(function () {
+  var data = {};
+  // A page with its own event name (the call and application pages), so ads can optimise for it without mixing in other pages.
+  var customEvent = data.custom_event;
+  delete data.custom_event;
+  if (customEvent) fbq('trackCustom', customEvent, data);
+  // A setup page: tell Meta which product is being viewed.
+  if (data.content_ids) fbq('track', 'ViewContent', data);
+  // A button that names its own event (data-pixel-event), such as the masterclass register button. The page waits a moment so the event is sent before it moves on.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-pixel-event]');
+    if (!el) return;
+    fbq('trackCustom', el.getAttribute('data-pixel-event'), { content_name: data.content_name || '' });
+    // A button can also count as a standard event (data-pixel-standard="Lead"), so ads can optimise for it.
+    var standard = el.getAttribute('data-pixel-standard');
+    if (standard) fbq('track', standard, { content_name: data.content_name || '', content_category: 'masterclass' });
+    var href = el.tagName === 'A' && el.href;
+    if (href && el.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      setTimeout(function () { location.href = href; }, 250);
+    }
+  });
+  // Someone presses a buy button, on their way to Selar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.btn--big');
+    if (a && data.content_ids) fbq('track', 'InitiateCheckout', data);
+  }, { passive: true });
+  // The free-resource form: someone leaves their details to be contacted. Meta calls that a Lead.
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.classList || !form.classList.contains('lead-form') || form.__leadSent) return;
+    form.__leadSent = true;
+    e.preventDefault();
+    fbq('track', 'Lead', { content_name: form.elements.freebie ? form.elements.freebie.value : '', content_category: 'free resource' });
+    setTimeout(function () { form.submit(); }, 250); // a moment for the browser to send the event before the page moves on
+  });
+  // The page Selar sends buyers back to after paying. Counted once per visit, and only when a setup is named in the link.
+  var m = /^\/before-you-go\/?$/.test(location.pathname) && new URLSearchParams(location.search).get('setup');
+  if (m) {
+    try { if (sessionStorage.getItem('px-purchase-' + m)) return; sessionStorage.setItem('px-purchase-' + m, '1'); } catch (x) {}
+    fbq('track', 'Purchase', { content_ids: [m], currency: 'NGN', value: 0 });
+  }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1067023309651592&amp;ev=PageView&amp;noscript=1"></noscript>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+  <header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/img/logo.png" alt="The Automate Stack logo" width="36" height="36">
+      <span>theautomatestack</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/freebies/">Start here</a>
+      <a href="/services/">Done-for-you</a>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-haspopup="true">Products</button>
+        <ul class="menu-panel">
+          <li><a href="/team-starter-kit/"><strong>Starter Kit</strong><span>Your team sets up AI inside your own apps</span></a></li>
+        </ul>
+      </div>
+      <a href="/blog/" aria-current="page">Blog</a>
+    </nav>
+    <a class="btn header-cta" href="/apply/">Request my spot</a>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile">
+        <a href="/freebies/">Start here</a>
+        <a href="/services/">Done-for-you</a>
+        <a href="/team-starter-kit/">Starter Kit</a>
+        <a href="/blog/">Blog</a>
+        <a href="/apply/" class="btn">Request my spot</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+  <main id="main">
+<section class="hero hero--short blog-hero">
+  <div class="wrap">
+    <p class="eyebrow">Blog</p>
+    <h1><span class="mark">The Automate Stack Blog</span></h1>
+    <p class="lead">Straight answers on using AI and automation to save time in your business, from The Automate Stack.</p>
+
+    <form id="blog-search" class="filters" role="search" hidden>
+      <div class="field field--search">
+        <label for="q" class="visually-hidden">Search posts</label>
+        <input id="q" name="q" type="search" placeholder="Search posts by keyword or topic" autocomplete="off">
+      </div>
+      <div class="field field--topic">
+        <label for="topic" class="visually-hidden">Filter by topic</label>
+        <select id="topic" name="topic">
+          <option value="">All topics (67)</option>
+          <option value="automation">automation (39)</option>
+          <option value="getting started">getting started (25)</option>
+          <option value="ai tools">ai tools (17)</option>
+          <option value="online selling">online selling (13)</option>
+          <option value="instagram dms">instagram dms (12)</option>
+          <option value="content">content (9)</option>
+          <option value="aeo">aeo (7)</option>
+          <option value="black friday">black friday (5)</option>
+          <option value="instagram">instagram (5)</option>
+          <option value="ai writing">ai writing (4)</option>
+          <option value="starter kit">starter kit (2)</option>
+          <option value="chatbots">chatbots (1)</option>
+        </select>
+      </div>
+      <button type="button" id="clear-filters" class="clear-btn" hidden>Clear</button>
+    </form>
+
+    <noscript>
+      <ul class="tag-list tag-list--row" aria-label="Topics">
+        <li><a class="chip" href="/blog/tags/automation/">automation <span>39</span></a></li>
+        <li><a class="chip" href="/blog/tags/getting-started/">getting started <span>25</span></a></li>
+        <li><a class="chip" href="/blog/tags/ai-tools/">ai tools <span>17</span></a></li>
+        <li><a class="chip" href="/blog/tags/online-selling/">online selling <span>13</span></a></li>
+        <li><a class="chip" href="/blog/tags/instagram-dms/">instagram dms <span>12</span></a></li>
+        <li><a class="chip" href="/blog/tags/content/">content <span>9</span></a></li>
+        <li><a class="chip" href="/blog/tags/aeo/">aeo <span>7</span></a></li>
+        <li><a class="chip" href="/blog/tags/black-friday/">black friday <span>5</span></a></li>
+        <li><a class="chip" href="/blog/tags/instagram/">instagram <span>5</span></a></li>
+        <li><a class="chip" href="/blog/tags/ai-writing/">ai writing <span>4</span></a></li>
+        <li><a class="chip" href="/blog/tags/starter-kit/">starter kit <span>2</span></a></li>
+        <li><a class="chip" href="/blog/tags/chatbots/">chatbots <span>1</span></a></li>
+      </ul>
+    </noscript>
+  </div>
+</section>
+
+<section class="section blog-list">
+  <div class="wrap">
+    <p id="blog-status" class="blog-status" role="status" aria-live="polite" hidden></p>
+    <div id="blog-results" hidden></div>
+    <div id="blog-default">
+      <ul class="cards" id="post-list">
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/what-daily-small-business-tasks-can-be-automated-in-2026/" tabindex="-1" aria-hidden="true"><img src="/blog/images/what-daily-small-business-tasks-can-be-automated-in-2026/seven-tasks.png" alt="What daily small business tasks can actually be automated in 2026?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/what-daily-small-business-tasks-can-be-automated-in-2026/">What daily small business tasks can actually be automated in 2026?</a></h2>
+            <p>More than most people think. Receipt and expense tracking, first replies to DMs, invoice reminders, client onboarding, file organizing, weekly income summaries and content drafting can all run in the background. The test is simple: if the steps are the same every time, a setup can usually do it. Start with one.</p>
+            <p class="meta"><time datetime="2026-11-27">27 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/how-do-i-stop-answering-the-same-customer-questions-twenty-times-a-day/" tabindex="-1" aria-hidden="true"><img src="/blog/images/how-do-i-stop-answering-the-same-customer-questions-twenty-times-a-day/repeat-questions.png" alt="How do I stop answering the same customer questions twenty times a day?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/how-do-i-stop-answering-the-same-customer-questions-twenty-times-a-day/">How do I stop answering the same customer questions twenty times a day?</a></h2>
+            <p>Write the answers once, then put them where customers ask. Turn your top ten questions into saved replies, a short FAQ page and an automatic first response that handles price, delivery, payment and order status. You still step in for anything unusual, but the repeats stop eating your day.</p>
+            <p class="meta"><time datetime="2026-11-26">26 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/what-should-happen-the-second-a-client-pays-you/" tabindex="-1" aria-hidden="true"><img src="/blog/images/what-should-happen-the-second-a-client-pays-you/after-payment-chain.png" alt="What should happen the second a client pays you, so you do not look disorganized?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/what-should-happen-the-second-a-client-pays-you/">What should happen the second a client pays you, so you do not look disorganized?</a></h2>
+            <p>Payment should trigger a chain: a welcome message, the intake form, a client folder, a row in your client sheet and a link to book the first session. Build that chain once and every new client gets the same smooth start within a minute, whether you are working, asleep or offline.</p>
+            <p class="meta"><time datetime="2026-11-25">25 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/" tabindex="-1" aria-hidden="true"><img src="/blog/images/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/one-idea-many-posts.png" alt="How do solo founders stay consistent on Instagram, LinkedIn and email without burning out?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">content</p>
+            <h2><a href="/blog/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/">How do solo founders stay consistent on Instagram, LinkedIn and email without burning out?</a></h2>
+            <p>Make one core idea, then let it turn into everything else. A single voice note or short idea becomes a caption, a LinkedIn post and a newsletter paragraph through a connected process. You create once and the pieces are drafted for you, so consistency stops depending on how much energy you have that day.</p>
+            <p class="meta"><time datetime="2026-11-24">24 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/why-does-using-chatgpt-still-take-me-hours-every-week/" tabindex="-1" aria-hidden="true"><img src="/blog/images/why-does-using-chatgpt-still-take-me-hours-every-week/blank-chat-vs-workspace.png" alt="Why does using ChatGPT still take me hours every week?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">ai tools</p>
+            <h2><a href="/blog/why-does-using-chatgpt-still-take-me-hours-every-week/">Why does using ChatGPT still take me hours every week?</a></h2>
+            <p>Because you start from a blank chat every time and re-explain your business, your voice and your offers. The fix is a persistent workspace, such as a Claude Project, that already holds your brand voice, your offers and your rules. You stop briefing a stranger and start working with something that already knows you.</p>
+            <p class="meta"><time datetime="2026-11-23">23 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/" tabindex="-1" aria-hidden="true"><img src="/blog/images/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/reminder-timeline.png" alt="How do I remind clients to pay invoices or finish checkout without sounding desperate?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/">How do I remind clients to pay invoices or finish checkout without sounding desperate?</a></h2>
+            <p>Take yourself out of the awkward part. Write the reminders once in a calm tone, then let a timed sequence send them: a gentle nudge, a clear reminder, and a firm final notice. The same words go to everyone, so it never feels personal, and you stop chasing money while you are annoyed.</p>
+            <p class="meta"><time datetime="2026-11-22">22 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/why-do-people-ask-for-my-price-in-the-dms-and-never-reply-again/" tabindex="-1" aria-hidden="true"><img src="/blog/images/why-do-people-ask-for-my-price-in-the-dms-and-never-reply-again/speed-to-lead.png" alt="Why do people ask for my price in the DMs and never reply again?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">instagram dms</p>
+            <h2><a href="/blog/why-do-people-ask-for-my-price-in-the-dms-and-never-reply-again/">Why do people ask for my price in the DMs and never reply again?</a></h2>
+            <p>Because by the time you answered, they had already moved on. A price question is a buying signal with a short shelf life. If the reply comes hours later, the buyer has asked someone else. An automatic first reply that gives the price or a link and asks one question keeps the conversation alive while you are busy.</p>
+            <p class="meta"><time datetime="2026-11-21">21 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/should-i-hire-a-virtual-assistant-or-automate-my-admin-first/" tabindex="-1" aria-hidden="true"><img src="/blog/images/should-i-hire-a-virtual-assistant-or-automate-my-admin-first/human-or-software.png" alt="Should I hire a virtual assistant for admin work, or is there a cheaper way?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/should-i-hire-a-virtual-assistant-or-automate-my-admin-first/">Should I hire a virtual assistant for admin work, or is there a cheaper way?</a></h2>
+            <p>Automate the repetitive, rule-based tasks first: data entry, reminders, invoices and follow-ups. Hire a person for judgment, relationships and anything that changes every time. If you hire first, you pay a human to do robot work and you spend weeks explaining a process that is not written down yet.</p>
+            <p class="meta"><time datetime="2026-11-20">20 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/how-do-i-organize-client-documents-and-receipts-automatically/" tabindex="-1" aria-hidden="true"><img src="/blog/images/how-do-i-organize-client-documents-and-receipts-automatically/file-routing.png" alt="How do I organize client documents and receipts automatically for a small business?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/how-do-i-organize-client-documents-and-receipts-automatically/">How do I organize client documents and receipts automatically for a small business?</a></h2>
+            <p>Give every file a single place to land, then let a simple setup rename it, sort it into a client folder and log it in a sheet the moment it arrives. You stop scrolling through WhatsApp for proof of payment. Start with one folder and one naming rule, and add the automation after the rule is clear.</p>
+            <p class="meta"><time datetime="2026-11-19">19 November 2026</time> &middot; 2 min read</p>
+          </div>
+        </li>
+        <li class="card card--post">
+          <a class="card-thumb" href="/blog/how-do-i-test-an-automation-before-i-trust-it/" tabindex="-1" aria-hidden="true"><img src="/blog/images/how-do-i-test-an-automation-before-i-trust-it/test-first.png" alt="How do I test an automation before I trust it?" width="1200" height="630" loading="lazy"></a>
+          <div class="card-body">
+            <p class="label">automation</p>
+            <h2><a href="/blog/how-do-i-test-an-automation-before-i-trust-it/">How do I test an automation before I trust it?</a></h2>
+            <p>Run it on five normal examples, add two messy ones, and compare each result with what you would have done by hand. Keep a human check on anything that touches money or customers. Test again after any change.</p>
+            <p class="meta"><time datetime="2026-11-19">19 November 2026</time> &middot; 3 min read</p>
+          </div>
+        </li>
+      </ul>
+      <nav class="pager" aria-label="Pagination"><a rel="prev" href="/blog/page/4/">&larr; Newer</a><span>Page 5 of 7</span><a rel="next" href="/blog/page/6/">Older &rarr;</a></nav>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById("blog-search");
+  if (!form || !window.fetch) return;
+  form.hidden = false;
+  var input = document.getElementById("q"), topic = document.getElementById("topic"), clear = document.getElementById("clear-filters");
+  var status = document.getElementById("blog-status");
+  var results = document.getElementById("blog-results"), normal = document.getElementById("blog-default");
+  var data = null, ticket = 0, state = { q: "", tag: "" };
+
+  function load() {
+    if (data) return Promise.resolve(data);
+    return fetch("/blog/search.json").then(function (r) { return r.json(); }).then(function (d) { data = d; return d; });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function matches(p) {
+    if (state.tag && p.tags.indexOf(state.tag) < 0) return false;
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var hay = (p.title + " " + p.summary + " " + p.tags.join(" ")).toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function sync() {
+    var qs = [];
+    if (state.q) qs.push("q=" + encodeURIComponent(state.q));
+    if (state.tag) qs.push("tag=" + encodeURIComponent(state.tag));
+    history.replaceState(null, "", location.pathname + (qs.length ? "?" + qs.join("&") : ""));
+    topic.value = state.tag;
+    clear.hidden = !(state.q || state.tag);
+  }
+  function card(p) {
+    var li = el("li", "card card--post");
+    if (p.image) {
+      var ta = el("a", "card-thumb"); ta.href = p.url; ta.tabIndex = -1; ta.setAttribute("aria-hidden", "true");
+      var im = el("img"); im.src = p.image; im.alt = p.title; im.width = 1200; im.height = 630; im.loading = "lazy";
+      ta.appendChild(im); li.appendChild(ta);
+    }
+    var body = el("div", "card-body");
+    if (p.tags[0]) body.appendChild(el("p", "label", p.tags[0]));
+    var h = el("h2"), a = el("a", "", p.title); a.href = p.url; h.appendChild(a);
+    body.appendChild(h);
+    body.appendChild(el("p", "", p.summary));
+    body.appendChild(el("p", "meta", p.date_display + " · " + p.reading_time + " min read"));
+    li.appendChild(body);
+    return li;
+  }
+  function render() {
+    var mine = ++ticket;
+    sync();
+    if (!state.q && !state.tag) { results.hidden = true; status.hidden = true; normal.hidden = false; return; }
+    load().then(function (posts) {
+      if (mine !== ticket) return; // a newer search or filter replaced this one
+      var found = posts.filter(matches);
+      results.textContent = "";
+      var ul = el("ul", "cards");
+      found.forEach(function (p) { ul.appendChild(card(p)); });
+      results.appendChild(ul);
+      var what = (state.tag ? "“" + state.tag + "”" : "") + (state.tag && state.q ? " and " : "") + (state.q ? "“" + state.q + "”" : "");
+      status.textContent = found.length ? found.length + (found.length === 1 ? " post for " : " posts for ") + what + "." : "No posts match " + what + ". Try fewer words or clear the filters.";
+      status.hidden = false; results.hidden = false; normal.hidden = true;
+    }).catch(function () { normal.hidden = false; });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  input.addEventListener("input", function () { state.q = input.value.trim(); render(); });
+  topic.addEventListener("change", function () { state.tag = topic.value; render(); });
+  clear.addEventListener("click", function () { state.q = ""; state.tag = ""; input.value = ""; render(); input.focus(); });
+  var params = new URLSearchParams(location.search);
+  state.q = params.get("q") || ""; state.tag = params.get("tag") || "";
+  input.value = state.q;
+  render();
+})();
+</script>
+
+  </main>
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span>theautomatestack</span></a>
+      <p class="footer-tagline">AI Automation Agency. Done-for-you AI automation and staff training.</p>
+      <a class="btn btn--small" href="/apply/">Request my spot</a>
+    </div>
+    <nav class="footer-col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/freebies/">Free resources</a></li>
+        <li><a href="/team-starter-kit/">Starter Kit</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Work with me">
+      <h2>Work with me</h2>
+      <ul>
+        <li><a href="/services/">Done-for-you setup</a></li>
+        <li><a href="/apply/">Request my spot</a></li>
+        <li><a href="https://selar.com/1r07r0f120" rel="noopener">Book a one-on-one consultation</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Follow">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/kodervine/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@theautomatestack" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@the_automatestack" rel="noopener">YouTube</a></li>
+        <li><a href="mailto:support@theautomatestack.com">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 The Automate Stack. All rights reserved. <a href="/privacy/">Privacy note</a></p>
+    <p class="footer-notice">Based in Nigeria. I work with business owners across Africa and worldwide, fully remotely.</p>
+    <p class="footer-notice">Registered with the Corporate Affairs Commission of Nigeria. Business Name No. 9841634.</p>
+    <p class="footer-notice">This site uses the Meta Pixel to measure my ads. It saves cookies on your device. See the <a href="/privacy/">privacy note</a> for what it records and how to opt out.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>

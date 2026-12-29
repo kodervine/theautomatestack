@@ -8,7 +8,7 @@ updated: 2026-12-20
 tags:
   - online selling
   - automation
-status: draft
+status: ready
 image: /blog/images/how-do-i-get-repeat-customers-instead-of-always-looking-for-new-ones/repeat-customers.png
 source_post: ""
 medium_url: ""

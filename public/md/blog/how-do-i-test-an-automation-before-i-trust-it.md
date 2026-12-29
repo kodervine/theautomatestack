@@ -112,17 +112,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
--   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   ### [What are the signs of business owner burnout and how do I fix it?](https://www.theautomatestack.com/blog/what-are-the-signs-of-business-owner-burnout-and-how-do-i-fix-it/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+    Common signs include waking up to messages, doing admin at midnight, never knowing your exact profit, and feeling dread when your phone buzzes. Each has a practical operational fix, such as automated replies, a profit sheet or a post-payment chain. These are not medical advice. If you feel unwell, speak to a professional.
 
--   ### [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
+-   ### [How do I follow up with customers after they buy so they buy again?](https://www.theautomatestack.com/blog/how-do-i-follow-up-with-customers-after-they-buy-so-they-buy-again/)
 
-    Let the basics run without you. Automatic replies, link delivery, payment confirmation and lead capture can keep going while you rest. Decide in advance what must be answered fast, what can wait and what only you can handle. Then a weekend away stops costing you sales, and your phone stops owning you.
+    Send a short thank you, check in when the product should have arrived, ask for honest feedback, and then share something useful or new a few weeks later. Make each message about them, not about selling. A simple automated sequence does this for every customer without you remembering.
 
--   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
+-   ### [How do I manage business messages and orders without getting overwhelmed?](https://www.theautomatestack.com/blog/how-do-i-manage-business-messages-and-orders-without-getting-overwhelmed/)
 
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
+    Move orders and money out of your chat threads and into one structured place. Capture each order in a sheet or form with the customer, item, payment status and delivery, then use the chat only for conversation. You stop scrolling fifty unread messages trying to remember who paid and who needs delivery.
 
 ---
 

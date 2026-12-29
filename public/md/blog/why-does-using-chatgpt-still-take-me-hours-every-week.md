@@ -81,17 +81,17 @@ I teach non-technical professionals and founders to scale their business operati
 
 ## Keep reading
 
--   ### [How do I remind clients to pay invoices or finish checkout without sounding desperate?](https://www.theautomatestack.com/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/)
+-   ### [How do I check if AI tools are recommending my business?](https://www.theautomatestack.com/blog/how-do-i-check-if-ai-tools-are-recommending-my-business/)
 
-    Take yourself out of the awkward part. Write the reminders once in a calm tone, then let a timed sequence send them: a gentle nudge, a clear reminder, and a firm final notice. The same words go to everyone, so it never feels personal, and you stop chasing money while you are annoyed.
+    Ask them the questions your customers would ask, using plain wording and your city or niche, and note whether you are named. Do it in more than one tool and repeat monthly. Write the answers in a simple sheet. Results change and vary between tools, so treat it as a rough guide, not a score.
 
--   ### [How do I keep track of daily business expenses and profit without spending hours on spreadsheets?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-daily-expenses-and-profit-without-spreadsheet-hours/)
+-   ### [Is it worth paying someone to set up AI for my business, or should my team do it?](https://www.theautomatestack.com/blog/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/)
 
-    Stop typing the numbers yourself. Send receipts and bank alerts to one place, let a simple setup read each one and add a row to a Google Sheet, and let one formula work out profit. You check the sheet once a week instead of building it every night. The setup does the typing, you do the checking.
+    If someone on your team has the time and wants to learn, let them set it up with a guided kit. If nobody has the time, if you are the bottleneck, or if the setup touches several apps like ads, bank alerts and reports, pay someone to build it and train your team. Both work. The wrong choice is doing neither because you are busy.
 
--   ### [What do I need to start using AI in my business?](https://www.theautomatestack.com/blog/what-do-i-need-to-start-using-ai-in-my-business/)
+-   ### [How do I keep track of content for several clients without missing anything?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-content-for-several-clients/)
 
-    Less than you think. One AI tool, one task you repeat every week, a few lines about your business and about 30 minutes. You do not need to code or buy anything first. Start with one job, get it working, then add the next.
+    Keep every client's posts in one calendar, one row per post, with a status on each: idea, drafted, designed, approved or scheduled. Then you can answer is this week's content ready by looking, not by guessing. AI can draft the captions and designs, and you approve each one.
 
 ---
 

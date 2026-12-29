@@ -8,7 +8,7 @@ updated: 2026-12-23
 tags:
   - aeo
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-do-customers-find-my-business-when-they-ask-chatgpt-or-google-instead-of-scrolling/ask-and-be-found.png
 source_post: ""
 medium_url: ""

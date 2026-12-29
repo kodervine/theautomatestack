@@ -8,7 +8,7 @@ updated: 2026-12-24
 tags:
   - content
   - ai tools
-status: draft
+status: ready
 image: /blog/images/is-it-safe-to-let-ai-write-and-design-my-clients-content/you-approve.png
 source_post: ""
 medium_url: ""

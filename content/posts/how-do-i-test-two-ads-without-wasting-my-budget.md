@@ -8,7 +8,7 @@ updated: 2026-12-15
 tags:
   - online selling
   - instagram
-status: draft
+status: ready
 image: /blog/images/how-do-i-test-two-ads-without-wasting-my-budget/two-ad-test.png
 source_post: ""
 medium_url: ""

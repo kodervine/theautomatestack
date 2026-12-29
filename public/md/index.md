@@ -266,17 +266,17 @@ Yes. I'm based in Nigeria and work remotely with business owners worldwide.
 
 ## Short reads for busy business owners
 
--   ### [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   ### [How do I check if AI tools are recommending my business?](https://www.theautomatestack.com/blog/how-do-i-check-if-ai-tools-are-recommending-my-business/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+    Ask them the questions your customers would ask, using plain wording and your city or niche, and note whether you are named. Do it in more than one tool and repeat monthly. Write the answers in a simple sheet. Results change and vary between tools, so treat it as a rough guide, not a score.
 
--   ### [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
+-   ### [Is it worth paying someone to set up AI for my business, or should my team do it?](https://www.theautomatestack.com/blog/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/)
 
-    Let the basics run without you. Automatic replies, link delivery, payment confirmation and lead capture can keep going while you rest. Decide in advance what must be answered fast, what can wait and what only you can handle. Then a weekend away stops costing you sales, and your phone stops owning you.
+    If someone on your team has the time and wants to learn, let them set it up with a guided kit. If nobody has the time, if you are the bottleneck, or if the setup touches several apps like ads, bank alerts and reports, pay someone to build it and train your team. Both work. The wrong choice is doing neither because you are busy.
 
--   ### [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
+-   ### [What questions should my business answer on its website so customers find me?](https://www.theautomatestack.com/blog/what-questions-should-my-business-answer-on-its-website-so-customers-find-me/)
 
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
+    The ones your customers already ask you: price, how it works, delivery or location, how to pay, what happens if something goes wrong, and who it is for. Collect them from your DMs and calls, then answer each in a few plain sentences. These pages are what search and AI tools pull from when someone asks a similar question.
 
 [All posts](https://www.theautomatestack.com/blog/)
 

@@ -8,7 +8,7 @@ updated: 2026-12-17
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/what-happens-to-my-business-when-a-staff-member-resigns/files-stay.png
 source_post: ""
 medium_url: ""

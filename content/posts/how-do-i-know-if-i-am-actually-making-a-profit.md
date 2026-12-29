@@ -3,12 +3,12 @@ title: "How do I know if I'm actually making a profit or just moving money aroun
 slug: how-do-i-know-if-i-am-actually-making-a-profit
 question: "How do I know if I'm actually making a profit or just moving money around?"
 summary: "Put the money coming in and the money going out in the same sheet, then subtract. What is left at the end of the month is what you kept. If you only track what comes in, a busy month can look like a good month when it was not. This is a simple way to see your numbers, not accounting advice."
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-13
+updated: 2026-12-13
 tags:
   - automation
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-do-i-know-if-i-am-actually-making-a-profit/in-minus-out.png
 source_post: ""
 medium_url: ""

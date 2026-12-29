@@ -8,7 +8,7 @@ updated: 2026-12-10
 tags:
   - instagram dms
   - automation
-status: draft
+status: ready
 image: /blog/images/people-click-my-ad-and-message-me-but-i-reply-too-late-how-do-i-fix-that/ad-to-dm-speed.png
 source_post: ""
 medium_url: ""

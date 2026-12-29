@@ -8,7 +8,7 @@ updated: 2026-12-12
 tags:
   - content
   - ai writing
-status: draft
+status: ready
 image: /blog/images/how-do-i-write-ad-copy-that-sells-when-i-am-not-a-writer/plain-ad-copy.png
 source_post: ""
 medium_url: ""

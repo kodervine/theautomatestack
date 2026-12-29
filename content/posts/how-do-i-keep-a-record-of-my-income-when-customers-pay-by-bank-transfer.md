@@ -8,7 +8,7 @@ updated: 2026-12-10
 tags:
   - automation
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-do-i-keep-a-record-of-my-income-when-customers-pay-by-bank-transfer/alert-to-sheet.png
 source_post: ""
 medium_url: ""

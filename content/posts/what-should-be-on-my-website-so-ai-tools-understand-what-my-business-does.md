@@ -8,7 +8,7 @@ updated: 2026-12-25
 tags:
   - aeo
   - getting started
-status: draft
+status: ready
 image: /blog/images/what-should-be-on-my-website-so-ai-tools-understand-what-my-business-does/website-checklist.png
 source_post: ""
 medium_url: ""

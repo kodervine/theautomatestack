@@ -8,7 +8,7 @@ updated: 2026-12-13
 tags:
   - content
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-can-i-make-ad-images-without-paying-a-designer-every-time/template-ad-images.png
 source_post: ""
 medium_url: ""

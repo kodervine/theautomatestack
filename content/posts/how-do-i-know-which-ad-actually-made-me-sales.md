@@ -8,7 +8,7 @@ updated: 2026-12-11
 tags:
   - instagram
   - online selling
-status: draft
+status: ready
 image: /blog/images/how-do-i-know-which-ad-actually-made-me-sales/tag-every-ad.png
 source_post: ""
 medium_url: ""

@@ -8,7 +8,7 @@ updated: 2026-12-08
 tags:
   - instagram
   - online selling
-status: draft
+status: ready
 image: /blog/images/i-boosted-a-post-and-got-likes-but-no-sales-what-went-wrong/likes-vs-sales.png
 source_post: ""
 medium_url: ""

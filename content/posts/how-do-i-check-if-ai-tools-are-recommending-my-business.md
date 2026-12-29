@@ -8,7 +8,7 @@ updated: 2026-12-29
 tags:
   - aeo
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-do-i-check-if-ai-tools-are-recommending-my-business/ai-check.png
 source_post: ""
 medium_url: ""

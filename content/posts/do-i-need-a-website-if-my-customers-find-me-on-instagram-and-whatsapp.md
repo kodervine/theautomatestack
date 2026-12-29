@@ -8,7 +8,7 @@ updated: 2026-12-26
 tags:
   - aeo
   - online selling
-status: draft
+status: ready
 image: /blog/images/do-i-need-a-website-if-my-customers-find-me-on-instagram-and-whatsapp/own-your-place.png
 source_post: ""
 medium_url: ""

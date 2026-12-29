@@ -8,7 +8,7 @@ updated: 2026-12-24
 tags:
   - aeo
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-do-i-get-my-business-mentioned-by-chatgpt-claude-gemini-and-perplexity/be-quotable.png
 source_post: ""
 medium_url: ""

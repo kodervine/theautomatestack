@@ -8,7 +8,7 @@ updated: 2026-12-27
 tags:
   - aeo
   - online selling
-status: draft
+status: ready
 image: /blog/images/how-do-i-get-customers-from-google-without-paying-for-ads/free-customers.png
 source_post: ""
 medium_url: ""

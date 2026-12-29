@@ -3,12 +3,12 @@ title: "Should I hire help because I am overwhelmed in my business?"
 slug: should-i-hire-help-because-i-am-overwhelmed-in-my-business
 question: "Should I hire help because I am overwhelmed in my business?"
 summary: "Not yet, usually. If you hire into a chaotic process, you spend hours explaining a mess and the mess stays. Put clean, automated systems in place first. Then a one-person business can feel like a team of five, and if you do hire later, the person starts on something that already works."
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-15
+updated: 2026-12-15
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/should-i-hire-help-because-i-am-overwhelmed-in-my-business/systems-before-staff.png
 source_post: ""
 medium_url: ""

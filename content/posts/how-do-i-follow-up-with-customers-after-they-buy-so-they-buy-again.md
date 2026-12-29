@@ -8,7 +8,7 @@ updated: 2026-12-22
 tags:
   - automation
   - online selling
-status: draft
+status: ready
 image: /blog/images/how-do-i-follow-up-with-customers-after-they-buy-so-they-buy-again/after-sale-sequence.png
 source_post: ""
 medium_url: ""

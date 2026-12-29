@@ -3,12 +3,12 @@ title: "How do I keep track of content for several clients without missing anyth
 slug: how-do-i-keep-track-of-content-for-several-clients
 question: "How do I keep track of content for several clients without missing anything?"
 summary: "Keep every client's posts in one calendar, one row per post, with a status on each: idea, drafted, designed, approved or scheduled. Then you can answer is this week's content ready by looking, not by guessing. AI can draft the captions and designs, and you approve each one."
-date: 2026-12-17
-updated: 2026-12-17
+date: 2026-12-26
+updated: 2026-12-26
 tags:
   - content
   - ai tools
-status: draft
+status: ready
 image: /blog/images/how-do-i-keep-track-of-content-for-several-clients/one-calendar.png
 source_post: ""
 medium_url: ""

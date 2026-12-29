@@ -3,12 +3,12 @@ title: "Is it worth paying someone to set up AI for my business, or should my te
 slug: is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it
 question: "Is it worth paying someone to set up AI for my business, or should my team do it?"
 summary: "If someone on your team has the time and wants to learn, let them set it up with a guided kit. If nobody has the time, if you are the bottleneck, or if the setup touches several apps like ads, bank alerts and reports, pay someone to build it and train your team. Both work. The wrong choice is doing neither because you are busy."
-date: 2026-12-24
-updated: 2026-12-24
+date: 2026-12-28
+updated: 2026-12-28
 tags:
   - ai tools
   - getting started
-status: draft
+status: ready
 image: /blog/images/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/two-honest-answers.png
 source_post: ""
 medium_url: ""

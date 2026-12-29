@@ -8,7 +8,7 @@ updated: 2026-12-17
 tags:
   - instagram dms
   - automation
-status: draft
+status: ready
 image: /blog/images/what-should-i-do-with-people-who-messaged-from-my-ad-but-did-not-buy/ad-followup.png
 source_post: ""
 medium_url: ""

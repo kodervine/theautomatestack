@@ -6,105 +6,105 @@ Blog
 
 Straight answers on using AI and automation to save time in your business, from The Automate Stack.
 
--   [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+-   [How do I check if AI tools are recommending my business?](https://www.theautomatestack.com/blog/how-do-i-check-if-ai-tools-are-recommending-my-business/)
 
-    automation
+    aeo
 
-    ## [How do I know what my VA or staff actually did today without asking on WhatsApp?](https://www.theautomatestack.com/blog/how-do-i-know-what-my-staff-did-today-without-asking-on-whatsapp/)
+    ## [How do I check if AI tools are recommending my business?](https://www.theautomatestack.com/blog/how-do-i-check-if-ai-tools-are-recommending-my-business/)
 
-    Ask each person three questions at the end of the day: what did you finish, what stalled, and what do you need from me. Collect the answers in one place you own, and have a single recap arrive at the same time every day. You read one page instead of chasing five chats, and a stalled task shows up the same evening.
+    Ask them the questions your customers would ask, using plain wording and your city or niche, and note whether you are named. Do it in more than one tool and repeat monthly. Write the answers in a simple sheet. Results change and vary between tools, so treat it as a rough guide, not a score.
 
-    7 December 2026 · 3 min read
+    29 December 2026 · 1 min read
 
--   [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
-
-    automation
-
-    ## [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
-
-    Let the basics run without you. Automatic replies, link delivery, payment confirmation and lead capture can keep going while you rest. Decide in advance what must be answered fast, what can wait and what only you can handle. Then a weekend away stops costing you sales, and your phone stops owning you.
-
-    30 November 2026 · 2 min read
-
--   [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
-
-    automation
-
-    ## [How do I stay organized when running a small business alone?](https://www.theautomatestack.com/blog/how-do-i-stay-organized-when-running-a-small-business-alone/)
-
-    Stop relying on your memory. Put tasks, follow-ups and records in a system that remembers, reminds and routes them for you. Forgetting to follow up is rarely a personal flaw. It is what happens when the whole business lives in your head and your WhatsApp history. Fewer things should depend on you remembering.
-
-    29 November 2026 · 2 min read
-
--   [Why am I always tired and busy in my business without making real progress?](https://www.theautomatestack.com/blog/why-am-i-always-tired-and-busy-in-my-business-without-making-progress/)
-
-    automation
-
-    ## [Why am I always tired and busy in my business without making real progress?](https://www.theautomatestack.com/blog/why-am-i-always-tired-and-busy-in-my-business-without-making-progress/)
-
-    Because small chores add up. Answering five price questions, hunting for a receipt, sending a payment link and updating a sheet each take two minutes, so they feel harmless. Together they break your focus all day. Move the repeatable chores into simple automated flows and your head is free for the work that moves the business.
-
-    28 November 2026 · 2 min read
-
--   [What daily small business tasks can actually be automated in 2026?](https://www.theautomatestack.com/blog/what-daily-small-business-tasks-can-be-automated-in-2026/)
-
-    automation
-
-    ## [What daily small business tasks can actually be automated in 2026?](https://www.theautomatestack.com/blog/what-daily-small-business-tasks-can-be-automated-in-2026/)
-
-    More than most people think. Receipt and expense tracking, first replies to DMs, invoice reminders, client onboarding, file organizing, weekly income summaries and content drafting can all run in the background. The test is simple: if the steps are the same every time, a setup can usually do it. Start with one.
-
-    27 November 2026 · 2 min read
-
--   [How do I stop answering the same customer questions twenty times a day?](https://www.theautomatestack.com/blog/how-do-i-stop-answering-the-same-customer-questions-twenty-times-a-day/)
-
-    automation
-
-    ## [How do I stop answering the same customer questions twenty times a day?](https://www.theautomatestack.com/blog/how-do-i-stop-answering-the-same-customer-questions-twenty-times-a-day/)
-
-    Write the answers once, then put them where customers ask. Turn your top ten questions into saved replies, a short FAQ page and an automatic first response that handles price, delivery, payment and order status. You still step in for anything unusual, but the repeats stop eating your day.
-
-    26 November 2026 · 2 min read
-
--   [What should happen the second a client pays you, so you do not look disorganized?](https://www.theautomatestack.com/blog/what-should-happen-the-second-a-client-pays-you/)
-
-    automation
-
-    ## [What should happen the second a client pays you, so you do not look disorganized?](https://www.theautomatestack.com/blog/what-should-happen-the-second-a-client-pays-you/)
-
-    Payment should trigger a chain: a welcome message, the intake form, a client folder, a row in your client sheet and a link to book the first session. Build that chain once and every new client gets the same smooth start within a minute, whether you are working, asleep or offline.
-
-    25 November 2026 · 2 min read
-
--   [How do solo founders stay consistent on Instagram, LinkedIn and email without burning out?](https://www.theautomatestack.com/blog/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/)
-
-    content
-
-    ## [How do solo founders stay consistent on Instagram, LinkedIn and email without burning out?](https://www.theautomatestack.com/blog/how-do-solo-founders-stay-consistent-on-social-media-without-burning-out/)
-
-    Make one core idea, then let it turn into everything else. A single voice note or short idea becomes a caption, a LinkedIn post and a newsletter paragraph through a connected process. You create once and the pieces are drafted for you, so consistency stops depending on how much energy you have that day.
-
-    24 November 2026 · 2 min read
-
--   [Why does using ChatGPT still take me hours every week?](https://www.theautomatestack.com/blog/why-does-using-chatgpt-still-take-me-hours-every-week/)
+-   [Is it worth paying someone to set up AI for my business, or should my team do it?](https://www.theautomatestack.com/blog/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/)
 
     ai tools
 
-    ## [Why does using ChatGPT still take me hours every week?](https://www.theautomatestack.com/blog/why-does-using-chatgpt-still-take-me-hours-every-week/)
+    ## [Is it worth paying someone to set up AI for my business, or should my team do it?](https://www.theautomatestack.com/blog/is-it-worth-paying-someone-to-set-up-ai-for-my-business-or-should-my-team-do-it/)
 
-    Because you start from a blank chat every time and re-explain your business, your voice and your offers. The fix is a persistent workspace, such as a Claude Project, that already holds your brand voice, your offers and your rules. You stop briefing a stranger and start working with something that already knows you.
+    If someone on your team has the time and wants to learn, let them set it up with a guided kit. If nobody has the time, if you are the bottleneck, or if the setup touches several apps like ads, bank alerts and reports, pay someone to build it and train your team. Both work. The wrong choice is doing neither because you are busy.
 
-    23 November 2026 · 2 min read
+    28 December 2026 · 3 min read
 
--   [How do I remind clients to pay invoices or finish checkout without sounding desperate?](https://www.theautomatestack.com/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/)
+-   [What questions should my business answer on its website so customers find me?](https://www.theautomatestack.com/blog/what-questions-should-my-business-answer-on-its-website-so-customers-find-me/)
 
-    automation
+    aeo
 
-    ## [How do I remind clients to pay invoices or finish checkout without sounding desperate?](https://www.theautomatestack.com/blog/how-do-i-remind-clients-to-pay-invoices-without-sounding-desperate/)
+    ## [What questions should my business answer on its website so customers find me?](https://www.theautomatestack.com/blog/what-questions-should-my-business-answer-on-its-website-so-customers-find-me/)
 
-    Take yourself out of the awkward part. Write the reminders once in a calm tone, then let a timed sequence send them: a gentle nudge, a clear reminder, and a firm final notice. The same words go to everyone, so it never feels personal, and you stop chasing money while you are annoyed.
+    The ones your customers already ask you: price, how it works, delivery or location, how to pay, what happens if something goes wrong, and who it is for. Collect them from your DMs and calls, then answer each in a few plain sentences. These pages are what search and AI tools pull from when someone asks a similar question.
 
-    22 November 2026 · 2 min read
+    28 December 2026 · 1 min read
+
+-   [How do I get customers from Google without paying for ads?](https://www.theautomatestack.com/blog/how-do-i-get-customers-from-google-without-paying-for-ads/)
+
+    aeo
+
+    ## [How do I get customers from Google without paying for ads?](https://www.theautomatestack.com/blog/how-do-i-get-customers-from-google-without-paying-for-ads/)
+
+    Answer the questions your customers type, on pages Google can read. Write one page per question or service, in plain words, with your location and details, and keep your business profile up to date. It is slower than ads but it keeps working without a monthly bill. Patience and clear answers beat tricks.
+
+    27 December 2026 · 1 min read
+
+-   [Do I need a website if my customers find me on Instagram and WhatsApp?](https://www.theautomatestack.com/blog/do-i-need-a-website-if-my-customers-find-me-on-instagram-and-whatsapp/)
+
+    aeo
+
+    ## [Do I need a website if my customers find me on Instagram and WhatsApp?](https://www.theautomatestack.com/blog/do-i-need-a-website-if-my-customers-find-me-on-instagram-and-whatsapp/)
+
+    If it is working, you may not need a big one yet. But a simple site gives you a place you own, something Google and AI tools can read, and somewhere to send people who have never heard of you. Instagram can limit your reach or lock you out. A small site with a clear description and FAQs protects you from that.
+
+    26 December 2026 · 1 min read
+
+-   [How do I keep track of content for several clients without missing anything?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-content-for-several-clients/)
+
+    content
+
+    ## [How do I keep track of content for several clients without missing anything?](https://www.theautomatestack.com/blog/how-do-i-keep-track-of-content-for-several-clients/)
+
+    Keep every client's posts in one calendar, one row per post, with a status on each: idea, drafted, designed, approved or scheduled. Then you can answer is this week's content ready by looking, not by guessing. AI can draft the captions and designs, and you approve each one.
+
+    26 December 2026 · 3 min read
+
+-   [What should be on my website so AI tools understand what my business does?](https://www.theautomatestack.com/blog/what-should-be-on-my-website-so-ai-tools-understand-what-my-business-does/)
+
+    aeo
+
+    ## [What should be on my website so AI tools understand what my business does?](https://www.theautomatestack.com/blog/what-should-be-on-my-website-so-ai-tools-understand-what-my-business-does/)
+
+    A plain statement of what you do, who you serve and where, a page for each service, answers to real customer questions, your contact details, and structured data such as FAQ and Organization markup. Keep the wording consistent and avoid hiding key facts inside images. If a person can understand it quickly, a machine usually can too.
+
+    25 December 2026 · 1 min read
+
+-   [How do I get my business mentioned by ChatGPT, Claude, Gemini and Perplexity?](https://www.theautomatestack.com/blog/how-do-i-get-my-business-mentioned-by-chatgpt-claude-gemini-and-perplexity/)
+
+    aeo
+
+    ## [How do I get my business mentioned by ChatGPT, Claude, Gemini and Perplexity?](https://www.theautomatestack.com/blog/how-do-i-get-my-business-mentioned-by-chatgpt-claude-gemini-and-perplexity/)
+
+    Nobody can guarantee a mention. What you can do is make your business easy to understand and easy to trust: a clear description, pages that answer real questions, FAQ and Organization data on your site, a robots.txt that allows AI crawlers, and consistent details across the web. These improve your chances, they do not promise a result.
+
+    24 December 2026 · 1 min read
+
+-   [Is it safe to let AI write and design my clients' content?](https://www.theautomatestack.com/blog/is-it-safe-to-let-ai-write-and-design-my-clients-content/)
+
+    content
+
+    ## [Is it safe to let AI write and design my clients' content?](https://www.theautomatestack.com/blog/is-it-safe-to-let-ai-write-and-design-my-clients-content/)
+
+    It is safe when AI drafts and you approve every post before it goes out. Do not let it post on its own, keep your clients' private details out of what you give it, and check every fact, price and date. You stay the editor, and the client still gets your judgement.
+
+    24 December 2026 · 3 min read
+
+-   [How do customers find my business when they ask ChatGPT or Google instead of scrolling Instagram?](https://www.theautomatestack.com/blog/how-do-customers-find-my-business-when-they-ask-chatgpt-or-google-instead-of-scrolling/)
+
+    aeo
+
+    ## [How do customers find my business when they ask ChatGPT or Google instead of scrolling Instagram?](https://www.theautomatestack.com/blog/how-do-customers-find-my-business-when-they-ask-chatgpt-or-google-instead-of-scrolling/)
+
+    More people now type a question into Google or an AI tool and take the first answer they get. If your business is not clearly described anywhere those tools can read, you are not in that answer. Making your business easy to find and easy to quote is called AEO, answer engine optimization. It starts with saying plainly what you do, for whom, and where.
+
+    23 December 2026 · 2 min read
 
 ---
 

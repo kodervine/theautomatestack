@@ -8,7 +8,7 @@ updated: 2026-12-09
 tags:
   - instagram
   - online selling
-status: draft
+status: ready
 image: /blog/images/how-do-i-stop-wasting-money-on-instagram-ads/ad-money-leaks.png
 source_post: ""
 medium_url: ""

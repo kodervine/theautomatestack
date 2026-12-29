@@ -3,12 +3,12 @@ title: "What are the signs of business owner burnout and how do I fix it?"
 slug: what-are-the-signs-of-business-owner-burnout-and-how-do-i-fix-it
 question: "What are the signs of business owner burnout and how do I fix it?"
 summary: "Common signs include waking up to messages, doing admin at midnight, never knowing your exact profit, and feeling dread when your phone buzzes. Each has a practical operational fix, such as automated replies, a profit sheet or a post-payment chain. These are not medical advice. If you feel unwell, speak to a professional."
-date: 2026-12-06
-updated: 2026-12-06
+date: 2026-12-23
+updated: 2026-12-23
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/what-are-the-signs-of-business-owner-burnout-and-how-do-i-fix-it/five-signs.png
 source_post: ""
 medium_url: ""

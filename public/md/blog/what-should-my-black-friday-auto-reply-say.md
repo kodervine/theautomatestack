@@ -130,9 +130,9 @@ I teach non-technical professionals and founders to scale their business operati
 
     Write down your offer and the questions buyers will ask, then write your answers once. Add a checkout link and a backup payment option, set up a way to send the answers without you, and test it with messy messages. Black Friday is on 27 November this year, so start now.
 
--   ### [How can I take a break from my business without losing customers?](https://www.theautomatestack.com/blog/how-can-i-take-a-break-from-my-business-without-losing-customers/)
+-   ### [How do I manage business messages and orders without getting overwhelmed?](https://www.theautomatestack.com/blog/how-do-i-manage-business-messages-and-orders-without-getting-overwhelmed/)
 
-    Let the basics run without you. Automatic replies, link delivery, payment confirmation and lead capture can keep going while you rest. Decide in advance what must be answered fast, what can wait and what only you can handle. Then a weekend away stops costing you sales, and your phone stops owning you.
+    Move orders and money out of your chat threads and into one structured place. Capture each order in a sheet or form with the customer, item, payment status and delivery, then use the chat only for conversation. You stop scrolling fifty unread messages trying to remember who paid and who needs delivery.
 
 ---
 

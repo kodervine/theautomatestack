@@ -3,12 +3,12 @@ title: "Why does getting more customers make my business feel more stressful?"
 slug: why-does-getting-more-customers-make-my-business-more-stressful
 question: "Why does getting more customers make my business feel more stressful?"
 summary: "Because every new customer adds manual steps: sending details, confirming payment, creating folders, checking in. If each customer costs you ten steps, ten customers cost a hundred. Growth doubles your workload instead of your freedom. Fix the backend workflow first and growth becomes relief instead of pressure."
-date: 2026-12-01
-updated: 2026-12-01
+date: 2026-12-09
+updated: 2026-12-09
 tags:
   - automation
   - getting started
-status: draft
+status: ready
 image: /blog/images/why-does-getting-more-customers-make-my-business-more-stressful/growth-adds-steps.png
 source_post: ""
 medium_url: ""

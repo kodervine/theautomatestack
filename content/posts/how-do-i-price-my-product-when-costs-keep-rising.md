@@ -8,7 +8,7 @@ updated: 2026-12-21
 tags:
   - online selling
   - getting started
-status: draft
+status: ready
 image: /blog/images/how-do-i-price-my-product-when-costs-keep-rising/price-from-costs.png
 source_post: ""
 medium_url: ""
