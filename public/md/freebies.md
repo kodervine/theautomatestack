@@ -6,7 +6,7 @@ Start here
 
 # Free resources
 
-Here are the links to my free resources. Catch the replay of previous live masterclasses below.
+Free tools and classes on using AI in your business, no coding needed. Grab the checklist, or watch the full class replays below.
 
 -   Free
 
@@ -22,7 +22,91 @@ More guides will be added here as I make them. Your details are saved so I can f
 
 ### AI Literacy for Non-technical Business Owners, Vol. 1
 
+A live class for business owners who only use AI for captions and pictures. I go through six things Claude can do with the apps you already use, and schedule a social post live.
+
+#### What you will learn
+
+-   How non-technical business owners can use AI to work with Gmail, Google Calendar, Google Drive and Sheets without coding
+-   What projects, connectors, skills, artifacts, scheduled tasks and Claude in Chrome do, in plain English
+-   How to schedule Instagram and TikTok posts ahead with AI and Buffer
+
+Read the session notes
+
+#### Projects
+
+A project is a workspace that keeps your context. You add your business information and instructions once, and every chat inside it uses them. If you have a day job and a side business, or several clients, give each one its own project.
+
+#### Connectors
+
+A connector lets the AI read and update another app from the same chat, so you stop copying and pasting between tabs. In the class I ask it to check my Gmail and calendar for what I need to follow up this week. You approve permissions for each app, and you can set it to ask before it sends an email.
+
+#### Skills
+
+A skill is a saved set of instructions you call with a short command. I use them for video editing, my weekly social media report, income tracking and job applications. To make one, do the task once in a chat and ask Claude to turn it into a skill.
+
+#### Artifacts
+
+An artifact is a page, dashboard or document the AI builds for you. I show a dashboard of which social posts are getting attention, and an income tracker built from a Google Sheet. You can share one with a link.
+
+#### Scheduled tasks
+
+A scheduled task runs on its own, daily or weekly. Mine send me something to practise for speaking and remind me about emails I have not followed up. At the time of the class this needed the Pro plan. On the free plan, save the job as a skill and run it yourself.
+
+#### Claude in Chrome
+
+A browser extension that reads the page you are on and can click through it for you. It helps where an app has no connector. In the class it reads a job listing and drafts a CV and cover letter from the CV saved in my project.
+
+#### Social media scheduling
+
+I connect Buffer and publish a post to Instagram and TikTok during the class. When you batch your posts and schedule them ahead, you are not waking up to think about what to post today.
+
+#### Privacy and limits
+
+Never paste a password into a chat. A connector asks for permission, the way Sign in with Google does. If you are not comfortable connecting your main inbox, make a second one and forward only what it needs. You can turn off model training in the privacy settings. Long chats use up your limit faster, so start new ones and turn memory on.
+
+Want these set up inside your business? I build them and train your staff to run them. [Request my spot](https://www.theautomatestack.com/apply/)
+
 ### How to Track Every Naira/Dollar Coming In & Going Out on Autopilot
+
+A live demo of tracking business and personal money with Claude and a Google Sheet, first by pasting notes, then by reading bank alerts from Gmail.
+
+#### What you will learn
+
+-   How to track income and expenses in Google Sheets with AI, without typing each entry yourself
+-   How to have Claude read your bank alert emails and add them to your sheet
+-   How to turn the sheet into a dashboard of money in and money out, and save the whole job as a skill
+
+Read the session notes
+
+#### Start with one sheet
+
+Your Google Sheet is the source of truth. Use the one you already keep, or make a simple one with your income and expense categories. Because the records live in the sheet, you can still work with them if you change AI tools.
+
+#### Connect Google Sheets
+
+Add the Google Sheets connector in settings and approve it. It also works on the phone app. You are giving permission, the way you do with Sign in with Google. You are not handing over your password.
+
+#### Paste or say your transactions
+
+Paste your notes into the chat, or dictate them. Claude adds them as rows. Where it cannot tell what something was, or whether it was business or personal, it asks you.
+
+#### Read the bank alerts
+
+Connect Gmail and ask it to update the tracker from your alerts. In the demo it reads Zenith Bank alerts and picks up bank charges too. It checks what is already in the sheet so entries are not added twice.
+
+#### Get a dashboard
+
+Ask for a dashboard and it shows money in, money out and where it went, with a date filter. I also ask it to split business and personal transactions into separate tabs.
+
+#### Save it as a skill
+
+Once it works, tell Claude to turn it into a skill. Next time you type one short command in place of the whole prompt. Even once a week is enough to know what you made.
+
+#### Keep it safe
+
+Turn on two-factor authentication or passkeys on your accounts. You can turn off model training in the privacy settings.
+
+Want these set up inside your business? I build them and train your staff to run them. [Request my spot](https://www.theautomatestack.com/apply/)
 
 ## Want the full setups?
 

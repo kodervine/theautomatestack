@@ -57,6 +57,15 @@ export function readReplays() {
   return replays;
 }
 
+/** The written version of each replay: search engines cannot read the video. */
+function replayNotesHtml({ intro, learn = [], notes = [] }) {
+  const parts = [];
+  if (intro) parts.push(`<p>${esc(intro)}</p>`);
+  if (learn.length) parts.push(`<h4>What you will learn</h4>\n<ul>${learn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`);
+  if (notes.length) parts.push(`<details><summary>Read the session notes</summary>\n${notes.map(([h, t]) => `<h4>${esc(h)}</h4>\n<p>${esc(t)}</p>`).join("\n")}\n</details>`);
+  return parts.length ? `<div class="replay-notes">\n${parts.join("\n")}\n</div>` : "";
+}
+
 export function readStarterKit() {
   const kit = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "starter-kit.json"), "utf8"));
   // Double your money back: the extra is the price itself, so it changes with the price.
@@ -716,7 +725,7 @@ export function buildPages({ out, site, posts, drafts }) {
       template: "pages/freebies.html",
       title: `Free resources | ${site.publisher_name}`,
       description: "Free resources from The Automate Stack. Start with the AutoStack Checklist and get your lost hours back.",
-      extra: { freebies, replays, has_replays: replays.length > 0 },
+      extra: { freebies, replays: replays.map((r) => ({ ...r, notes_html: replayNotesHtml(r) })), has_replays: replays.length > 0, bridge_html: applyLinks ? `<p class="replay-bridge">Want these set up inside your business? I build them and train your staff to run them. <a href="/apply/">${esc(applyCtaCtx(site).apply_cta_label)}</a></p>` : "" },
     },
     {
       path: "/starter-kit/",

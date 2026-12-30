@@ -103,6 +103,11 @@ h3 { font-size: 1.25rem; margin: var(--space-8) 0 var(--space-3); }
 .replay h3 { margin: 0 0 var(--space-3); font-size: 1.2rem; }
 .replay-frame { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #1A1110; }
 .replay-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.replay-notes { margin-top: var(--space-4); }
+.replay-notes h4 { margin: var(--space-4) 0 var(--space-2, .5rem); font-size: 1rem; }
+.replay-notes summary { cursor: pointer; font-weight: 700; margin-top: var(--space-4); }
+.replay-bridge { margin: var(--space-4) 0 0; padding: var(--space-4); border-left: 4px solid var(--bronze); background: rgba(200,153,108,.12); }
+.replay-bridge a { font-weight: 700; }
 
 .page-head { padding: var(--space-12) 0 var(--space-8); }
 .page-head p { color: var(--stone); max-width: 40rem; margin: 0; }

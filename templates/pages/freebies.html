@@ -2,7 +2,7 @@
   <div class="wrap hero-inner">
     <p class="eyebrow">Start here</p>
     <h1><span class="mark">Free resources</span></h1>
-    <p class="lead">Here are the links to my free resources.{{#if has_replays}} Catch the replay of previous live masterclasses <a href="#replays">below</a>.{{/if}}</p>
+    <p class="lead">Free tools and classes on using AI in your business, no coding needed.{{#if has_replays}} Grab the checklist, or watch the full <a href="#replays">class replays</a> below.{{/if}}</p>
   </div>
 </section>
 
@@ -45,6 +45,8 @@
 {{#each replays}}    <article class="replay" id="{{id}}">
       <h3>{{title}}</h3>
       <div class="replay-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{youtube_id}}?rel=0&amp;playsinline=1" title="{{title}}, class replay" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      {{{notes_html}}}
+      {{{bridge_html}}}
     </article>
 {{/each}}  </div>
 </section>
