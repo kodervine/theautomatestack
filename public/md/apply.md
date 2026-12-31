@@ -38,6 +38,8 @@ Estimated annual cost of these processes: **—**
 
 These figures are estimates based on the information you provide. They are not an accounting statement or a guarantee of savings. The estimates help you understand where manual processes may be taking up time and resources.
 
+Request my spot
+
 ## You didn't start a business to spend your day chasing updates.
 
 You hired a virtual assistant, an administrator or a social media manager to help with the work.
